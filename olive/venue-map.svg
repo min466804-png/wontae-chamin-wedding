@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+  <defs>
+    <style>
+      text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; }
+    </style>
+  </defs>
+  <rect width="600" height="440" rx="16" fill="#f7f4ec"/>
+
+  <!-- Direction Labels -->
+  <text x="358" y="34" font-size="13.5" font-weight="600" fill="#2a2822" text-anchor="middle">가양동</text>
+  <text x="358" y="418" font-size="13.5" font-weight="600" fill="#2a2822" text-anchor="middle">화곡역</text>
+  <text x="48" y="159" font-size="13.5" font-weight="600" fill="#2a2822" text-anchor="middle">김포공항</text>
+  <text x="552" y="159" font-size="13.5" font-weight="600" fill="#2a2822" text-anchor="middle">성산대교</text>
+
+  <!-- Main Roads: Horizontal (공항대로) & Vertical (강서로) -->
+  <line x1="92" y1="154" x2="508" y2="154" stroke="#2a2822" stroke-width="2.2"/>
+  <line x1="358" y1="50" x2="358" y2="390" stroke="#2a2822" stroke-width="2.2"/>
+
+  <!-- Side Streets (공항대로36길 & cross streets) -->
+  <line x1="226" y1="154" x2="226" y2="388" stroke="#2a2822" stroke-width="1.8"/>
+  <line x1="226" y1="216" x2="358" y2="216" stroke="#2a2822" stroke-width="1.6"/>
+  <line x1="226" y1="290" x2="358" y2="290" stroke="#2a2822" stroke-width="1.6"/>
+  <line x1="92" y1="336" x2="226" y2="336" stroke="#2a2822" stroke-width="1.6"/>
+
+  <!-- Road name hints -->
+  <text x="370" y="372" font-size="10" fill="#636053" text-anchor="start">강서로</text>
+
+  <!-- 발산역 5호선 Badge -->
+  <circle cx="358" cy="154" r="10.5" fill="#6f733b"/>
+  <text x="358" y="158" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+
+  <!-- 8번 출구 -->
+  <rect x="184" y="147" width="14" height="14" rx="2" fill="#2a2822"/>
+  <text x="191" y="137" font-size="11.5" font-weight="600" fill="#2a2822" text-anchor="middle">8번 출구</text>
+
+  <!-- 7번 출구 -->
+  <rect x="351" y="182" width="14" height="14" rx="2" fill="#2a2822"/>
+  <text x="374" y="193" font-size="11.5" font-weight="600" fill="#2a2822" text-anchor="start">7번 출구</text>
+
+  <!-- 하이마트 (NE) -->
+  <rect x="444" y="102" width="14" height="14" rx="2" fill="#636053"/>
+  <text x="451" y="92" font-size="11.5" fill="#636053" text-anchor="middle">하이마트</text>
+
+  <!-- 다이소 (SE) -->
+  <rect x="444" y="182" width="14" height="14" rx="2" fill="#636053"/>
+  <text x="451" y="212" font-size="11.5" fill="#636053" text-anchor="middle">다이소</text>
+
+  <!-- 이대서울병원 (West of 공항대로36길) -->
+  <rect x="86" y="214" width="124" height="72" rx="10" fill="#ffffff" stroke="#6f733b" stroke-width="1.5"/>
+  <rect x="110" y="224" width="76" height="18" rx="9" fill="#6f733b"/>
+  <text x="148" y="237" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">만차 시 주차</text>
+  <text x="148" y="264" font-size="12.5" font-weight="700" fill="#2a2822" text-anchor="middle">✚ 이대서울병원</text>
+  <text x="148" y="279" font-size="10.5" font-weight="600" fill="#636053" text-anchor="middle">C관 주차장</text>
+
+
+  <!-- 더뉴컨벤션웨딩 (Below 290, between 226 and 358) -->
+  <rect x="234" y="298" width="116" height="68" rx="10" fill="#6f733b"/>
+  <text x="292" y="325" font-size="13" font-weight="700" fill="#fbf8f1" text-anchor="middle">♥ 더뉴컨벤션</text>
+  <text x="292" y="343" font-size="10.5" fill="#fbf8f1" opacity="0.92" text-anchor="middle">5층 제니스홀</text>
+  <text x="292" y="357" font-size="9.5" fill="#fbf8f1" opacity="0.82" text-anchor="middle">공항대로36길 57</text>
+</svg>

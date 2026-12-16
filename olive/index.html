@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta property="og:type" content="website" />
+  <meta property="og:title" content="고원태 ♥ 차민 결혼식에 초대합니다" />
+  <meta property="og:description" content="2027년 5월 23일 일요일 오전 10시 50분 · 더뉴컨벤션웨딩 5층 제니스홀" />
+  <meta property="og:url" content="https://min466804-png.github.io/wontae-chamin-wedding/olive/" />
+  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/olive/og-thumb.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://min466804-png.github.io/wontae-chamin-wedding/olive/og-thumb.jpg" />
+  <title>고원태 ♥ 차민 · 올리브 &amp; 핑크 리본</title>
+  <style>
+    @font-face { font-family: "Hahmlet"; src: url("fonts/Hahmlet.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Bodoni Moda"; src: url("fonts/BodoniModa.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-SemiBold.woff") format("woff"); font-weight: 600 700; font-display: swap; }
+    :root {
+      --bg: #fbf8f1;
+      --olive: #6f733b;
+      --olive-deep: #55592a;
+      --olive-soft: #eef0e2;
+      --pink: #e5a3a7;
+      --pink-soft: #fbecee;
+      --pink-deep: #c9777d;
+      --ink: #343328;
+      --ink-sub: #656254;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Hahmlet", Georgia, serif;
+      --font-en: "Bodoni Moda", Georgia, serif;
+      --font-sub: "Hahmlet", Georgia, serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.7; overflow-x: hidden; }
+    body { padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
+    .shell { width: 100%; max-width: 440px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+    @media (min-width: 540px) {
+      body { background: #eae5d8; padding-top: 24px; }
+      .shell { box-shadow: 0 20px 48px rgba(64, 60, 40, 0.14); }
+    }
+
+    /* Cover with real animated satin curtain opening */
+    .cover {
+      position: fixed; inset: 0; z-index: 90;
+      background: #4e5325; pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .cover.is-fading { opacity: 0; }
+    .cover.is-hidden { display: none; }
+    .cover-video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .cover-content {
+      position: absolute; inset: 0; z-index: 2; color: #fbf8f1;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      text-align: center; padding: 24px 24px 0;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+      transition: opacity 0.55s ease;
+    }
+    .cover.is-fading .cover-content { opacity: 0; }
+    .cover-mono { font-family: var(--font-en); font-size: 46px; font-style: italic; margin: 0 0 8px; color: #f6e7e8; }
+    .cover-names { font-family: var(--font-serif); font-size: 24px; letter-spacing: 0.22em; margin: 10px 0; }
+    .cover-date { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; opacity: 0.9; margin: 0 0 28px; }
+    .btn-pink {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--pink); color: #3a2627; border: 0; padding: 11px 24px; border-radius: 999px;
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(201, 119, 125, 0.28);
+    }
+
+    /* Olive Draped Hero */
+    @media (max-height: 500px) {
+      .cover, .cover.is-fading, .cover.is-hidden { display: block !important; opacity: 1 !important; }
+      .cover-content { opacity: 1 !important; }
+    }
+    .hero-olive {
+      position: relative;
+      background: linear-gradient(180deg, rgba(40,42,18,0.18) 0%, rgba(111,115,59,0.85) 100%), url("olive-curtain.jpg") top center / cover no-repeat;
+      color: #fbf8f1; padding: 14px 22px 24px; text-align: center;
+    }
+    .bow-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding: 0 8px; }
+    .hero-mono { font-family: var(--font-en); font-size: 30px; font-style: italic; color: var(--pink-soft); margin: 0; }
+    .hero-names { font-family: var(--font-serif); font-size: 25px; letter-spacing: 0.18em; margin: 6px 0 4px; font-weight: 400; }
+    .hero-sub { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: #ecead8; margin: 0 0 20px; }
+    .hero-frame {
+      width: min(270px, 76vw); aspect-ratio: 3 / 4; margin: 0 auto;
+      border-radius: 140px 140px 18px 18px; overflow: hidden;
+      border: 5px solid #fbf8f1; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; display: block; }
+
+    .wave { display: block; width: 100%; height: 34px; margin: -1px 0; }
+
+    /* Section Headings with 01/ 02/ */
+    .sec { position: relative; padding: 30px 22px 38px; text-align: center; }
+    .sec-olive { background: var(--olive); color: #fbf8f1; }
+    .ribbon-finish {
+      display: block; width: 100%; height: auto;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+    .num-badge {
+      font-family: var(--font-en); font-size: 46px; font-weight: 300; line-height: 1;
+      color: var(--pink); opacity: 0.92; margin: 0 0 -10px; text-align: right; letter-spacing: 0.04em;
+    }
+    .sec-olive .num-badge { color: var(--pink-soft); }
+    .title-wrap { position: relative; margin: 0 0 22px; text-align: center; }
+    .title-en { font-family: var(--font-en); font-size: 27px; font-weight: 400; letter-spacing: 0.1em; margin: 0; color: var(--olive-deep); }
+    .sec-olive .title-en { color: #fbf8f1; }
+    .sec-pink .title-en { color: #fbf8f1; }
+    .title-script {
+      font-family: var(--font-sub); font-size: 13.5px; font-weight: 300; letter-spacing: 0.16em;
+      color: var(--pink-deep); display: block; margin-top: 4px;
+    }
+    .sec-olive .title-script { color: var(--pink); }
+    .sec-pink .title-script { color: #6e373c; }
+
+    .poem { font-family: var(--font-serif); font-size: 14.5px; line-height: 2.05; color: var(--ink-sub); white-space: pre-line; margin: 0 0 22px; }
+    .parents {
+      background: var(--olive-soft); border: 1px solid #d4d8bc; border-radius: 14px;
+      padding: 16px; font-family: var(--font-serif); font-size: 14.5px; margin-bottom: 24px;
+    }
+
+    /* Calendar & Hairline Countdown */
+    .cd-wrap {
+      margin: 22px 0 18px; padding: 18px 8px;
+      border-top: 1px solid rgba(229,163,167,0.65);
+      border-bottom: 1px solid rgba(229,163,167,0.65);
+    }
+    .cd-dday {
+      display: inline-block; background: var(--pink); color: #3a2627;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; padding: 3px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .cd-cell { position: relative; padding: 2px 0; }
+    .cd-cell + .cd-cell::before {
+      content: ""; position: absolute; left: 0; top: 18%; bottom: 18%;
+      width: 1px; background: rgba(229,163,167,0.6);
+    }
+    .cd-num {
+      display: block; font-family: var(--font-en); font-size: 28px; font-weight: 400;
+      color: var(--olive-deep); line-height: 1.1; font-variant-numeric: tabular-nums;
+    }
+    .cd-lbl {
+      display: block; font-size: 9px; letter-spacing: 0.18em;
+      color: var(--pink-deep); margin-top: 4px; font-weight: 600;
+    }
+    .cal-box { padding: 14px 8px; }
+    .cal-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 12px 10px; font-family: var(--font-serif); color: var(--olive-deep); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 2px; font-size: 13px; align-items: center; }
+    .cal-dow { font-size: 11px; color: var(--olive); font-weight: 600; padding-bottom: 4px; }
+    .cal-day { height: 34px; display: flex; align-items: center; justify-content: center; }
+    .cal-day.wedding { position: relative; color: #fff; font-weight: 700; }
+    .cal-day.wedding svg { position: absolute; width: 32px; height: 30px; top: 50%; left: 50%; transform: translate(-50%, -48%); z-index: 0; }
+    .cal-day.wedding span { position: relative; z-index: 1; }
+
+    /* Gallery (2-col editorial with featured frame) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gallery-item { border: 3px solid #fbf8f1; padding: 0; aspect-ratio: 3/4; overflow: hidden; border-radius: 10px; cursor: pointer; background: rgba(255,255,255,0.15); }
+    .gallery-item.is-featured { grid-column: span 2; aspect-ratio: 4/5; }
+    .gallery-item.is-hidden { display: none; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Location & Parking */
+    .p-box {
+      text-align: left; background: #fffdf8; border: 1.5px solid var(--pink); border-left: 5px solid var(--olive);
+      border-radius: 14px; padding: 15px; margin: 12px 0;
+    }
+    .p-tag { display: inline-block; background: var(--olive); color: #fff; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-right: 6px; }
+    .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 18px; }
+    .nav-btn { background: var(--pink-soft); border: 1px solid var(--pink); border-radius: 999px; padding: 9px 4px; text-decoration: none; color: #5c2e32; font-size: 13px; font-weight: 700; }
+
+    /* Gift */
+    .acc-item { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; margin-bottom: 10px; text-align: left; }
+    .acc-trigger { width: 100%; background: transparent; border: 0; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; font-family: var(--font-serif); font-size: 15px; cursor: pointer; }
+    .acc-panel { display: none; padding: 0 16px 14px; font-size: 13.5px; }
+    .acc-item.is-open .acc-panel { display: block; }
+
+    /* Pink Polaroid Footer */
+    .polaroid {
+      width: 210px; margin: 22px auto 0; background: #fffdf9; padding: 10px 10px 28px;
+      border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 12px 26px rgba(90, 40, 45, 0.22);
+    }
+    .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+
+    .modal { position: fixed; inset: 0; z-index: 100; background: rgba(28, 26, 20, 0.9); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal.is-open { display: flex; }
+    .modal-close { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; font-size: 20px; cursor: pointer; }
+    .lb-inner { width: 100%; max-width: 440px; text-align: center; }
+    .lb-inner img { max-width: 100%; max-height: 76vh; border-radius: 12px; object-fit: contain; }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-top: 12px; font-size: 13px; }
+    .lb-nav { border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; padding: 7px 15px; border-radius: 999px; cursor: pointer; }
+    .zoom-card { background: #fffdf8; color: var(--ink); padding: 18px; border-radius: 16px; max-width: 420px; width: 100%; text-align: left; }
+  </style>
+</head>
+<body>
+  <div id="cover" class="cover" aria-hidden="true">
+    <img class="cover-video" src="curtain-open.webp" alt="" />
+    <div class="cover-content">
+      <svg width="82" height="54" viewBox="0 0 140 94" style="margin-bottom:6px;">
+        <ellipse cx="70" cy="47" rx="64" ry="41" fill="none" stroke="rgba(251,248,241,0.45)" stroke-width="1"/>
+        <text x="48" y="61" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="44" fill="#fbf8f1">W</text>
+        <text x="92" y="65" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="44" fill="#f6e7e8">M</text>
+        <path d="M70 55 C70 55 62 50 62 44.5 C62 41.8 64.2 40 66.6 40 C68.1 40 69.4 40.8 70 41.9 C70.6 40.8 71.9 40 73.4 40 C75.8 40 78 41.8 78 44.5 C78 50 70 55 70 55 Z" fill="#e5a3a7"/>
+      </svg>
+      <p style="font-size:10.5px;letter-spacing:0.28em;opacity:0.9;margin:0 0 6px;line-height:1.3;">WEDDING INVITATION</p>
+      <p class="cover-names" style="margin:0 0 6px;line-height:1.2;">고원태 · 차민</p>
+      <p class="cover-date" style="margin:0 0 4px;line-height:1.35;">2027. 05. 23 SUN · 10:50 AM</p>
+      <p class="cover-date" style="margin:0;line-height:1.35;">더뉴컨벤션웨딩 5층 제니스홀</p>
+    </div>
+  </div>
+
+  <div class="shell">
+    <header class="hero-olive">
+      <svg width="78" height="52" viewBox="0 0 140 94" style="display:block;margin:0 auto 4px;">
+        <ellipse cx="70" cy="47" rx="64" ry="41" fill="none" stroke="rgba(251,248,241,0.45)" stroke-width="1"/>
+        <text x="48" y="61" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="44" fill="#fbf8f1">W</text>
+        <text x="92" y="65" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="44" fill="#f6e7e8">M</text>
+        <path d="M70 55 C70 55 62 50 62 44.5 C62 41.8 64.2 40 66.6 40 C68.1 40 69.4 40.8 70 41.9 C70.6 40.8 71.9 40 73.4 40 C75.8 40 78 41.8 78 44.5 C78 50 70 55 70 55 Z" fill="#e5a3a7"/>
+      </svg>
+      <p style="font-size:10px;letter-spacing:0.28em;opacity:0.9;margin:0 0 4px;">WEDDING INVITATION</p>
+      <h1 class="hero-names" style="margin:0 0 4px;">고원태 ♥ 차민</h1>
+      <p class="hero-sub" style="margin:0 0 3px;">2027. 05. 23 SUN 10:50 AM</p>
+      <p class="hero-sub" style="margin:0 0 20px;">더뉴컨벤션웨딩 5층 제니스홀</p>
+      <div class="hero-frame"><img src="photos/06.jpg" alt="고원태 차민 웨딩 사진" /></div>
+    </header>
+    <svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" style="background:#fbf8f1;"><path d="M0,0 L400,0 L400,14 Q300,34 200,16 T0,22 Z" fill="#6f733b"/></svg>
+
+    <section class="sec">
+      <div class="num-badge">01/</div>
+      <div class="title-wrap"><h2 class="title-en">INVITATION</h2><span class="title-script">초대의 글</span></div>
+      <p class="poem">우리가 처음 만난 날이
+평생을 약속하는 날이 되었습니다.
+두 해가 흐른 날, 새로운 시작을 합니다.
+
+우연히 만난 인연이 필연이 되어
+앞으로의 모든 날을 함께하려 합니다.
+그 소중한 첫걸음에 따뜻한 축복으로 함께해 주세요.</p>
+      <div class="parents">
+        <div>고현철 · 故구경혜의 장남 <strong style="font-weight:700;font-size:16.5px;color:#1b1f10;-webkit-text-stroke:0.55px #1b1f10;">고원태</strong></div>
+        <div>임종덕 · 박은희의 장녀 <strong style="font-weight:700;font-size:16.5px;color:#1b1f10;-webkit-text-stroke:0.55px #1b1f10;">차민</strong></div>
+      </div>
+
+      <div class="cal-box">
+        <div class="cal-head"><span style="font-size:18px;font-weight:700;">MAY</span><span style="font-size:15px;">2027</span></div>
+        <div class="cal-grid">
+          <div class="cal-dow">일</div><div class="cal-dow">월</div><div class="cal-dow">화</div><div class="cal-dow">수</div><div class="cal-dow">목</div><div class="cal-dow">금</div><div class="cal-dow">토</div>
+          <div></div><div></div><div></div><div></div><div></div><div></div><div class="cal-day">1</div>
+          <div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div>
+          <div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div>
+          <div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div>
+          <div class="cal-day wedding"><svg viewBox="0 0 36 32"><path d="M18 30.5C18 30.5 3 21.2 3 10.6C3 5.5 7 2 11.6 2C14.5 2 16.9 3.5 18 5.6C19.1 3.5 21.5 2 24.4 2C29 2 33 5.5 33 10.6C33 21.2 18 30.5 18 30.5Z" fill="#e5a3a7"/></svg><span>23</span></div>
+          <div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div>
+          <div class="cal-day">30</div><div class="cal-day">31</div>
+        </div>
+        <div class="cd-wrap">
+          <div class="cd-dday" id="cd-dday">D-DAY</div>
+          <div class="cd-grid">
+            <div class="cd-cell"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">DAYS</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">HOURS</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">MIN</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">SEC</span></div>
+          </div>
+        </div>
+        <div><a id="ics-dl" class="btn-pink" download="고원태_차민_결혼식.ics" href="#">📅 캘린더에 일정 저장</a></div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" style="background:#6f733b;"><path d="M0,0 L400,0 L400,16 Q280,32 180,14 T0,22 Z" fill="#fbf8f1"/></svg>
+    <section class="sec sec-olive">
+      <div class="num-badge">02/</div>
+      <div class="title-wrap"><h2 class="title-en">GALLERY</h2><span class="title-script">우리의 순간</span></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <button type="button" id="gallery-more" class="btn-pink" style="margin-top:16px;width:100%;">사진 더보기 (6 / 30)</button>
+    </section>
+    <svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" style="background:#fbf8f1;"><path d="M0,0 L400,0 L400,14 Q300,34 200,16 T0,22 Z" fill="#6f733b"/></svg>
+
+    <section class="sec">
+      <div class="num-badge">03/</div>
+      <div class="title-wrap"><h2 class="title-en">LOCATION</h2><span class="title-script">오시는 길 &amp; 주차</span></div>
+      <p style="font-size:17px;font-weight:600;margin:0 0 4px;">더뉴컨벤션웨딩 5층 제니스홀</p>
+      <p style="font-size:14px;color:var(--ink-sub);margin:0 0 14px;user-select:all;-webkit-user-select:all;">서울 강서구 공항대로36길 57</p>
+      <img src="venue-map.svg" alt="더뉴컨벤션웨딩 오시는 길 약도" style="width:100%;height:auto;display:block;" />
+      <div class="nav-links">
+        <a class="nav-btn" href="https://map.naver.com/p/search/더뉴컨벤션웨딩" target="_blank">네이버지도</a>
+        <a class="nav-btn" href="https://map.kakao.com/link/search/더뉴컨벤션웨딩" target="_blank">카카오맵</a>
+        <a class="nav-btn" href="https://maps.google.com/?cid=2451181921306696417&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank">구글지도</a>
+      </div>
+
+      <div class="p-box">
+        <div style="margin-bottom:6px;"><span class="p-tag">본관 주차장</span><strong>웨딩홀 지하 1층 ~ 지하 4층</strong></div>
+        <div style="font-size:13.5px;color:var(--ink-sub);">2시간 무료 주차 가능 · 만차 시 주차 안내원이 안내하는 주차권을 지참하여 건너편 이대서울병원 주차장을 이용해 주세요.</div>
+      </div>
+      <div class="p-box">
+        <div style="margin-bottom:6px;"><span class="p-tag">이대서울병원 C관</span><strong>웨딩홀 주차장 만차시<br />이대서울병원 주차장 <strong style="font-weight:700;color:#1b1f10;-webkit-text-stroke:0.5px #1b1f10;">C관</strong>에 주차 부탁드립니다.</strong></div>
+        <div style="font-size:13.5px;color:var(--ink-sub);">「C관」 병동 안내 유도선을 따라 주차하신 뒤, C관 엘리베이터로 1층 남문 방향 출구로 나오시면 바로 앞이 식장입니다.<br />주차 후 식장 안내데스크 또는 1·2·5층 태블릿에서 무료 주차 등록을 꼭 해주세요!<br />(2시간 무료 / 기본 30분 3,000원 / 이후 10분당 1,000원)</div>
+        <button type="button" id="open-pz" class="btn-pink" style="margin-top:10px;width:100%;">주차 동선 크게 보기 🔍</button>
+      </div>
+
+      <div class="p-box">
+        <div style="margin-bottom:6px;"><span class="p-tag">🚌 동해 버스</span><strong>동해 하객 전용 버스</strong></div>
+        <div style="font-size:13.5px;color:var(--ink-sub);">멀리서 발걸음해 주시는 동해 하객분들을 위해<br />전용 버스를 준비했습니다. (<strong>오전 07시 10분 천자봉 출발</strong>)</div>
+      </div>
+
+      <div class="p-box">
+        <div style="margin-bottom:6px;"><span class="p-tag">🚇 지하철</span><strong>5호선 발산역 7번 출구</strong></div>
+        <div style="font-size:13.5px;color:var(--ink-sub);">7번 출구에서 도보 약 2분 거리 (약 250m)</div>
+      </div>
+
+      <div class="p-box">
+        <div style="margin-bottom:6px;"><span class="p-tag">🚍 버스</span><strong>발산역 정류장</strong></div>
+        <div style="font-size:13.5px;color:var(--ink-sub);">
+          간선 601 · 605 · 652 · 654 · 661<br />
+          지선 6629 · 6630 · 6632 · 6633 · 6642 · 6645 · 6648 · 6657 · 6712<br />
+          마을 강서06 · 일반 60 · 60-3 · 1002 · 공항 6003
+        </div>
+      </div>
+    </section>
+
+    <svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" style="background:#6f733b;"><path d="M0,0 L400,0 L400,16 Q280,32 180,14 T0,22 Z" fill="#fbf8f1"/></svg>
+    <section class="sec sec-olive">
+      <div class="num-badge">04/</div>
+      <div class="title-wrap"><h2 class="title-en">GIFT</h2><span class="title-script">마음 전하실 곳</span></div>
+      <p style="font-size:13.5px;margin:0 0 20px;opacity:0.95;">직접 참석이 어려우시더라도 축하해 주시는<br />따뜻한 마음을 담아 소중히 간직하겠습니다.</p>
+      <div class="acc-item">
+        <button type="button" class="acc-trigger"><span>신랑 측 계좌번호</span><span>▾</span></button>
+        <div class="acc-panel">신랑 고원태 · 카카오뱅크 <span style="user-select:all;-webkit-user-select:all;font-family:var(--font-mono);">3333098945595</span></div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-trigger"><span>신부 측 계좌번호</span><span>▾</span></button>
+        <div class="acc-panel">신부 차민 · NH농협 <span style="user-select:all;-webkit-user-select:all;font-family:var(--font-mono);">3021475559821</span></div>
+      </div>
+      <div style="margin:26px -22px 0;">
+        <img class="ribbon-finish" src="ribbon-finish.jpg" alt="하트와 리본 실크 마무리" />
+      </div>
+      <p style="font-family:var(--font-en);font-size:13px;letter-spacing:0.22em;color:rgba(251,248,241,0.82);margin:20px 0 0;">W ♥ M · 2027. 05. 23</p>
+    </section>
+  </div>
+
+  <div id="lightbox" class="modal"><button type="button" class="modal-close" id="lb-close">×</button><div class="lb-inner"><img id="lb-img" src="" /><div class="lb-bar"><button type="button" class="lb-nav" id="lb-prev">‹ 이전</button><span id="lb-count">1 / 30</span><button type="button" class="lb-nav" id="lb-next">다음 ›</button></div></div></div>
+  <div id="pm" class="modal"><button type="button" class="modal-close" id="pm-close">×</button><div class="zoom-card"><h3 style="margin:0 0 8px;color:var(--olive-deep);">🅿️ 이대서울병원 C관 주차 동선</h3><ol style="padding-left:18px;font-size:13.5px;line-height:1.8;"><li>이대서울병원 진입 후 <strong>「C관」</strong> 병동 유도선 따라 주차</li><li><strong>C관 엘리베이터</strong>로 1층 이동</li><li><strong>1층 남문 방향 출구</strong>로 나오면 바로 앞 식장</li><li>식장 <strong>안내데스크·태블릿</strong>에서 2시간 무료 등록</li></ol></div></div>
+
+  <script>
+    const cover = document.getElementById("cover");
+    setTimeout(() => {
+      cover.classList.add("is-fading");
+      setTimeout(() => cover.classList.add("is-hidden"), 450);
+    }, 1900);
+    const target = new Date("2027-05-23T10:50:00+09:00").getTime();
+    function tick() {
+      const d = Math.max(0, target - Date.now());
+      const days = Math.floor(d / 86400000);
+      document.getElementById("cd-dday").textContent = `D-${days}`;
+      document.getElementById("cd-d").textContent = days;
+      document.getElementById("cd-h").textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, "0");
+    }
+    tick(); setInterval(tick, 1000);
+    document.getElementById("ics-dl").href = "data:text/calendar;charset=utf-8," + encodeURIComponent("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;TZID=Asia/Seoul:20270523T105000\r\nDTEND;TZID=Asia/Seoul:20270523T125000\r\nSUMMARY:고원태 ♥ 차민 결혼식\r\nLOCATION:더뉴컨벤션웨딩 5층 제니스홀\r\nEND:VEVENT\r\nEND:VCALENDAR");
+    const order = ["01","02","18","28","30","19","29","20","09","10","05","06","24","07","08","11","23","27","25","26","12","21","22","03","13","16","17","04","14","15"];
+    const photos = order.map(id => `photos/${id}.jpg`);
+    const grid = document.getElementById("gallery-grid");
+    let exp = false;
+    photos.forEach((src, i) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.className = "gallery-item" + (i % 5 === 0 ? " is-featured" : "") + (i >= 6 ? " is-hidden" : "");
+      const img = document.createElement("img"); img.src = src; img.loading = i < 6 ? "eager" : "lazy";
+      b.appendChild(img); b.onclick = () => openLb(i); grid.appendChild(b);
+    });
+    document.getElementById("gallery-more").onclick = function () {
+      exp = !exp; grid.querySelectorAll(".gallery-item").forEach((e, i) => { if (i >= 6) e.classList.toggle("is-hidden", !exp); });
+      this.textContent = exp ? "사진 접기" : "사진 더보기 (6 / 30)";
+    };
+    let cur = 0; const lb = document.getElementById("lightbox");
+    function openLb(i) { cur = i; document.getElementById("lb-img").src = photos[cur]; document.getElementById("lb-count").textContent = `${cur+1} / ${photos.length}`; lb.classList.add("is-open"); }
+    document.getElementById("lb-close").onclick = () => lb.classList.remove("is-open");
+    document.getElementById("lb-prev").onclick = () => openLb((cur - 1 + photos.length) % photos.length);
+    document.getElementById("lb-next").onclick = () => openLb((cur + 1) % photos.length);
+    document.getElementById("open-pz").onclick = () => document.getElementById("pm").classList.add("is-open");
+    document.getElementById("pm-close").onclick = () => document.getElementById("pm").classList.remove("is-open");
+    document.querySelectorAll(".acc-trigger").forEach(b => b.onclick = () => b.parentElement.classList.toggle("is-open"));
+  </script>
+</body>
+</html>
