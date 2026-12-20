@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dfdcd7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="고원태 ♥ 차민 · 성함과 주소를 남겨 주세요" />
+  <meta property="og:description" content="2027년 5월 23일 일요일 오전 10시 50분 · 더뉴컨벤션웨딩 5층 제니스홀" />
+  <meta property="og:url" content="https://min466804-png.github.io/wontae-chamin-wedding/site/address.html" />
+  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/site/og-thumb.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <title>성함 · 주소 남기기 — 고원태 ♥ 차민</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M18 30.5C18 30.5 3 21.2 3 10.6C3 5.5 7 2 11.6 2C14.5 2 16.9 3.5 18 5.6C19.1 3.5 21.5 2 24.4 2C29 2 33 5.5 33 10.6C33 21.2 18 30.5 18 30.5Z' fill='%23878e73'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <main class="share bg-cream">
+      <div class="wrap">
+        <h1 class="share-title">Share<br />Your Details</h1>
+        <p class="share-lead">PLEASE SHARE YOUR MAILING ADDRESS<br />AND NAMES SO WE CAN SEND YOU THE<br />DETAILS OF OUR SPECIAL DAY</p>
+
+        <div class="col" style="--w:490;--mw:88vw">
+          <form class="share-form" id="shareForm" novalidate>
+            <div class="field">
+              <label for="q_names">Who should the invitation be addressed to? Please list the full name(s).</label>
+              <textarea id="q_names" name="names" class="tall" required autocomplete="name" placeholder="성함"></textarea>
+            </div>
+            <div class="field">
+              <label for="q_address">What is your mailing address?</label>
+              <textarea id="q_address" name="address" class="mid" required autocomplete="street-address" placeholder="받으실 주소"></textarea>
+            </div>
+            <div class="field">
+              <label for="q_note">Is there anything we should know to better accommodate you?</label>
+              <textarea id="q_note" name="note" class="big" placeholder="전달하실 말씀이 있다면 편하게 적어 주세요"></textarea>
+            </div>
+            <button type="submit" class="share-submit">See you there</button>
+            <p class="share-note">입력하신 내용은 청첩장 준비를 위해서만 사용됩니다.</p>
+          </form>
+
+          <div class="thanks" id="thanks" aria-live="polite">
+            <p class="t-script">Thank you!</p>
+            <p class="t-msg">
+              남겨 주신 내용이 이 기기에 저장되었습니다.<br />
+              아래 내용을 복사해 카카오톡이나 문자로 보내 주시면<br />신랑 · 신부가 꼭 확인할게요.
+            </p>
+            <textarea id="summary" readonly aria-label="남겨 주신 내용"></textarea>
+            <br />
+            <button type="button" class="copy-btn" id="copyBtn">내용 복사하기</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer address-footer">
+      <div class="wrap">
+        <p class="f-with">WITH LOVE</p>
+        <p class="f-script">Wontae &amp; Min</p>
+        <p class="f-names">고원태 · 차민</p>
+        <p class="f-date">2027. 05. 23 · 더뉴컨벤션웨딩</p>
+        <a class="f-back" href="index.html">BACK</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("shareForm");
+      var thanks = document.getElementById("thanks");
+      var summary = document.getElementById("summary");
+      var copyBtn = document.getElementById("copyBtn");
+      var KEY = "wontae-chamin-address";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var names = document.getElementById("q_names").value.trim();
+        var address = document.getElementById("q_address").value.trim();
+        var note = document.getElementById("q_note").value.trim();
+        if (!names) { document.getElementById("q_names").focus(); return; }
+        if (!address) { document.getElementById("q_address").focus(); return; }
+
+        var data = { names: names, address: address, note: note, at: new Date().toISOString() };
+        try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+
+        summary.value =
+          "성함: " + names + "\n" +
+          "주소: " + address + "\n" +
+          (note ? "남길 말: " + note + "\n" : "") +
+          "— 고원태 ♥ 차민 결혼식 (2027. 05. 23)";
+
+        form.style.display = "none";
+        thanks.classList.add("is-show");
+        thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        summary.select();
+        summary.setSelectionRange(0, summary.value.length);
+        var done = function () { copyBtn.textContent = "복사했어요 ✓"; setTimeout(function () { copyBtn.textContent = "내용 복사하기"; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary.value).then(done, function () { document.execCommand("copy"); done(); });
+        } else { document.execCommand("copy"); done(); }
+      });
+    })();
+  </script>
+</body>
+</html>
