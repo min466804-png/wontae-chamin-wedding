@@ -525,8 +525,9 @@ body.is-locked .top-btn { display: none !important; }
   white-space: nowrap;
 }
 .ptitle { font-family: var(--f-kopub); font-weight: 700; font-size: clamp(13.5px, calc(17 * var(--u)), 17px); line-height: 1.4; color: #34332c; }
-.pbody { font-family: var(--f-kr); font-size: clamp(12.5px, calc(15 * var(--u)), 15px); line-height: 1.75; color: var(--ink-soft); }
+.pbody { font-family: var(--f-kr); font-size: clamp(11.5px, calc(15 * var(--u)), 15px); line-height: 1.75; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 .pbody b, .pbody strong { font-family: var(--f-kopub); color: #34332c; font-weight: 700; }
+.pbody .pbal { display: block; text-wrap: balance; }
 .pbody .gap { display: block; height: calc(6 * var(--u)); }
 .pbtn {
   display: block; width: 100%; margin-top: calc(12 * var(--u));
