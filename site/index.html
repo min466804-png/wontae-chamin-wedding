@@ -23,8 +23,27 @@
     <!-- ================= 1. You are invited! (표지) ================= -->
     <section class="cover bg-cream" id="page-0">
       <div class="cover-wrap">
-        <div class="cover-card" id="coverCard" role="button" tabindex="0" aria-label="초대장 열기 — 클릭해서 당겨 주세요">
-          <div class="cc-window"><img src="photos/05.jpg" alt="고원태와 차민의 웨딩 사진" /></div>
+        <div class="cover-card" id="coverCard" role="button" tabindex="0" aria-expanded="false" aria-label="초대장 열기 — 클릭해서 당겨 주세요">
+          <!-- 사진 스트립(뒤 레이어): 표지 카드 뒤에 숨은 올리브 띠·사진 3장·CLICK TO PULL 문구. 당기면 아래로 내려온다 -->
+          <div class="cc-strip" aria-hidden="true">
+            <div class="cc-band"></div>
+            <figure class="cc-photo p1"><img src="photos/11.jpg" alt="" /></figure>
+            <figure class="cc-photo p2"><img src="photos/06.jpg" alt="" /></figure>
+            <figure class="cc-photo p3"><img src="photos/08.jpg" alt="" /></figure>
+            <div class="cc-band-txt">
+              <svg viewBox="0 0 101.31 35.31" preserveAspectRatio="xMidYMid meet">
+                <defs><path id="bandArc" d="M6.32,35.03 A54,54 0 0 1 94.8,35.03" fill="none" /></defs>
+                <text font-family="'Canva Pagella', 'Canva Old Standard', Georgia, serif" font-size="12" letter-spacing="1.2" fill="#dfdcd7">
+                  <textPath href="#bandArc" startOffset="50%" text-anchor="middle">CLICK TO PULL</textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+          <!-- 카드 창: 처음엔 05.jpg 사진, 당기면 23rd May 2027 날짜로 전환 -->
+          <div class="cc-window">
+            <img class="cc-win-photo" src="photos/05.jpg" alt="고원태와 차민의 웨딩 사진" />
+            <div class="cc-datewin" aria-hidden="true"><span>23rd</span><span>May</span><span>2027</span></div>
+          </div>
           <img class="cc-cardimg" src="assets/card.png" alt="" aria-hidden="true" />
           <div class="cc-t wontae">Wontae</div>
           <div class="cc-t min">Min</div>
@@ -34,17 +53,11 @@
           <div class="cc-nm bride">차 민</div>
           <div class="cc-dates">2027. 05. 23 SUN<br />10:50 AM</div>
           <div class="cc-venue">더뉴컨벤션웨딩 5층 제니스홀</div>
-          <div class="cc-band" aria-hidden="true"></div>
-          <div class="cc-band-txt" aria-hidden="true">
-            <svg viewBox="0 0 101.31 35.31" preserveAspectRatio="xMidYMid meet">
-              <defs><path id="bandArc" d="M6.32,35.03 A54,54 0 0 1 94.8,35.03" fill="none" /></defs>
-              <text font-family="'Canva Pagella', 'Canva Old Standard', Georgia, serif" font-size="12" letter-spacing="1.2" fill="#dfdcd7">
-                <textPath href="#bandArc" startOffset="50%" text-anchor="middle">CLICK TO PULL</textPath>
-              </text>
-            </svg>
+          <!-- 사진 스트립(앞 레이어): 금색 고리·리본. 스트립과 함께 움직인다 -->
+          <div class="cc-strip-front" aria-hidden="true">
+            <img class="cc-ring" src="assets/ring.png" alt="" />
+            <img class="cc-ribbon" src="assets/ribbon.png" alt="" />
           </div>
-          <img class="cc-ring" src="assets/ring.png" alt="" aria-hidden="true" />
-          <img class="cc-ribbon" src="assets/ribbon.png" alt="" aria-hidden="true" />
         </div>
       </div>
     </section>
@@ -261,25 +274,52 @@
   <button type="button" class="top-btn" id="top-btn" aria-label="맨 위로">↑</button>
 
   <script>
-    /* ---------- 표지: CLICK TO PULL ---------- */
+    /* ---------- 표지: CLICK TO PULL → 카드 창 날짜 전환 + 사진 스트립이 주르륵 내려온다 ---------- */
     (function () {
       var card = document.getElementById("coverCard");
-      var target = document.getElementById("page-1");
-      var busy = false;
-      function pull() {
-        if (busy) return;
-        busy = true;
-        card.classList.add("is-pulling");
-        setTimeout(function () {
-          document.getElementById("page-1").scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 260);
-        setTimeout(function () { card.classList.remove("is-pulling"); busy = false; }, 900);
+      var cover = document.getElementById("page-0");
+      var scrollTimer = null;
+      function isOpen() { return card.classList.contains("is-open"); }
+
+      function setOpen(open) {
+        card.classList.toggle("is-open", open);
+        card.setAttribute("aria-expanded", String(open));
+        card.setAttribute("aria-label", open ? "초대장 접기 — 다시 누르면 접혀요" : "초대장 열기 — 클릭해서 당겨 주세요");
       }
-      card.addEventListener("click", pull);
+
+      function open() {
+        if (isOpen()) return;
+        card.classList.add("is-pulling");
+        setOpen(true);
+        setTimeout(function () { card.classList.remove("is-pulling"); }, 700);
+        clearTimeout(scrollTimer);
+        /* 스트립이 카드 아래로 어느 정도 내려온 뒤, 내려온 사진 스트립이 한눈에 보이도록 스크롤 */
+        scrollTimer = setTimeout(function () {
+          if (!isOpen()) return;
+          var r = card.getBoundingClientRect();
+          /* Canva 모바일 미리보기와 같은 구도: 카드 윗부분(제목)은 지나가고 날짜 창부터 사진 스트립·고리·리본까지 한 화면에 */
+          var top = r.top + window.scrollY + r.width * 0.55;
+          window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: "smooth" });
+        }, 430);
+      }
+
+      function close() {
+        if (!isOpen()) return;
+        clearTimeout(scrollTimer);
+        setOpen(false);
+        scrollTimer = setTimeout(function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 220);
+      }
+
+      function toggle() { if (isOpen()) close(); else open(); }
+
+      card.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
       card.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pull(); }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
       });
-      document.querySelector(".cc-band").addEventListener("click", function (e) { e.stopPropagation(); pull(); });
+      /* 펼쳐진 스트립 부분이나 표지 여백을 눌러도 다시 접힌다 */
+      cover.addEventListener("click", function () { if (isOpen()) close(); });
     })();
 
     /* ---------- 카운트다운 ---------- */

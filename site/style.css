@@ -104,23 +104,43 @@ a { color: inherit; }
   cursor: pointer;
   outline: none;
   -webkit-user-select: none; user-select: none;
+  /* 당기면 사진 스트립이 내려오는 만큼 아래 초대 글(#page-1)을 밀어 내려 공간을 확보한다 */
+  transition: margin-bottom 1.05s cubic-bezier(.22, .61, .36, 1);
 }
+.cover-card.is-open { margin-bottom: 188.8cqw; }
 .cc-cardimg {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  z-index: 2; pointer-events: none;
+  z-index: 3; pointer-events: none;
   filter: drop-shadow(0 calc(5 * var(--u)) calc(11 * var(--u)) rgba(96, 89, 62, 0.18));
 }
 .cc-window {
   position: absolute;
   left: 31.2%; top: 43.9%;
   width: 36.7%; height: 20.5%;
-  z-index: 1; overflow: hidden;
+  z-index: 2; overflow: hidden;
 }
 .cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+/* 카드 창에 나중에 나타나는 "23rd / May / 2027" — Canva 실측: Pagella, #787d5d, 3줄 가운데 정렬 */
+.cc-window .cc-win-photo { transition: opacity 0.45s ease; }
+.cover-card.is-open .cc-window .cc-win-photo { opacity: 0; }
+.cc-datewin {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg);
+  font-family: var(--f-pagella); font-weight: 400;
+  font-size: 10cqw; line-height: 0.92; letter-spacing: 0;
+  color: #787d5d; text-align: center;
+  opacity: 0;
+  box-shadow: inset 0 calc(0.7cqw) calc(1.2cqw) rgba(120, 115, 95, 0.18);
+  transition: opacity 0.5s ease;
+}
+.cc-datewin span { display: block; }
+.cc-datewin span:first-child { font-size: 0.95em; }
+.cover-card.is-open .cc-datewin { opacity: 1; transition-delay: 0.18s; }
 
 /* 표지 제목 — Canva 표지 그룹(웹사이트 버전) 실측: 카드 341.3×594.8 design px 기준 cqw(카드 폭 1% = 1cqw = 3.413px) */
 .cc-t {
-  position: absolute; z-index: 3;
+  position: absolute; z-index: 4;
   text-align: center; white-space: nowrap;
   font-family: var(--f-script); font-weight: 400;
   color: #787d5d;
@@ -132,55 +152,81 @@ a { color: inherit; }
 .cc-t.amp    { left: 27.918cqw; top: 36.47cqw; width: 17.065cqw; height: 13.173cqw; font-size: 11.09cqw; line-height: 11.955cqw; }
 
 .cc-nm {
-  position: absolute; z-index: 3; text-align: center; white-space: nowrap;
+  position: absolute; z-index: 4; text-align: center; white-space: nowrap;
   font-family: var(--f-kopub); font-weight: 400;
   font-size: 7.423cqw; line-height: 7.91cqw;
   color: #787d5d;
 }
 .cc-nm.groom { left: 23.87cqw; top: 59.28cqw; width: 20.84cqw; }
 .cc-nm.bride { left: 50.35cqw; top: 59.28cqw; width: 25.11cqw; }
-.cc-heart { position: absolute; z-index: 3; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--olive); }
+.cc-heart { position: absolute; z-index: 4; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--olive); }
 
 .cc-dates {
   position: absolute; left: 25.47cqw; top: 121.12cqw; width: 49.94cqw;
-  z-index: 3; text-align: center;
+  z-index: 4; text-align: center;
   font-family: var(--f-pagella); font-weight: 400;
   font-size: 4.375cqw; line-height: 6.74cqw;
   letter-spacing: 0.4375cqw; color: #787d5d;
 }
 .cc-venue {
   position: absolute; left: 21.14cqw; top: 143.15cqw; width: 56.94cqw;
-  z-index: 3; text-align: center; white-space: nowrap;
+  z-index: 4; text-align: center; white-space: nowrap;
   font-family: var(--f-kopub); font-weight: 400;
   font-size: 4.14cqw; line-height: 6.445cqw;
   letter-spacing: 0.414cqw; color: #787d5d;
 }
 
-/* 리본 밴드(올리브 반원): Canva에서는 카드 PNG의 아치형 노치 뒤에 올리브 색면이 보이는 구조.
-   카드 이미지(z-index 2) 뒤에 깔아 두어 노치 모양 그대로 아치가 드러나게 한다 (노치 바닥 = 카드 여백 위 종이 끝 167.48cqw). */
+/* ===== 사진 스트립 (Canva 1·2페이지 실측: 카드 폭 1cqw 기준) =====
+   1) .cc-strip — 뒤 레이어(올리브 띠·사진 3장·CLICK TO PULL 문구): 카드 이미지(z 3) 뒤에 깔린다
+   2) .cc-strip-front — 앞 레이어(금색 고리·리본): 카드 이미지 위에 놓인다
+   처음엔 카드 안에 접혀 숨어 있다가(.is-open) 둘 다 아래로 130cqw 내려와 카드 밑으로 펼쳐진다.
+   카드 아래로 내려온 모습 기준: 사진1 윗변이 아치 노치 안에 살짝 걸치고, 띠는 카드 종이 끝(167.48cqw)부터 보인다. */
+.cc-strip, .cc-strip-front {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 1.05s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+.cc-strip { z-index: 1; }
+.cc-strip-front { z-index: 5; }
+.cover-card.is-open .cc-strip,
+.cover-card.is-open .cc-strip-front { transform: translateY(130cqw); }
+
+/* 올리브 띠: 카드 PNG의 아치형 노치 뒤에 올리브 색면이 보이는 구조 (노치 바닥 = 카드 여백 위 종이 끝 167.45cqw).
+   펼치면 이 띠가 내려와 사진 3장이 올라앉는 스트립 바탕이 된다. */
 .cc-band {
-  position: absolute; left: 34.0cqw; top: 154.2cqw;
-  width: 30.6cqw; height: 13.25cqw;
+  position: absolute; left: 22.5cqw; top: 15.0cqw;
+  width: 56.3cqw; height: 152.45cqw;
   z-index: 1;
   background: var(--olive);
 }
+/* 스트립 사진 3장: 위에서부터 11.jpg · 06.jpg · 08.jpg (Canva 원본과 같은 순서·같은 크롭) */
+.cc-photo { position: absolute; margin: 0; overflow: hidden; z-index: 2; }
+.cc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cc-photo.p1 { left: 29.9cqw; top: 26.14cqw; width: 40.25cqw; height: 43.26cqw; }
+.cc-photo.p1 img { object-position: 50% 50%; }
+.cc-photo.p2 { left: 29.9cqw; top: 70.58cqw; width: 40.25cqw; height: 41.85cqw; }
+.cc-photo.p2 img { object-position: 50% 7%; }
+.cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
+.cc-photo.p3 img { object-position: 50% 11%; }
 /* "CLICK TO PULL" 아크 문구 — Canva 실측(카드 기준): 박스 left 37.09cqw, top 157.51cqw, 23.73×8.26cqw
    (101.31×35.31 단위를 0.8배), Pagella 12px×0.8=9.6px, 자간 0.1em */
 .cc-band-txt {
   position: absolute; left: 37.09cqw; top: 157.51cqw;
   width: 23.73cqw; height: 8.26cqw;
-  z-index: 5; pointer-events: none;
+  z-index: 3; pointer-events: none;
 }
 .cc-band-txt svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 .cc-ring {
   position: absolute; left: 44.71cqw; top: 160.53cqw;
-  width: 9.20cqw; z-index: 3; pointer-events: none;
+  width: 9.20cqw; z-index: 1; pointer-events: none;
 }
 .cc-ribbon {
   position: absolute; left: calc(50% - 4.45cqw); bottom: -55.79cqw;
   transform: translateX(-50%);
-  width: 42.75cqw; z-index: 4; pointer-events: none;
+  width: 42.75cqw; z-index: 2; pointer-events: none;
   filter: drop-shadow(0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(96, 89, 62, 0.2));
   transition: transform 0.45s cubic-bezier(.34,1.3,.64,1);
 }
