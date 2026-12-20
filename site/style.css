@@ -85,22 +85,39 @@ a { color: inherit; }
 @media (min-width: 740px) { .col { width: calc(var(--w) * var(--u)); } }
 
 /* ============================ 1. 표지 (You are invited!) ============================ */
-.cover { padding-top: calc(268 * var(--u)); padding-bottom: 0; text-align: center; }
+/* 표지 카드(높이 174.24cqw) + 카드 아래로 늘어진 리본(55.79cqw) = 230.03cqw 가 한 화면 높이에 들어오도록
+   카드 폭을 정하고(최대 80vw / 341u), 남는 세로 공간의 절반을 위 여백으로 주어 화면 가운데에 놓는다.
+   (2.3424 = 카드 높이 798/458 + 카드 아래 여백 60cqw) */
+.cover {
+  --cover-w: min(80vw, calc((100svh - 48px) * 0.4269));
+  min-height: 100svh;
+  padding-top: max(16px, calc((100svh - var(--cover-w) * 2.3424) / 2));
+  padding-bottom: 0;
+  text-align: center;
+}
 
 .cover-wrap {
   container-type: inline-size;
-  width: 80vw;
+  width: var(--cover-w);
   margin: 0 auto;
   position: relative;
   z-index: 2;
 }
-@media (min-width: 740px) { .cover-wrap { width: calc(341 * var(--u)); } }
+@media (min-width: 740px) {
+  .cover { --cover-w: min(calc(341 * var(--u)), calc((100svh - 48px) * 0.4269)); }
+}
+
+/* ===== 첫 진입 잠금: 표지만 한 화면에 보여 주고 아래 본문(#page-1~푸터)은 감춘다 =====
+   CLICK TO PULL(표지 카드)을 누르면 JS가 body.is-locked를 떼어 본문을 열고 스크롤을 푼다. */
+body.is-locked { overflow: hidden; }
+body.is-locked .page > :not(#page-0) { display: none; }
+body.is-locked .top-btn { display: none !important; }
 
 .cover-card {
   position: relative;
   width: 100%;
   aspect-ratio: 458 / 798;
-  margin: 0 0 60cqw;
+  margin: 0 0 60cqw; /* 리본이 카드 아래로 내려오는 만큼(55.79cqw)의 자리 */
   cursor: pointer;
   outline: none;
   -webkit-user-select: none; user-select: none;
