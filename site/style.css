@@ -527,6 +527,14 @@ body.is-locked .top-btn { display: none !important; }
 .ptitle { font-family: var(--f-kopub); font-weight: 700; font-size: clamp(13.5px, calc(17 * var(--u)), 17px); line-height: 1.4; color: #34332c; }
 .pbody { font-family: var(--f-kr); font-size: clamp(11.5px, calc(15 * var(--u)), 15px); line-height: 1.75; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 .pbody b, .pbody strong { font-family: var(--f-kopub); color: #34332c; font-weight: 700; }
+/* 이대서울병원 C관 박스: 제목 줄과 첫 안내 줄을 한 제목처럼 이어 읽히게 (같은 크기·좁은 줄간격) */
+.pbox-c .phead { margin-bottom: 0; }
+.pbox-c .plead {
+  display: block;
+  margin: calc(1 * var(--u)) 0 clamp(6px, calc(12 * var(--u)), 12px);
+  font-size: clamp(13.5px, calc(17 * var(--u)), 17px);
+  line-height: 1.4;
+}
 .pbody .pbal { display: block; text-wrap: balance; }
 .pbody .nw { white-space: nowrap; }
 .pbody .gap { display: block; height: calc(6 * var(--u)); }
