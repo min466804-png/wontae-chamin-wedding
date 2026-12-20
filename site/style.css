@@ -528,6 +528,7 @@ body.is-locked .top-btn { display: none !important; }
 .pbody { font-family: var(--f-kr); font-size: clamp(11.5px, calc(15 * var(--u)), 15px); line-height: 1.75; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 .pbody b, .pbody strong { font-family: var(--f-kopub); color: #34332c; font-weight: 700; }
 .pbody .pbal { display: block; text-wrap: balance; }
+.pbody .nw { white-space: nowrap; }
 .pbody .gap { display: block; height: calc(6 * var(--u)); }
 .pbtn {
   display: block; width: 100%; margin-top: calc(12 * var(--u));
