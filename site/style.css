@@ -91,7 +91,7 @@ a { color: inherit; }
   width: 40.8%; height: 22.3%;
   z-index: 1; overflow: hidden;
 }
-.cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; display: block; }
+.cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
 
 .cc-title {
   position: absolute; left: 0; right: 0; top: 4.4%;
