@@ -118,6 +118,7 @@ a { color: inherit; }
   left: 31.2%; top: 43.9%;
   width: 36.7%; height: 20.5%;
   z-index: 2; overflow: hidden;
+  background: var(--bg); /* 사진이 빠질 때 뒤의 올리브 띠가 비치지 않도록 창 바탕을 페이지 색으로 막아 둔다 */
 }
 .cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
 /* 카드 창에 나중에 나타나는 "23rd / May / 2027" — Canva 실측: Pagella, #787d5d, 3줄 가운데 정렬 */
