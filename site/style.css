@@ -175,7 +175,7 @@ a { color: inherit; }
 
 .cc-ring {
   position: absolute; left: 44.71cqw; top: 160.53cqw;
-  width: 9.20cqw; z-index: 6; pointer-events: none;
+  width: 9.20cqw; z-index: 3; pointer-events: none;
 }
 .cc-ribbon {
   position: absolute; left: calc(50% - 4.45cqw); bottom: -55.79cqw;
