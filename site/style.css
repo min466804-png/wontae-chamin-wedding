@@ -607,6 +607,36 @@ body.is-locked .top-btn { display: none !important; }
 }
 .top-btn.is-show { display: flex; }
 
+/* 배경음악 켜기/끄기 (오른쪽 위 작은 원형 버튼 — 표지 잠금 상태에서도 항상 보인다) */
+.bgm-btn {
+  position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px;
+  width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(120,125,93,.55); background: rgba(223,220,215,.88); color: var(--olive-deep);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 60;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 1px 4px rgba(60,66,40,.12);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+}
+.bgm-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* 누르는 영역을 48px로 넓힘 */
+.bgm-btn svg { width: 19px; height: 19px; display: block; }
+.bgm-btn .bgm-note { transition: opacity .2s ease; }
+.bgm-btn .bgm-slash { display: none; }
+.bgm-btn.is-playing::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(135,142,115,.55);
+  animation: bgm-pulse 2.4s ease-out infinite;
+}
+@keyframes bgm-pulse {
+  0% { transform: scale(.92); opacity: .75; }
+  70%, 100% { transform: scale(1.28); opacity: 0; }
+}
+.bgm-btn:not(.is-playing) { background: rgba(223,220,215,.74); border-color: rgba(120,125,93,.36); color: rgba(120,125,93,.82); }
+.bgm-btn:not(.is-playing) .bgm-note { opacity: .55; }
+.bgm-btn:not(.is-playing) .bgm-slash { display: block; }
+.bgm-btn:active { transform: scale(.95); }
+.bgm-btn:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+
 /* ============================ 9. Address collection (address.html) ============================ */
 .share { text-align: center; padding: calc(165 * var(--u)) 0 calc(90 * var(--u)); }
 .share-title { margin: 0; font-family: var(--f-script); font-weight: 400; font-size: calc(76 * var(--u)); line-height: 0.82; color: #727a54; }
@@ -664,4 +694,5 @@ body.is-locked .top-btn { display: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
   .tw .tw-ch { opacity: 1 !important; animation: none !important; }
+  .bgm-btn.is-playing::after { animation: none !important; opacity: .35; transform: none; }
 }
