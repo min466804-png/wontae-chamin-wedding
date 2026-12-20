@@ -12,6 +12,25 @@
 @font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-SemiBold.woff") format("woff"); font-weight: 600 700; font-display: swap; }
 
+/* ---- Canva 원본이 실제로 쓰는 웹폰트 (font-public.canva.com 에서 받은 파일 그대로) ---- */
+@font-face { font-family: "Canva New Icon Script"; src: url("fonts/CanvaNewIconScript-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-700i.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Canva KoPub Batang"; src: url("fonts/CanvaKoPubBatang-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva KoPub Batang"; src: url("fonts/CanvaKoPubBatang-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Old Standard"; src: url("fonts/CanvaOldStandard-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Old Standard"; src: url("fonts/CanvaOldStandard-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Canva Old Standard"; src: url("fonts/CanvaOldStandard-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva 210 Didim"; src: url("fonts/Canva210Didim-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva 210 Didim"; src: url("fonts/Canva210Didim-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Noto Serif KR"; src: url("fonts/CanvaNotoSerifKR-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Noto Serif KR"; src: url("fonts/CanvaNotoSerifKR-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Georgia"; src: url("fonts/CanvaGeorgia-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Wondshe"; src: url("fonts/CanvaWondshe-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Beth Ellen"; src: url("fonts/CanvaBethEllen-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
 :root {
   /* 1366px 화면에서 1px, 390px 화면에서 약 0.475px 이 되는 스케일 단위 */
   --u: clamp(0.475px, calc(0.265px + 0.0538vw), 1px);
@@ -23,11 +42,17 @@
   --ink-soft: #6f6d63;
   --cream: #dfdcd7;     /* 올리브 배경 위 크림 글씨 */
 
-  --f-serif: "Old Standard TT", "Hahmlet", Georgia, serif;
-  --f-kr: "Hahmlet", "Old Standard TT", Georgia, serif;
-  --f-script: "Great Vibes", cursive;
-  --f-hand: "Beth Ellen", cursive;
+  --f-serif: "Canva Old Standard", "Old Standard TT", Georgia, serif;
+  --f-kr: "Hahmlet", "Canva Old Standard", Georgia, serif;
+  --f-script: "Canva New Icon Script", "Great Vibes", cursive;
+  --f-hand: "Canva Beth Ellen", "Beth Ellen", cursive;
   --f-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --f-pagella: "Canva Pagella", "Canva Old Standard", Georgia, serif;
+  --f-kopub: "Canva KoPub Batang", "Canva Noto Serif KR", serif;
+  --f-210: "Canva 210 Didim", "Canva Noto Serif KR", serif;
+  --f-noto: "Canva Noto Serif KR", "Canva 210 Didim", serif;
+  --f-georgia: "Canva Georgia", Georgia, serif;
+  --f-wondshe: "Canva Wondshe", cursive;
 
   --noise: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
 }
@@ -87,46 +112,48 @@ a { color: inherit; }
 }
 .cc-window {
   position: absolute;
-  left: 29.6%; top: 42.8%;
-  width: 40.8%; height: 22.3%;
+  left: 31.2%; top: 43.9%;
+  width: 36.7%; height: 20.5%;
   z-index: 1; overflow: hidden;
 }
 .cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
 
-.cc-title {
-  position: absolute; left: 0; right: 0; top: 4.4%;
-  z-index: 3; text-align: center;
+/* 표지 제목 — Canva 표지 그룹(웹사이트 버전) 실측: 카드 341.3×594.8 design px 기준 cqw(카드 폭 1% = 1cqw = 3.413px) */
+.cc-t {
+  position: absolute; z-index: 3;
+  text-align: center; white-space: nowrap;
   font-family: var(--f-script); font-weight: 400;
-  color: #727a54;
-  line-height: 1.02;
+  color: #787d5d;
+  transform: rotate(-9.3492deg);
+  transform-origin: 50% 50%;
 }
-.cc-title .l1 { display: block; font-size: 18.4cqw; margin-right: 1.5cqw; }
-.cc-title .l2 { display: block; font-size: 18.6cqw; margin-top: -1.4cqw; }
-.cc-title .amp { font-size: 12.0cqw; margin-right: 2.6cqw; }
+.cc-t.wontae { left: 5.087cqw; top: 14.82cqw; width: 75.48cqw; height: 19.765cqw; font-size: 16.68cqw; line-height: 17.93cqw; }
+.cc-t.min    { left: 28.125cqw; top: 27.94cqw; width: 73.905cqw; height: 20.24cqw; font-size: 17.03cqw; line-height: 23.65cqw; }
+.cc-t.amp    { left: 27.918cqw; top: 37.06cqw; width: 17.065cqw; height: 13.173cqw; font-size: 11.09cqw; line-height: 11.955cqw; }
 
-.cc-names {
-  position: absolute; left: 0; right: 0; top: 32.3%;
-  z-index: 3;
-  display: flex; align-items: center; justify-content: center;
-  gap: 2.1cqw;
-  font-family: var(--f-kr); font-weight: 500;
-  font-size: 7.43cqw; line-height: 1.2;
-  letter-spacing: 0.1em;
-  color: var(--olive-deep);
+.cc-nm {
+  position: absolute; z-index: 3; text-align: center; white-space: nowrap;
+  font-family: var(--f-kopub); font-weight: 400;
+  font-size: 7.423cqw; line-height: 7.91cqw;
+  color: #787d5d;
 }
-.cc-names .heart { width: 2.9cqw; height: 2.9cqw; fill: var(--olive); flex: none; }
+.cc-nm.groom { left: 23.87cqw; top: 59.63cqw; width: 20.84cqw; }
+.cc-nm.bride { left: 50.35cqw; top: 59.63cqw; width: 25.11cqw; }
+.cc-heart { position: absolute; z-index: 3; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--olive); }
 
 .cc-dates {
-  position: absolute; left: 0; right: 0; top: 71.8%;
+  position: absolute; left: 25.47cqw; top: 121.12cqw; width: 49.94cqw;
   z-index: 3; text-align: center;
-  font-family: var(--f-serif); font-size: 4.38cqw; line-height: 1.58;
-  letter-spacing: 0.1em; color: var(--olive-deep);
+  font-family: var(--f-pagella); font-weight: 400;
+  font-size: 4.375cqw; line-height: 6.74cqw;
+  letter-spacing: 0.4375cqw; color: #787d5d;
 }
 .cc-venue {
-  position: absolute; left: 0; right: 0; top: 85.4%;
+  position: absolute; left: 21.14cqw; top: 143.15cqw; width: 56.94cqw;
   z-index: 3; text-align: center;
-  font-family: var(--f-kr); font-weight: 400;
-  font-size: 4.14cqw; letter-spacing: 0.1em; color: var(--olive-deep);
+  font-family: var(--f-kopub); font-weight: 400;
+  font-size: 4.14cqw; line-height: 6.445cqw;
+  letter-spacing: 0.414cqw; color: #787d5d;
 }
 
 .cc-band {
@@ -173,10 +200,10 @@ a { color: inherit; }
 @keyframes hintPulse { 0%,100% { opacity: 0; } 50% { opacity: .75; } }
 
 /* ============================ 2. INVITATION ============================ */
-.invite { text-align: center; padding-bottom: calc(112 * var(--u)); }
+.invite { text-align: center; padding-bottom: calc(101 * var(--u)); }
 
 .emblem {
-  width: calc(132 * var(--u)); height: calc(152 * var(--u));
+  width: calc(121.2 * var(--u)); height: calc(176.2 * var(--u));
   margin: calc(48 * var(--u)) auto 0;
   position: relative;
   border-radius: 50%;
@@ -186,92 +213,95 @@ a { color: inherit; }
 }
 .emblem span {
   position: absolute;
-  font-family: var(--f-script); font-weight: 400; line-height: 1;
+  font-family: var(--f-wondshe); font-weight: 400; line-height: 1;
   color: #f7f5ee;
   text-shadow: 0 calc(1 * var(--u)) calc(1 * var(--u)) rgba(132, 127, 106, 0.55), 0 0 calc(2 * var(--u)) rgba(255,255,255,0.5);
 }
-.emblem .w { font-size: calc(52 * var(--u)); left: 15%; top: 20%; }
-.emblem .m { font-size: calc(56 * var(--u)); left: 47%; top: 46%; }
+.emblem .w { left: 0; top: -6.7%; width: 72.2%; text-align: center; font-size: calc(58.5 * var(--u)); line-height: calc(81 * var(--u)); }
+.emblem .m { left: 17.3%; top: 10.2%; width: 65.3%; text-align: center; font-size: calc(63.2 * var(--u)); line-height: calc(87.6 * var(--u)); }
 
 .inv-title {
-  margin: calc(96 * var(--u)) 0 0;
+  margin: calc(67 * var(--u)) 0 0;
   font-family: var(--f-serif); font-weight: 400;
-  font-size: calc(61.33 * var(--u)); line-height: 1; letter-spacing: 0.015em;
+  font-size: calc(61.33 * var(--u)); line-height: calc(66 * var(--u)); letter-spacing: normal;
   color: var(--olive-deep);
 }
 .inv-sub {
-  margin: calc(22 * var(--u)) 0 0;
-  font-family: var(--f-kr); font-weight: 400;
-  font-size: calc(34.67 * var(--u)); line-height: 1.15; letter-spacing: 0.04em;
+  margin: calc(13.7 * var(--u)) 0 0;
+  font-family: var(--f-210); font-weight: 400;
+  font-size: calc(34.67 * var(--u)); line-height: calc(37 * var(--u)); letter-spacing: normal;
   color: var(--olive-deep);
 }
-.inv-body { margin-top: calc(60 * var(--u)); color: var(--olive-deep); }
-.inv-body p { margin: 0; font-size: calc(33.33 * var(--u)); letter-spacing: 0.01em; }
-.inv-body .b1 { line-height: calc(46 / 33.33); }
-.inv-body .b2 { margin-top: calc(84 * var(--u)); line-height: calc(52 / 33.33); }
+.inv-body { margin-top: calc(71.4 * var(--u)); color: var(--olive-deep); }
+.inv-body p { margin: 0; font-family: var(--f-210); font-weight: 400; font-size: calc(33.33 * var(--u)); letter-spacing: normal; }
+.inv-body .b1 { line-height: calc(46 * var(--u)); }
+.inv-body .b2 { margin-top: calc(83.2 * var(--u)); line-height: calc(52 * var(--u)); }
 
 .rule-row {
   position: relative;
   display: flex; align-items: center; justify-content: center;
-  gap: calc(70 * var(--u));
-  height: calc(30 * var(--u));
-  margin-top: calc(68 * var(--u));
+  gap: calc(71.2 * var(--u));
+  height: calc(35 * var(--u));
+  margin-top: calc(76.6 * var(--u));
 }
 .rule-row .bar { display: block; width: calc(263 * var(--u)); height: calc(8 * var(--u)); background: var(--olive); }
 .rule-row .bar.r { width: calc(265 * var(--u)); }
 .rule-row .heart {
   position: absolute; left: 50%; top: 50%;
   width: calc(27 * var(--u)); height: calc(27 * var(--u));
-  transform: translate(-50%, -62%);
+  transform: translate(-50%, -53%);
   fill: var(--olive);
 }
 
 .couple {
   position: relative;
   width: 94vw;
-  margin: calc(2 * var(--u)) auto 0;
-  display: grid; grid-template-columns: 1fr calc(48 * var(--u)) 1fr;
+  margin: calc(-4 * var(--u)) auto 0;
+  display: grid; grid-template-columns: 1fr calc(40 * var(--u)) 1fr;
   align-items: start;
   color: var(--ink);
 }
-@media (min-width: 740px) { .couple { width: calc(640 * var(--u)); } }
+@media (min-width: 740px) {
+  .couple { width: calc(556 * var(--u)); grid-template-columns: calc(220 * var(--u)) calc(116 * var(--u)) calc(220 * var(--u)); }
+}
 .couple .side { text-align: center; min-width: 0; }
 .couple .role {
-  font-family: var(--f-serif); font-size: calc(29.33 * var(--u));
-  line-height: 1.1; letter-spacing: 0.05em;
-  margin-bottom: calc(-14 * var(--u));
+  font-family: var(--f-georgia); font-size: calc(29.33 * var(--u));
+  line-height: calc(35 * var(--u)); letter-spacing: normal;
+  margin-bottom: calc(-9 * var(--u));
 }
 .couple .name {
-  font-family: var(--f-kr); font-weight: 600;
-  font-size: calc(50.67 * var(--u)); line-height: 1.15; letter-spacing: 0.02em;
+  font-family: var(--f-noto); font-weight: 700;
+  font-size: calc(50.67 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: normal;
   color: var(--ink);
 }
 .couple .parents {
-  margin-top: calc(7 * var(--u));
-  font-family: var(--f-kr); font-weight: 400;
-  font-size: calc(28 * var(--u)); line-height: 1.25; letter-spacing: 0.0em;
+  margin-top: calc(13.2 * var(--u));
+  font-family: var(--f-noto); font-weight: 400;
+  font-size: calc(23.6 * var(--u)); line-height: calc(27.8 * var(--u)); letter-spacing: normal;
   white-space: nowrap;
 }
+.couple .side:last-child .parents { font-size: calc(23.0 * var(--u)); line-height: calc(27.1 * var(--u)); }
 .couple .amp2 {
-  font-family: var(--f-serif); font-weight: 400;
-  font-size: calc(50.67 * var(--u)); line-height: 1.15;
+  font-family: var(--f-pagella); font-weight: 400;
+  font-size: calc(50.67 * var(--u)); line-height: calc(60 * var(--u));
   text-align: center; color: var(--ink);
-  margin-top: calc(24 * var(--u));
+  margin-top: calc(25 * var(--u));
 }
 
 .bar-bottom {
   width: 90vw; max-width: 100%;
   height: calc(8 * var(--u));
   background: var(--olive);
-  margin: calc(20 * var(--u)) auto 0;
+  margin: calc(6 * var(--u)) auto 0;
 }
 @media (min-width: 740px) { .bar-bottom { width: calc(600 * var(--u)); } }
 
-.when { margin-top: calc(60 * var(--u)); }
+.when { margin-top: calc(66.9 * var(--u)); }
 .when p {
   margin: 0;
-  font-family: var(--f-kr); font-weight: 400;
-  font-size: calc(35 * var(--u)); line-height: calc(57 / 35); letter-spacing: 0.01em;
+  font-family: var(--f-210); font-weight: 400;
+  font-size: calc(36 * var(--u)); line-height: calc(57 * var(--u)); letter-spacing: normal;
   color: var(--olive-deep);
 }
 
@@ -317,26 +347,48 @@ a { color: inherit; }
 }
 
 /* ============================ 4. GIF 히어로 ============================ */
-.gife { position: relative; text-align: center; padding-top: calc(36 * var(--u)); padding-bottom: calc(24 * var(--u)); }
+/* Canva 실측(1366×880 design px): 제목 translate(405.14, 44.45) 555.7×62.9 · Beth Ellen 72px×0.7312
+   스테이지 translate(235.6, 124.42) 894.8×631.16 (GIF를 위아래 133.11px 잘라 보여줌) · 스크립트 translate(596.03, 679.58) 700×152 · rotate(-6deg) · 64px */
+.gife { position: relative; text-align: center; padding: 0; }
+.gife-frame {
+  position: relative;
+  width: min(100%, calc(1366 * var(--u)));
+  margin: 0 auto;
+  aspect-ratio: 1366 / 880;
+  container-type: inline-size;
+}
 .gife-title {
-  margin: 0;
+  position: absolute; left: 29.66cqw; top: 3.254cqw;
+  width: 40.68cqw; height: 4.603cqw;
+  margin: 0; padding: 0;
   font-family: var(--f-hand); font-weight: 400;
-  font-size: calc(72 * var(--u)); line-height: 1.1; letter-spacing: 0.01em;
+  font-size: 3.854cqw; line-height: 4.603cqw; letter-spacing: 0;
   color: var(--cream);
-  transform: scaleX(0.72);
-  transform-origin: 50% 50%;
+  text-align: center; white-space: nowrap;
 }
-.gife-stage { position: relative; }
-.gife-stage img.gif { width: 100%; height: auto; aspect-ratio: 694 / 696; display: block; }
+.gife-stage {
+  position: absolute; left: 17.247cqw; top: 9.108cqw;
+  width: 65.505cqw; height: 46.204cqw;
+  overflow: hidden;
+}
+.gife-stage img.gif { position: absolute; left: 0; top: -9.744cqw; width: 100%; height: auto; display: block; }
 .gife-script {
-  position: absolute; right: -3%; bottom: 3%;
-  width: 62%; text-align: center;
+  position: absolute; left: 43.633cqw; top: 49.75cqw;
+  width: 51.244cqw; height: 11.127cqw;
+  margin: 0; padding: 0; text-align: center;
   font-family: var(--f-hand); font-weight: 400;
-  font-size: calc(62 * var(--u)); line-height: 0.98;
+  font-size: 4.685cqw; line-height: 5.564cqw; letter-spacing: 0;
   color: var(--cream);
-  transform: rotate(-5deg) scaleX(0.74);
-  text-shadow: 0 1px calc(10 * var(--u)) rgba(70, 75, 50, 0.25);
+  transform: rotate(-6deg);
+  transform-origin: 50% 50%;
+  text-shadow: 0 1px calc(10 * var(--u)) rgba(70, 75, 50, 0.22);
 }
+
+/* 타자기(타이핑) 등장 효과 — JS가 글자를 .tw-ch 스팬으로 쪼갤 때만 숨김 상태가 생김 (JS 없으면 그대로 보임) */
+.tw .tw-w { display: inline-block; white-space: nowrap; }
+.tw .tw-ch { opacity: 0; }
+.tw.is-in .tw-ch { animation: twIn 1ms linear forwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes twIn { to { opacity: 1; } }
 
 /* ============================ 5. GALLERY ============================ */
 .gallery { text-align: center; padding: calc(84 * var(--u)) 0 calc(76 * var(--u)); }
@@ -447,10 +499,10 @@ a { color: inherit; }
   background: linear-gradient(rgba(76, 82, 50, 0.14), rgba(76, 82, 50, 0.22)), url("assets/footer-floral.jpg") center 42% / cover no-repeat;
   padding: calc(96 * var(--u)) 0 calc(66 * var(--u));
 }
-.f-with { margin: 0; font-family: var(--f-serif); font-size: clamp(10.5px, calc(14 * var(--u)), 14px); letter-spacing: 0.38em; text-indent: 0.38em; color: #ece9e1; }
-.f-script { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-script); font-weight: 400; font-size: calc(68 * var(--u)); line-height: 1.15; color: #f6f4ec; }
-.f-names { margin: calc(8 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(11px, calc(14 * var(--u)), 14px); letter-spacing: 0.08em; }
-.f-date { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(11px, calc(14 * var(--u)), 14px); letter-spacing: 0.08em; }
+.f-with { margin: 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(18.35 * var(--u)), 18.35px); line-height: calc(28.9 * var(--u)); letter-spacing: 0.1em; text-indent: 0.1em; text-transform: uppercase; color: #dfdcd7; }
+.f-script { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-script); font-weight: 400; font-size: calc(50.67 * var(--u)); line-height: calc(55 * var(--u)); color: #dfdcd7; }
+.f-names { margin: calc(8 * var(--u)) 0 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(16 * var(--u)), 16px); line-height: calc(25 * var(--u)); letter-spacing: 0.1em; color: #dfdcd7; }
+.f-date { margin: calc(0 * var(--u)) 0 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(16 * var(--u)), 16px); line-height: calc(25 * var(--u)); letter-spacing: 0.1em; color: #dfdcd7; }
 .f-link {
   display: inline-block; margin-top: calc(30 * var(--u));
   padding: clamp(8px, calc(8 * var(--u)), 8px) clamp(16px, calc(24 * var(--u)), 24px);
@@ -543,4 +595,5 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  .tw .tw-ch { opacity: 1 !important; animation: none !important; }
 }
