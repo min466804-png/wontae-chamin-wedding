@@ -357,6 +357,10 @@ a { color: inherit; }
   aspect-ratio: 1366 / 880;
   container-type: inline-size;
 }
+/* 모바일에서는 비율은 그대로 두고 프레임을 조금 키워 작은 화면에서도 글씨가 읽히게 (Canva 모바일 미리보기와 비슷한 크기) */
+@media (max-width: 739px) {
+  .gife-frame { width: 128vw; margin-left: -14vw; margin-right: -14vw; }
+}
 .gife-title {
   position: absolute; left: 29.66cqw; top: 3.254cqw;
   width: 40.68cqw; height: 4.603cqw;
