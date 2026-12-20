@@ -373,6 +373,7 @@
       document.getElementById("open-pz").addEventListener("click", function () { pm.classList.add("is-open"); document.body.style.overflow = "hidden"; });
       document.getElementById("pm-close").addEventListener("click", function () { pm.classList.remove("is-open"); document.body.style.overflow = ""; });
       pm.addEventListener("click", function (e) { if (e.target === pm) { pm.classList.remove("is-open"); document.body.style.overflow = ""; } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pm.classList.contains("is-open")) { pm.classList.remove("is-open"); document.body.style.overflow = ""; } });
     })();
 
     /* ---------- 계좌 아코디언 ---------- */
