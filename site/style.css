@@ -120,7 +120,7 @@ a { color: inherit; }
   z-index: 2; overflow: hidden;
   background: var(--bg); /* 사진이 빠질 때 뒤의 올리브 띠가 비치지 않도록 창 바탕을 페이지 색으로 막아 둔다 */
 }
-.cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+.cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; } /* 위쪽 정렬 — 신랑 머리·신부 티아라가 잘리지 않게 */
 /* 카드 창에 나중에 나타나는 "23rd / May / 2027" — Canva 실측: Pagella, #787d5d, 3줄 가운데 정렬 */
 .cc-window .cc-win-photo { transition: opacity 0.45s ease; }
 .cover-card.is-open .cc-window .cc-win-photo { opacity: 0; }
@@ -208,7 +208,7 @@ a { color: inherit; }
 .cc-photo.p1 { left: 29.9cqw; top: 26.14cqw; width: 40.25cqw; height: 43.26cqw; }
 .cc-photo.p1 img { object-position: 50% 50%; }
 .cc-photo.p2 { left: 29.9cqw; top: 70.58cqw; width: 40.25cqw; height: 41.85cqw; }
-.cc-photo.p2 img { object-position: 50% 7%; }
+.cc-photo.p2 img { object-position: 50% 0%; } /* 7%면 신랑 머리 꼭대기가 살짝 잘려 0%로 */
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
 .cc-photo.p3 img { object-position: 50% 11%; }
 /* "CLICK TO PULL" 아크 문구 — Canva 실측(카드 기준): 박스 left 37.09cqw, top 157.51cqw, 23.73×8.26cqw
