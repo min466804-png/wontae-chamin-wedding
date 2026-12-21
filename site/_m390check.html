@@ -28,10 +28,16 @@
           }
           clearInterval(timer);
           d.body.classList.remove('is-locked');
-          var map = { emblem: '.emblem', couple: '.rule-row', loc: '.loc-title' };
-          var sel = map[location.hash.slice(1)];
+          var hash = location.hash.slice(1);
+          var map = { emblem: '.emblem', couple: '.rule-row', loc: '.loc-title', footer: '.footer' };
+          var sel = map[hash];
           var off = parseFloat(new URLSearchParams(location.search).get('off') || '0');
           var go = function () {
+            if (hash === 'footer') {
+              w.scrollTo(0, d.documentElement.scrollHeight);
+              document.title = 'READY bottom ' + Math.round(w.scrollY);
+              return;
+            }
             if (!sel) { document.title = 'READY nohash'; return; }
             var el = d.querySelector(sel);
             var y = el.getBoundingClientRect().top + w.scrollY;

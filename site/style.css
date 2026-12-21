@@ -587,15 +587,6 @@ body.is-locked .top-btn { display: none !important; }
 .f-script { margin: calc(34.8 * var(--u)) 0 0; font-family: var(--f-script); font-weight: 400; font-size: calc(50.67 * var(--u)); line-height: calc(55 * var(--u)); color: #dfdcd7; }
 .f-names { margin: calc(35.7 * var(--u)) 0 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(16 * var(--u)), 16px); line-height: calc(25 * var(--u)); letter-spacing: 0.1em; color: #dfdcd7; }
 .f-date { margin: calc(0 * var(--u)) 0 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(16 * var(--u)), 16px); line-height: calc(25 * var(--u)); letter-spacing: 0.1em; color: #dfdcd7; }
-.f-link {
-  display: inline-block; margin-top: calc(30 * var(--u));
-  padding: clamp(8px, calc(8 * var(--u)), 8px) clamp(16px, calc(24 * var(--u)), 24px);
-  border: 1px solid rgba(240, 238, 230, 0.55); border-radius: calc(3 * var(--u));
-  color: #ece9e1; text-decoration: none; font-family: var(--f-kr); font-size: clamp(11.5px, calc(14 * var(--u)), 14px); letter-spacing: 0.12em;
-  background: rgba(60, 66, 40, 0.12);
-  transition: background .2s ease;
-}
-.f-link:hover { background: rgba(240, 238, 230, 0.16); }
 
 /* ============================ 모달 (라이트박스 / 주차 안내) ============================ */
 .modal { position: fixed; inset: 0; z-index: 100; background: rgba(28, 26, 20, 0.88); display: none; align-items: center; justify-content: center; padding: 20px; }
