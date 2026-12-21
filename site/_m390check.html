@@ -22,7 +22,7 @@
         tries++;
         try {
           var d = f.contentDocument, w = f.contentWindow;
-          if (!d || !d.body || d.readyState === 'loading') {
+          if (!d || !d.body || !w.location.href || w.location.href.indexOf('index.html') < 0 || d.readyState === 'loading') {
             if (tries > 300) { clearInterval(timer); document.title = 'TIMEOUT'; }
             return;
           }
@@ -44,8 +44,15 @@
             w.scrollTo(0, Math.max(0, y - off));
             document.title = 'READY ' + Math.round(w.scrollY) + ' / ' + Math.round(y);
           };
-          if (d.fonts && d.fonts.ready) { d.fonts.ready.then(function () { setTimeout(go, 350); }); }
-          else { setTimeout(go, 800); }
+          var waited = 0;
+          var t2 = setInterval(function () {
+            waited += 150;
+            var fs = d.fonts ? d.fonts.status : 'loaded';
+            if (fs === 'loaded' || waited > 4000) {
+              clearInterval(t2);
+              setTimeout(go, 300);
+            }
+          }, 150);
         } catch (e) { clearInterval(timer); document.title = 'ERR ' + e.message; }
       }, 100);
     })();
