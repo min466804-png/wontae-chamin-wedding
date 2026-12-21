@@ -132,8 +132,8 @@ body.is-locked .top-btn { display: none !important; }
 }
 .cc-window {
   position: absolute;
-  left: 31.2%; top: 43.9%;
-  width: 36.7%; height: 20.5%;
+  left: 30.05%; top: 43.28%;
+  width: 38.35%; height: 21.33%;
   z-index: 2; overflow: hidden;
   background: var(--bg); /* 사진이 빠질 때 뒤의 올리브 띠가 비치지 않도록 창 바탕을 페이지 색으로 막아 둔다 */
 }
