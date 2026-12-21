@@ -241,10 +241,12 @@ body.is-locked .top-btn { display: none !important; }
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
 .cc-photo.p3 img { object-position: 50% 35%; } /* 웃음 컷 — 얼굴이 위쪽 3분의 1에 오고 부케·무릎까지 남도록 */
 /* "Touch" 아크 문구 — 카드 아래 아치 노치(올리브 반원) 위, 금색 고리 위쪽에 앉는다.
-   박스 left 37.09cqw, top 157.51cqw, 23.73×8.26cqw(viewBox 101.31×35.31).
-   짧은 단어가 아치 곡선 가운데에 크게 자리하도록 글자 17·자간 2.2·startOffset 54.8%로 맞췄다. */
+   박스 left 37.243cqw, top 157.51cqw, 23.73×8.26cqw(viewBox 101.31×35.31) — 박스 가운데(viewBox x 50.655)가
+   아치 노치 중심(49.026cqw)과 금색 고리 중심(49.19cqw) 사이의 중심선 49.108cqw와 정확히 겹치게 놓았다.
+   아치 path 도 같은 중심선(50.655) 기준 좌우 대칭(양 끝 50.655∓44.24)이고, 글자 17·자간 2.2·startOffset 52.4%로
+   T 왼쪽 끝과 h 오른쪽 끝의 잉크 여백이 중심선 좌우로 같아진다(Chromium 실측 잉크 중심 49.09cqw). */
 .cc-band-txt {
-  position: absolute; left: 37.09cqw; top: 157.51cqw;
+  position: absolute; left: 37.243cqw; top: 157.51cqw;
   width: 23.73cqw; height: 8.26cqw;
   z-index: 3; pointer-events: none;
   /* 반짝임: 은은한 크림빛 글로우가 두 번 출렁이며 밝아졌다 돌아온다 (열린 뒤에도 계속)
@@ -456,7 +458,8 @@ body.is-locked .top-btn { display: none !important; }
 
 /* ============================ 4. GIF 히어로 ============================ */
 /* Canva 실측(1366×880 design px): 제목 translate(405.14, 44.45) 555.7×62.9 · Beth Ellen 72px×0.7312
-   스테이지 translate(235.6, 124.42) 894.8×631.16 (GIF를 위아래 133.11px 잘라 보여줌) · 스크립트 translate(596.03, 679.58) 700×152 · rotate(-6deg) · 64px */
+   스테이지 translate(235.6, 124.42) 894.8×631.16 (GIF를 위아래 133.11px 잘라 보여줌) · 스크립트 translate(596.03, 679.58) 700×152 · 64px
+   스크립트 기울기는 Canva 원본 -6deg 에서 차민님 요청으로 -13deg 로 더 삐뚤게(390·1440 에서 프레임 안에 여유 있게 들어옴). */
 .gife { position: relative; text-align: center; padding: 0; }
 .gife-frame {
   position: relative;
@@ -491,7 +494,7 @@ body.is-locked .top-btn { display: none !important; }
   font-family: var(--f-hand); font-weight: 400;
   font-size: 4.685cqw; line-height: 5.564cqw; letter-spacing: 0;
   color: var(--cream);
-  transform: rotate(-6deg);
+  transform: rotate(-13deg);
   transform-origin: 50% 50%;
   text-shadow: 0 1px calc(10 * var(--u)) rgba(70, 75, 50, 0.22);
 }
