@@ -108,7 +108,7 @@ a { color: inherit; }
 }
 
 /* ===== 첫 진입 잠금: 표지만 한 화면에 보여 주고 아래 본문(#page-1~푸터)은 감춘다 =====
-   CLICK TO PULL(표지 카드)을 누르면 JS가 body.is-locked를 떼어 본문을 열고 스크롤을 푼다. */
+   Touch(표지 카드)를 누르면 JS가 body.is-locked를 떼어 본문을 열고 스크롤을 푼다. */
 body.is-locked { overflow: hidden; }
 body.is-locked .page > :not(#page-0) { display: none; }
 body.is-locked .top-btn { display: none !important; }
@@ -195,7 +195,7 @@ body.is-locked .top-btn { display: none !important; }
 }
 
 /* ===== 사진 스트립 (Canva 1·2페이지 실측: 카드 폭 1cqw 기준) =====
-   1) .cc-strip — 뒤 레이어(올리브 띠·사진 3장·CLICK TO PULL 문구): 카드 이미지(z 3) 뒤에 깔린다
+   1) .cc-strip — 뒤 레이어(올리브 띠·사진 3장·Touch 문구): 카드 이미지(z 3) 뒤에 깔린다
    2) .cc-strip-front — 앞 레이어(금색 고리·리본): 카드 이미지 위에 놓인다
    처음엔 카드 안에 접혀 숨어 있다가(.is-open) 둘 다 아래로 130cqw 내려와 카드 밑으로 펼쳐진다.
    카드 아래로 내려온 모습 기준: 사진1 윗변이 아치 노치 안에 살짝 걸치고, 띠는 카드 종이 끝(167.48cqw)부터 보인다. */
@@ -203,13 +203,25 @@ body.is-locked .top-btn { display: none !important; }
   position: absolute; inset: 0;
   pointer-events: none;
   transform: translateY(0);
-  transition: transform 1.05s cubic-bezier(.22, .61, .36, 1);
+  transition: transform 1.05s cubic-bezier(.22, .61, .36, 1), translate 0.35s ease;
   will-change: transform;
 }
 .cc-strip { z-index: 1; }
 .cc-strip-front { z-index: 5; }
 .cover-card.is-open .cc-strip,
 .cover-card.is-open .cc-strip-front { transform: translateY(130cqw); }
+
+/* 열리기 전 힌트: 아치 안의 Touch 글자와 금색 고리·리본(.cc-strip-front)이
+   살짝 당겨졌다 돌아오는 위아래 흔들림. translate는 흔들림 전용, transform은 130cqw 내려가기 전용으로
+   서로 겹쳐 쓰여 .is-open이 붙으면 흔들림이 즉시 떨어지고 부드럽게 내려가기가 이어진다.
+   올리브 띠(.cc-band)와 사진들은 정지 상태 그대로 둔다 — 띠까지 내려가면 카드 종이 밑으로
+   올리브 띠 끝이 삐져나오고, 사진3 아래 끝이 아치 위로 비치기 때문. */
+.cc-strip-front { will-change: transform, translate; }
+.cover-card:not(.is-open) .cc-strip-front { animation: stripBob 2.4s ease-in-out infinite; }
+@keyframes stripBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 2.2cqw; }
+}
 
 /* 올리브 띠: 카드 PNG의 아치형 노치 뒤에 올리브 색면이 보이는 구조 (노치 바닥 = 카드 여백 위 종이 끝 167.45cqw).
    펼치면 이 띠가 내려와 사진 3장이 올라앉는 스트립 바탕이 된다. */
@@ -228,14 +240,41 @@ body.is-locked .top-btn { display: none !important; }
 .cc-photo.p2 img { object-position: 50% 10%; } /* 키스 컷 — 신랑 머리 꼭대기가 잘리지 않는 최소 여백 */
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
 .cc-photo.p3 img { object-position: 50% 35%; } /* 웃음 컷 — 얼굴이 위쪽 3분의 1에 오고 부케·무릎까지 남도록 */
-/* "CLICK TO PULL" 아크 문구 — Canva 실측(카드 기준): 박스 left 37.09cqw, top 157.51cqw, 23.73×8.26cqw
-   (101.31×35.31 단위를 0.8배), Pagella 12px×0.8=9.6px, 자간 0.1em */
+/* "Touch" 아크 문구 — 카드 아래 아치 노치(올리브 반원) 위, 금색 고리 위쪽에 앉는다.
+   박스 left 37.09cqw, top 157.51cqw, 23.73×8.26cqw(viewBox 101.31×35.31).
+   짧은 단어가 아치 곡선 가운데에 크게 자리하도록 글자 17·자간 2.2·startOffset 54.8%로 맞췄다. */
 .cc-band-txt {
   position: absolute; left: 37.09cqw; top: 157.51cqw;
   width: 23.73cqw; height: 8.26cqw;
   z-index: 3; pointer-events: none;
+  /* 반짝임: 은은한 크림빛 글로우가 두 번 출렁이며 밝아졌다 돌아온다 (열린 뒤에도 계속)
+     안 열린 상태에서는 아래 :not(.is-open) 규칙이 stripBob을 더해 위아래 흔들린다 */
+  transition: translate 0.35s ease;
+  filter: drop-shadow(0 0 0.3cqw rgba(255, 253, 247, 0.45));
+  animation: touchGlow 2.4s ease-in-out infinite;
+}
+.cover-card:not(.is-open) .cc-band-txt {
+  animation: touchGlow 2.4s ease-in-out infinite, stripBob 2.4s ease-in-out infinite;
 }
 .cc-band-txt svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.cc-touch-txt {
+  fill: #fffdf7;
+  animation: touchTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes touchGlow {
+  0%, 100% { filter: drop-shadow(0 0 0.25cqw rgba(255, 253, 247, 0.35)); }
+  22% { filter: drop-shadow(0 0 0.75cqw rgba(255, 253, 242, 0.95)) drop-shadow(0 0 1.7cqw rgba(255, 240, 190, 0.6)); }
+  40% { filter: drop-shadow(0 0 0.3cqw rgba(255, 253, 247, 0.4)); }
+  62% { filter: drop-shadow(0 0 0.65cqw rgba(255, 253, 242, 0.9)) drop-shadow(0 0 1.5cqw rgba(255, 240, 190, 0.55)); }
+  78%, 100% { filter: drop-shadow(0 0 0.25cqw rgba(255, 253, 247, 0.35)); }
+}
+@keyframes touchTwinkle {
+  0%, 100% { fill: #f6f2e5; opacity: 0.9; }
+  22% { fill: #ffffff; opacity: 1; }
+  40% { fill: #f8f4e7; opacity: 0.92; }
+  62% { fill: #fff7d6; opacity: 1; }
+  78%, 100% { fill: #f6f2e5; opacity: 0.9; }
+}
 
 .cc-ring {
   position: absolute; left: 44.71cqw; top: 160.53cqw;
@@ -702,4 +741,8 @@ body.is-locked .top-btn { display: none !important; }
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
   .tw .tw-ch { opacity: 1 !important; animation: none !important; }
   .bgm-btn.is-playing::after { animation: none !important; opacity: .35; transform: none; }
+  .cover-card:not(.is-open) .cc-strip-front { animation: none !important; translate: none !important; }
+  .cover-card:not(.is-open) .cc-band-txt { animation: none !important; translate: none !important; }
+  .cc-band-txt { animation: none !important; filter: drop-shadow(0 0 0.4cqw rgba(255, 253, 247, 0.6)); }
+  .cc-touch-txt { animation: none !important; fill: #fffdf7; opacity: 1; }
 }
