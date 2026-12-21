@@ -219,15 +219,15 @@ body.is-locked .top-btn { display: none !important; }
   z-index: 1;
   background: var(--olive);
 }
-/* 스트립 사진 3장: 위에서부터 11.jpg · 06.jpg · 08.jpg (Canva 원본과 같은 순서·같은 크롭) */
+/* 스트립 사진 3장: 위에서부터 strip-1.jpg · strip-2.jpg · strip-3.jpg (2026-12-21 차민님 제공 3장으로 교체) */
 .cc-photo { position: absolute; margin: 0; overflow: hidden; z-index: 2; }
 .cc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cc-photo.p1 { left: 29.9cqw; top: 26.14cqw; width: 40.25cqw; height: 43.26cqw; }
-.cc-photo.p1 img { object-position: 50% 50%; }
+.cc-photo.p1 img { object-position: 50% 25%; } /* 스튜디오 정면 컷 — 머리 위 여백과 부케가 함께 남도록 */
 .cc-photo.p2 { left: 29.9cqw; top: 70.58cqw; width: 40.25cqw; height: 41.85cqw; }
-.cc-photo.p2 img { object-position: 50% 0%; } /* 7%면 신랑 머리 꼭대기가 살짝 잘려 0%로 */
+.cc-photo.p2 img { object-position: 50% 10%; } /* 키스 컷 — 신랑 머리 꼭대기가 잘리지 않는 최소 여백 */
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
-.cc-photo.p3 img { object-position: 50% 11%; }
+.cc-photo.p3 img { object-position: 50% 35%; } /* 웃음 컷 — 얼굴이 위쪽 3분의 1에 오고 부케·무릎까지 남도록 */
 /* "CLICK TO PULL" 아크 문구 — Canva 실측(카드 기준): 박스 left 37.09cqw, top 157.51cqw, 23.73×8.26cqw
    (101.31×35.31 단위를 0.8배), Pagella 12px×0.8=9.6px, 자간 0.1em */
 .cc-band-txt {
