@@ -239,21 +239,10 @@ body.is-locked .top-btn { display: none !important; }
 .cc-photo.p2 img { object-position: 50% 10%; } /* 키스 컷 — 신랑 머리 꼭대기가 잘리지 않는 최소 여백 */
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
 .cc-photo.p3 img { object-position: 50% 35%; } /* 웃음 컷 — 얼굴이 위쪽 3분의 1에 오고 부케·무릎까지 남도록 */
-/* 아치 노치는 card.png에 뚫린 '고정 창'이다 — 별도 캡·마스크를 두지 않고, 그 창 안에서 .cc-strip 전체가 움직인다.
-   아래 블로커는 .cc-strip(z1) 위·카드 PNG(z3) 아래(z2)에 앉는 정적(움직이지 않는) 가림막으로,
-   닫힌 동안 스트립이 흔들려 내려갈 때 올리브 띠(.cc-band) 밑변(167.45cqw)이 종이 밑변 아래로 직사각형으로 삐져나오는 것만 막는다.
-   배경을 페이지(--bg + --noise)와 같게 맞춰 가림막 자리가 티 나지 않게 하고, 여는 순간 즉시 사라져 스트립이 그대로 내려오며,
-   닫는 애니메이션(1.05s)이 끝난 뒤에야 천천히 다시 나타난다. */
-.cc-below-blocker {
-  position: absolute; left: 0; right: 0; top: 167.45cqw;
-  height: 7cqw;
-  z-index: 2; pointer-events: none;
-  background-color: var(--bg);
-  background-image: var(--noise);
-  opacity: 1;
-  transition: opacity 0.2s linear 1.05s;
-}
-.cover-card.is-open .cc-below-blocker { opacity: 0; transition: opacity 0s linear 0s; }
+/* 아치 노치는 card.png에 뚫린 '고정 창'이다 — 별도 캡·마스크·가림막을 두지 않고, 그 창 안에서 .cc-strip 전체가 움직인다.
+   정지 상태에서 올리브 띠(.cc-band) 밑변(167.45cqw)은 카드 종이 밑변(167.47cqw)과 맞닿아 있고,
+   stripBob으로 스트립이 내려갈 때(최대 2.2cqw) 띠 밑변이 종이 밑변 아래로 함께 내려와 초록 종이가 카드 뒤에서 쏙 내려온 것처럼 보인다.
+   카드 PNG(z3)의 drop-shadow가 내려온 띠 위에 자연스럽게 드리워진다. */
 
 /* "Touch" 아크 문구 — 카드 아래 아치 노치(올리브 반원) 위, 금색 고리 위쪽에 앉는다.
    박스 left 37.243cqw, top 157.51cqw, 23.73×8.26cqw(viewBox 101.31×35.31) — 박스 가운데(viewBox x 50.655)가
