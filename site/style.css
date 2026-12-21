@@ -223,7 +223,7 @@ body.is-locked .top-btn { display: none !important; }
 .cc-photo { position: absolute; margin: 0; overflow: hidden; z-index: 2; }
 .cc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cc-photo.p1 { left: 29.9cqw; top: 26.14cqw; width: 40.25cqw; height: 43.26cqw; }
-.cc-photo.p1 img { object-position: 50% 25%; } /* 스튜디오 정면 컷 — 머리 위 여백과 부케가 함께 남도록 */
+.cc-photo.p1 img { object-position: 50% 0%; } /* 카드 아치 노치 안에 신랑 머리 꼭대기가 닿지 않도록 위에서부터 보여 준다 */
 .cc-photo.p2 { left: 29.9cqw; top: 70.58cqw; width: 40.25cqw; height: 41.85cqw; }
 .cc-photo.p2 img { object-position: 50% 10%; } /* 키스 컷 — 신랑 머리 꼭대기가 잘리지 않는 최소 여백 */
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
