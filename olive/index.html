@@ -89,7 +89,7 @@
     .hero-frame {
       width: min(270px, 76vw); aspect-ratio: 3 / 4; margin: 0 auto;
       border-radius: 140px 140px 18px 18px; overflow: hidden;
-      border: 5px solid #fbf8f1; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
     }
     .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; display: block; }
 
@@ -161,7 +161,7 @@
 
     /* Gallery (2-col editorial with featured frame) */
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .gallery-item { border: 3px solid #fbf8f1; padding: 0; aspect-ratio: 3/4; overflow: hidden; border-radius: 10px; cursor: pointer; background: rgba(255,255,255,0.15); }
+    .gallery-item { border: 0; padding: 0; aspect-ratio: 3/4; overflow: hidden; border-radius: 10px; cursor: pointer; background: transparent; }
     .gallery-item.is-featured { grid-column: span 2; aspect-ratio: 4/5; }
     .gallery-item.is-hidden { display: none; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -181,13 +181,6 @@
     .acc-panel { display: none; padding: 0 16px 14px; font-size: 13.5px; }
     .acc-item.is-open .acc-panel { display: block; }
 
-    /* Pink Polaroid Footer */
-    .polaroid {
-      width: 210px; margin: 22px auto 0; background: #fffdf9; padding: 10px 10px 28px;
-      border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 12px 26px rgba(90, 40, 45, 0.22);
-    }
-    .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
-
     .modal { position: fixed; inset: 0; z-index: 100; background: rgba(28, 26, 20, 0.9); display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal.is-open { display: flex; }
     .modal-close { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; font-size: 20px; cursor: pointer; }
@@ -200,7 +193,7 @@
 </head>
 <body>
   <div id="cover" class="cover" aria-hidden="true">
-    <img class="cover-video" src="curtain-open.webp" alt="" />
+    <img class="cover-video" src="curtain-open.webp?v=20261222a" alt="" />
     <div class="cover-content">
       <svg width="82" height="54" viewBox="0 0 140 94" style="margin-bottom:6px;">
         <ellipse cx="70" cy="47" rx="64" ry="41" fill="none" stroke="rgba(251,248,241,0.45)" stroke-width="1"/>
@@ -276,7 +269,7 @@
       <div class="num-badge">02/</div>
       <div class="title-wrap"><h2 class="title-en">GALLERY</h2><span class="title-script">우리의 순간</span></div>
       <div class="gallery-grid" id="gallery-grid"></div>
-      <button type="button" id="gallery-more" class="btn-pink" style="margin-top:16px;width:100%;">사진 더보기 (6 / 30)</button>
+      <button type="button" id="gallery-more" class="btn-pink" style="margin-top:16px;width:100%;">사진 더보기 (5 / 30)</button>
     </section>
     <svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" style="background:#fbf8f1;"><path d="M0,0 L400,0 L400,14 Q300,34 200,16 T0,22 Z" fill="#6f733b"/></svg>
 
@@ -369,13 +362,13 @@
     let exp = false;
     photos.forEach((src, i) => {
       const b = document.createElement("button"); b.type = "button";
-      b.className = "gallery-item" + (i % 5 === 0 ? " is-featured" : "") + (i >= 6 ? " is-hidden" : "");
-      const img = document.createElement("img"); img.src = src; img.loading = i < 6 ? "eager" : "lazy";
+      b.className = "gallery-item" + (i % 5 === 0 ? " is-featured" : "") + (i >= 5 ? " is-hidden" : "");
+      const img = document.createElement("img"); img.src = src; img.loading = i < 5 ? "eager" : "lazy";
       b.appendChild(img); b.onclick = () => openLb(i); grid.appendChild(b);
     });
     document.getElementById("gallery-more").onclick = function () {
-      exp = !exp; grid.querySelectorAll(".gallery-item").forEach((e, i) => { if (i >= 6) e.classList.toggle("is-hidden", !exp); });
-      this.textContent = exp ? "사진 접기" : "사진 더보기 (6 / 30)";
+      exp = !exp; grid.querySelectorAll(".gallery-item").forEach((e, i) => { if (i >= 5) e.classList.toggle("is-hidden", !exp); });
+      this.textContent = exp ? "사진 접기" : "사진 더보기 (5 / 30)";
     };
     let cur = 0; const lb = document.getElementById("lightbox");
     function openLb(i) { cur = i; document.getElementById("lb-img").src = photos[cur]; document.getElementById("lb-count").textContent = `${cur+1} / ${photos.length}`; lb.classList.add("is-open"); }
