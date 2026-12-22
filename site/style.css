@@ -458,8 +458,8 @@ body.is-locked .top-btn { display: none !important; }
 
 /* ============================ 4. GIF 히어로 ============================ */
 /* Canva 실측(1366×880 design px): 제목 translate(405.14, 44.45) 555.7×62.9 · Beth Ellen 72px×0.7312
-   스테이지 translate(235.6, 124.42) 894.8×631.16 (GIF를 위아래 133.11px 잘라 보여줌) · 스크립트 translate(596.03, 679.58) 700×152 · 64px
-   스크립트 기울기는 Canva 원본 -6deg 에서 차민님 요청으로 -13deg 로 더 삐뚤게(390·1440 에서 프레임 안에 여유 있게 들어옴). */
+   스테이지 translate(235.6, 124.42) 894.8×631.16 (GIF를 위아래 133.11px 잘라 보여줌).
+   12-22: 제목은 표지·푸터와 같은 New Icon Script, 문구는 "Wontae & Min" 만 남기고 아래 스크립트("We’re getting married!")는 제거. */
 .gife { position: relative; text-align: center; padding: 0; }
 .gife-frame {
   position: relative;
@@ -487,17 +487,6 @@ body.is-locked .top-btn { display: none !important; }
   overflow: hidden;
 }
 .gife-stage img.gif { position: absolute; left: 0; top: -9.744cqw; width: 100%; height: auto; display: block; }
-.gife-script {
-  position: absolute; left: 41.255cqw; top: 48.6cqw;
-  width: 56cqw; height: 12.6cqw;
-  margin: 0; padding: 0; text-align: center;
-  font-family: var(--f-script); font-weight: 400;
-  font-size: 5.9cqw; line-height: 5.75cqw; letter-spacing: 0;
-  color: #ece9e2;
-  transform: rotate(-13deg);
-  transform-origin: 50% 50%;
-  text-shadow: 0 1px calc(8 * var(--u)) rgba(62, 68, 44, 0.38), 0 0 calc(2 * var(--u)) rgba(62, 68, 44, 0.20);
-}
 
 /* 타자기(타이핑) 등장 효과 — JS가 글자를 .tw-ch 스팬으로 쪼갤 때만 숨김 상태가 생김 (JS 없으면 그대로 보임) */
 .tw .tw-w { display: inline-block; white-space: nowrap; }
