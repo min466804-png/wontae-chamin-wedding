@@ -15,7 +15,7 @@
   <meta name="twitter:image" content="https://min466804-png.github.io/wontae-chamin-wedding/site/og-thumb.jpg?v=20261220d" />
   <title>고원태 ♥ 차민 · 결혼합니다</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M18 30.5C18 30.5 3 21.2 3 10.6C3 5.5 7 2 11.6 2C14.5 2 16.9 3.5 18 5.6C19.1 3.5 21.5 2 24.4 2C29 2 33 5.5 33 10.6C33 21.2 18 30.5 18 30.5Z' fill='%23878e73'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=20261221k" />
+  <link rel="stylesheet" href="style.css?v=20261222a" />
 </head>
 <body class="is-locked">
   <div class="page">
@@ -149,10 +149,10 @@
 
         <div class="col" style="--w:430;--mw:86vw">
           <div class="g-grid" id="gallery-grid"></div>
-          <button type="button" class="g-more" id="gallery-more" aria-expanded="false">
-            <span class="txt">사진 더보기</span><span class="plus">＋</span>
+          <button type="button" class="g-more" id="gallery-more" aria-expanded="false" aria-controls="gallery-grid">
+            <span class="txt">사진 더보기 (25장)</span><span class="plus">＋</span>
           </button>
-          <p class="g-count" id="gallery-count">6 / 30</p>
+          <p class="g-count" id="gallery-count">5 / 30</p>
           <div class="g-rule"></div>
           <p class="g-sign">Wontae &amp; Min</p>
         </div>
@@ -376,12 +376,12 @@
       photos.forEach(function (src, i) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "g-item" + (i % 5 === 0 ? " is-featured" : "") + (i >= 6 ? " is-hidden" : "");
+        b.className = "g-item" + (i % 5 === 0 ? " is-featured" : "") + (i >= 5 ? " is-hidden" : "");
         b.setAttribute("aria-label", "웨딩 사진 " + (i + 1) + " 크게 보기");
         var img = document.createElement("img");
         img.src = src;
         img.alt = "원태와 차민의 웨딩 사진 " + (i + 1);
-        img.loading = i < 6 ? "eager" : "lazy";
+        img.loading = i < 5 ? "eager" : "lazy";
         b.appendChild(img);
         b.addEventListener("click", function () { openLb(i); });
         grid.appendChild(b);
@@ -390,11 +390,19 @@
       more.addEventListener("click", function () {
         expanded = !expanded;
         grid.querySelectorAll(".g-item").forEach(function (el, i) {
-          if (i >= 6) el.classList.toggle("is-hidden", !expanded);
+          if (i < 5) return;
+          el.classList.remove("is-shown");
+          if (expanded) {
+            void el.offsetWidth; /* 펼칠 때마다 페이드 인이 다시 재생되도록 */
+            el.style.setProperty("--gd", Math.min(i - 5, 6) * 45 + "ms");
+            el.classList.add("is-shown");
+          }
+          el.classList.toggle("is-hidden", !expanded);
         });
         more.setAttribute("aria-expanded", String(expanded));
-        more.querySelector(".txt").textContent = expanded ? "사진 접기" : "사진 더보기";
-        count.textContent = expanded ? "30 / 30" : "6 / 30";
+        more.querySelector(".txt").textContent = expanded ? "사진 접기" : "사진 더보기 (25장)";
+        more.querySelector(".plus").textContent = expanded ? "−" : "＋";
+        count.textContent = expanded ? "30 / 30" : "5 / 30";
         if (!expanded) document.getElementById("gallery").scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
