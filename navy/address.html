@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f4ec" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="고원태 ♥ 차민 · 청첩장 받으실 곳" />
+  <meta property="og:description" content="2027년 5월 23일 일요일 오전 10시 50분 · 더뉴컨벤션웨딩 5층 제니스홀" />
+  <meta property="og:url" content="https://min466804-png.github.io/wontae-chamin-wedding/navy/address.html" />
+  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/navy/og-thumb.jpg?v=20261223a" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <title>청첩장 받으실 곳 — 고원태 ♥ 차민</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath d='M18 30.5C18 30.5 3 21.2 3 10.6C3 5.5 7 2 11.6 2C14.5 2 16.9 3.5 18 5.6C19.1 3.5 21.5 2 24.4 2C29 2 33 5.5 33 10.6C33 21.2 18 30.5 18 30.5Z' fill='%232f3e5c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=20261223a" />
+  <style>
+    /* ===== 주소 입력 페이지 전용 디자인 (address.html) — 본문 청첩장의 아이보리·네이비·명조 톤 ===== */
+    .addr {
+      padding: clamp(52px, calc(120 * var(--u)), 120px) 0 clamp(56px, calc(96 * var(--u)), 96px);
+      text-align: center;
+    }
+
+    /* ---- 상단: 스크립트 제목(원래 버전 Share Your Details) + 한국어 안내 ---- */
+    .addr-lead {
+      margin: clamp(16px, calc(22 * var(--u)), 22px) 0 0;
+      font-family: var(--f-kr); font-weight: 400;
+      font-size: clamp(13.5px, calc(16.5 * var(--u)), 16.5px);
+      line-height: 1.95; letter-spacing: 0.01em;
+      color: #24324d;
+    }
+
+    /* ---- 입력 폼 ---- */
+    .addr .share-form { margin-top: clamp(44px, calc(72 * var(--u)), 72px); text-align: left; }
+    .addr .field { margin-bottom: clamp(20px, calc(26 * var(--u)), 26px); }
+    .addr .field label {
+      display: block;
+      margin-bottom: clamp(8px, calc(10 * var(--u)), 10px);
+      font-family: var(--f-kr); font-weight: 400;
+      font-size: clamp(14px, calc(21 * var(--u)), 21px);
+      line-height: 1.45; letter-spacing: 0.01em; color: var(--ink-soft);
+    }
+    .fld-help {
+      display: block; margin-top: clamp(3px, calc(5 * var(--u)), 5px);
+      font-family: var(--f-kr); font-weight: 400;
+      font-size: clamp(12px, calc(14.5 * var(--u)), 14.5px);
+      line-height: 1.6; letter-spacing: 0.01em; color: #5a6478;
+    }
+
+    .addr .field textarea {
+      display: block; width: 100%;
+      background: rgba(252, 250, 245, 0.54);
+      border: 1px solid #a8aebd;
+      border-radius: clamp(10px, calc(12 * var(--u)), 12px);
+      font-family: var(--f-kr); font-weight: 400;
+      font-size: clamp(16px, calc(17.5 * var(--u)), 17.5px);
+      line-height: 1.6; color: #1b2438;
+      padding: clamp(11px, calc(13 * var(--u)), 13px) clamp(13px, calc(16 * var(--u)), 16px);
+      outline: none; resize: none; -webkit-appearance: none; appearance: none;
+      word-break: keep-all; overflow-wrap: break-word;
+      box-shadow: inset 0 1px 2px rgba(30, 40, 66, 0.05);
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .addr .field textarea::placeholder { color: #a09c8b; opacity: 1; }
+    .addr .field textarea:focus {
+      border-color: var(--olive);
+      background: rgba(255, 253, 248, 0.8);
+      box-shadow: 0 0 0 3px rgba(47, 62, 92, 0.16);
+    }
+    .addr .field .tall { min-height: clamp(54px, calc(66 * var(--u)), 66px); }
+    .addr .field .mid { min-height: clamp(66px, calc(80 * var(--u)), 80px); }
+    .addr .field .big { min-height: clamp(86px, calc(104 * var(--u)), 104px); }
+
+    .addr .field.is-invalid textarea {
+      border-color: #b0816f;
+      box-shadow: 0 0 0 3px rgba(176, 129, 111, 0.14);
+    }
+    .fld-err {
+      display: none; margin: clamp(6px, calc(8 * var(--u)), 8px) 0 0;
+      font-family: var(--f-kr); font-size: clamp(11.5px, calc(13 * var(--u)), 13px);
+      line-height: 1.5; color: #9a6957;
+    }
+    .addr .field.is-invalid .fld-err { display: block; }
+
+    .addr-submit {
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(7px, calc(9 * var(--u)), 9px);
+      width: 100%; height: clamp(50px, calc(54 * var(--u)), 54px);
+      margin-top: clamp(26px, calc(34 * var(--u)), 34px);
+      background: linear-gradient(180deg, #3b4f7a 0%, #243353 100%);
+      color: #f4f1e7; border: 0; border-radius: 999px;
+      font-family: var(--f-kopub); font-weight: 700;
+      font-size: clamp(15.5px, calc(18.5 * var(--u)), 18.5px);
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(20, 30, 54, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: filter .2s ease, transform .15s ease, box-shadow .2s ease;
+    }
+    .addr-submit:hover { filter: brightness(1.06); }
+    .addr-submit:active { transform: translateY(1px); box-shadow: 0 3px 9px rgba(20, 30, 54, 0.22); }
+    .addr-submit:focus-visible { outline: 2px solid var(--olive-deep); outline-offset: 3px; }
+    .addr-submit .btn-heart {
+      display: block; width: clamp(11px, calc(13 * var(--u)), 13px); height: auto;
+      fill: #ece8dc; opacity: 0.88;
+    }
+    .addr-privacy {
+      margin: clamp(14px, calc(16 * var(--u)), 16px) 0 0;
+      text-align: center; font-family: var(--f-kr); font-weight: 400;
+      font-size: clamp(11px, calc(12.5 * var(--u)), 12.5px);
+      line-height: 1.6; letter-spacing: 0.01em; color: #6c7488;
+    }
+
+    /* ---- 완료 화면 ---- */
+    .addr .thanks { display: none; margin-top: clamp(38px, calc(60 * var(--u)), 60px); text-align: center; }
+    .addr .thanks.is-show { display: block; }
+    .thanks-orn { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .thanks-orn span {
+      display: block; width: clamp(28px, calc(46 * var(--u)), 46px); height: 1px;
+      background: linear-gradient(90deg, rgba(160, 172, 196, 0), #8f9cb5);
+    }
+    .thanks-orn span:last-child { background: linear-gradient(270deg, rgba(160, 172, 196, 0), #8f9cb5); }
+    .thanks-orn svg { display: block; width: clamp(13px, calc(16 * var(--u)), 16px); height: auto; fill: var(--olive); }
+    .addr .t-title {
+      margin: clamp(14px, calc(18 * var(--u)), 18px) 0 0;
+      font-family: var(--f-kopub); font-weight: 700;
+      font-size: clamp(30px, calc(44 * var(--u)), 44px);
+      line-height: 1.3; letter-spacing: 0.1em; text-indent: 0.1em;
+      color: #24324d;
+    }
+    .addr .t-msg {
+      margin: clamp(14px, calc(20 * var(--u)), 20px) 0 0;
+      font-family: var(--f-kr); font-weight: 400;
+      font-size: clamp(13px, calc(15.5 * var(--u)), 15.5px);
+      line-height: 1.9; color: #3b4c6e;
+    }
+    .addr .thanks textarea {
+      width: 100%; margin-top: clamp(20px, calc(26 * var(--u)), 26px);
+      min-height: clamp(128px, calc(150 * var(--u)), 150px);
+      background: rgba(252, 250, 245, 0.62);
+      border: 1px solid #a8aebd;
+      border-radius: clamp(10px, calc(12 * var(--u)), 12px);
+      font-family: var(--f-kr); font-size: clamp(14px, calc(15.5 * var(--u)), 15.5px);
+      line-height: 1.8; color: #1b2438;
+      padding: clamp(12px, calc(14 * var(--u)), 14px);
+      resize: none; outline: none;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .addr .copy-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-top: clamp(14px, calc(18 * var(--u)), 18px);
+      min-width: clamp(150px, calc(180 * var(--u)), 180px);
+      padding: clamp(10px, calc(11 * var(--u)), 11px) clamp(22px, calc(30 * var(--u)), 30px);
+      border: 0; border-radius: 999px;
+      background: linear-gradient(180deg, #3b4f7a 0%, #243353 100%);
+      color: #f4f1e7; font-family: var(--f-kopub); font-weight: 700;
+      font-size: clamp(13.5px, calc(15 * var(--u)), 15px); letter-spacing: 0.06em;
+      cursor: pointer; box-shadow: 0 5px 13px rgba(20, 30, 54, 0.20);
+      transition: filter .2s ease, transform .15s ease;
+    }
+    .addr .copy-btn:hover { filter: brightness(1.06); }
+    .addr .copy-btn:active { transform: translateY(1px); }
+
+    /* ---- 푸터: 청첩장으로 돌아가기 ---- */
+    .address-footer .f-back {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: clamp(26px, calc(32 * var(--u)), 32px);
+      padding: clamp(8px, calc(9 * var(--u)), 9px) clamp(20px, calc(26 * var(--u)), 26px);
+      border: 1px solid rgba(240, 238, 230, 0.55);
+      border-radius: calc(3 * var(--u));
+      color: #f0eee6; text-decoration: none;
+      font-family: var(--f-kopub); font-weight: 400;
+      font-size: clamp(12.5px, calc(14 * var(--u)), 14px);
+      letter-spacing: 0.08em;
+      background: rgba(20, 30, 54, 0.14);
+      transition: background .2s ease;
+    }
+    .address-footer .f-back:hover { background: rgba(240, 238, 230, 0.18); }
+    .address-footer .f-back .arrow {
+      font-family: var(--f-sans); font-size: 0.95em; line-height: 1;
+      transform: translateY(-0.5px);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="share addr bg-cream">
+      <div class="wrap">
+        <header class="addr-head">
+          <h1 class="share-title">Share<br />Your Details</h1>
+          <p class="addr-lead">
+            소중한 날, 정성스레 준비한 종이 청첩장을<br />
+            보내드릴 수 있도록 성함과 주소를 알려 주세요.
+          </p>
+        </header>
+
+        <div class="col" style="--w:490;--mw:88vw">
+          <form class="share-form" id="shareForm" novalidate>
+            <div class="field">
+              <label for="q_names">
+                Who should the invitation be addressed to? Please list the full name(s).
+                <span class="fld-help">함께 받으실 분이 있다면 모두 적어 주세요</span>
+              </label>
+              <textarea id="q_names" name="names" class="tall" required autocomplete="name" placeholder="예) 홍길동" aria-describedby="err_names"></textarea>
+              <p class="fld-err" id="err_names">받으실 분 성함을 적어 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="q_address">
+                What is your mailing address?
+                <span class="fld-help">우편번호나 상세 주소(동·호수)까지 적어 주세요</span>
+              </label>
+              <textarea id="q_address" name="address" class="mid" required autocomplete="street-address" placeholder="예) 서울시 강서구 ..." aria-describedby="err_address"></textarea>
+              <p class="fld-err" id="err_address">청첩장 받으실 주소를 적어 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="q_note">
+                Is there anything we should know to better accommodate you?
+                <span class="fld-help">신랑 · 신부에게 전하고 싶은 말씀이 있다면 편하게 적어 주세요</span>
+              </label>
+              <textarea id="q_note" name="note" class="big" placeholder="선택 입력"></textarea>
+            </div>
+            <button type="submit" class="addr-submit">
+              <span>주소 남기기</span>
+              <svg class="btn-heart" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 30.5C18 30.5 3 21.2 3 10.6C3 5.5 7 2 11.6 2C14.5 2 16.9 3.5 18 5.6C19.1 3.5 21.5 2 24.4 2C29 2 33 5.5 33 10.6C33 21.2 18 30.5 18 30.5Z"/></svg>
+            </button>
+            <p class="addr-privacy">입력하신 내용은 청첩장 준비를 위해서만 사용됩니다.</p>
+          </form>
+
+          <div class="thanks" id="thanks" aria-live="polite">
+            <div class="thanks-orn" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 36 32"><path d="M18 30.5C18 30.5 3 21.2 3 10.6C3 5.5 7 2 11.6 2C14.5 2 16.9 3.5 18 5.6C19.1 3.5 21.5 2 24.4 2C29 2 33 5.5 33 10.6C33 21.2 18 30.5 18 30.5Z"/></svg>
+              <span></span>
+            </div>
+            <p class="t-title">감사합니다</p>
+            <p class="t-msg">
+              남겨 주신 내용이 이 기기에 저장되었습니다.<br />
+              아래 내용을 복사해 카카오톡이나 문자로 보내 주시면<br />
+              신랑 · 신부가 꼭 확인할게요.
+            </p>
+            <textarea id="summary" readonly aria-label="남겨 주신 내용"></textarea>
+            <button type="button" class="copy-btn" id="copyBtn">내용 복사하기</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer address-footer">
+      <div class="wrap">
+        <p class="f-with">WITH LOVE</p>
+        <p class="f-script">Wontae &amp; Min</p>
+        <p class="f-names">고원태 · 차민</p>
+        <p class="f-date">2027. 05. 23 · 더뉴컨벤션웨딩</p>
+        <a class="f-back" href="index.html"><span class="arrow" aria-hidden="true">←</span>청첩장으로 돌아가기</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("shareForm");
+      var thanks = document.getElementById("thanks");
+      var summary = document.getElementById("summary");
+      var copyBtn = document.getElementById("copyBtn");
+      var KEY = "wontae-chamin-address";
+
+      function markInvalid(el) {
+        var field = el.closest ? el.closest(".field") : null;
+        if (field) field.classList.add("is-invalid");
+        el.setAttribute("aria-invalid", "true");
+        el.focus();
+      }
+
+      form.addEventListener("input", function (e) {
+        var field = e.target.closest ? e.target.closest(".field") : null;
+        if (field) field.classList.remove("is-invalid");
+        e.target.removeAttribute("aria-invalid");
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var names = document.getElementById("q_names").value.trim();
+        var address = document.getElementById("q_address").value.trim();
+        var note = document.getElementById("q_note").value.trim();
+        if (!names) { markInvalid(document.getElementById("q_names")); return; }
+        if (!address) { markInvalid(document.getElementById("q_address")); return; }
+
+        var data = { names: names, address: address, note: note, at: new Date().toISOString() };
+        try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+
+        summary.value =
+          "성함: " + names + "\n" +
+          "주소: " + address + "\n" +
+          (note ? "전하실 말씀: " + note + "\n" : "") +
+          "— 고원태 ♥ 차민 결혼식 (2027. 05. 23)";
+
+        form.style.display = "none";
+        thanks.classList.add("is-show");
+        thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        summary.select();
+        summary.setSelectionRange(0, summary.value.length);
+        var done = function () { copyBtn.textContent = "복사했어요 ✓"; setTimeout(function () { copyBtn.textContent = "내용 복사하기"; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary.value).then(done, function () { document.execCommand("copy"); done(); });
+        } else { document.execCommand("copy"); done(); }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+/* ============================================================
+   고원태 ♥ 차민 모바일 청첩장 — Canva 디자인 복제 (정적 사이트)
+   모든 크기는 --u (1 design px) 단위로 스케일됩니다.
+   ============================================================ */
+
+@font-face { font-family: "Hahmlet"; src: url("fonts/Hahmlet.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Old Standard TT"; src: url("fonts/OldStandard-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Old Standard TT"; src: url("fonts/OldStandard-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Old Standard TT"; src: url("fonts/OldStandard-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beth Ellen"; src: url("fonts/BethEllen-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Great Vibes"; src: url("fonts/GreatVibes-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-SemiBold.woff") format("woff"); font-weight: 600 700; font-display: swap; }
+
+/* ---- Canva 원본이 실제로 쓰는 웹폰트 (font-public.canva.com 에서 받은 파일 그대로) ---- */
+@font-face { font-family: "Canva New Icon Script"; src: url("fonts/CanvaNewIconScript-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Pagella"; src: url("fonts/CanvaPagella-700i.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Canva KoPub Batang"; src: url("fonts/CanvaKoPubBatang-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva KoPub Batang"; src: url("fonts/CanvaKoPubBatang-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Old Standard"; src: url("fonts/CanvaOldStandard-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Old Standard"; src: url("fonts/CanvaOldStandard-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Canva Old Standard"; src: url("fonts/CanvaOldStandard-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva 210 Didim"; src: url("fonts/Canva210Didim-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva 210 Didim"; src: url("fonts/Canva210Didim-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Noto Serif KR"; src: url("fonts/CanvaNotoSerifKR-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Noto Serif KR"; src: url("fonts/CanvaNotoSerifKR-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Georgia"; src: url("fonts/CanvaGeorgia-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Wondshe"; src: url("fonts/CanvaWondshe-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Canva Beth Ellen"; src: url("fonts/CanvaBethEllen-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  /* 1366px 화면에서 1px, 390px 화면에서 약 0.475px 이 되는 스케일 단위 */
+  --u: clamp(0.475px, calc(0.265px + 0.0538vw), 1px);
+
+  --bg: #f8f4ec;        /* 따뜻한 아이보리 (페이지 배경) — 2026-12-23 기존 #dfdcd7(베이지-그레이)에서 변경 */
+  --olive: #2f3e5c;     /* 리본·바·강조 네이비 (네이비 버전 — 구 올리브 #878e73) */
+  --olive-deep: #24324d;/* 초대 글씨 네이비 (네이비 버전 — 구 올리브 #787d5d) */
+  --ink: #1e2b45;       /* 이름·혼주 네이비 (네이비 버전 — 구 #62694f) */
+  --ink-soft: #4e596f;  /* 네이비 버전 — 구 #6f6d63 */
+  --cream: #f8f4ec;     /* 네이비 배경 위 아이보리 글씨 — 아이보리 유지 */
+
+  --f-serif: "Canva Old Standard", "Old Standard TT", Georgia, serif;
+  --f-kr: "Hahmlet", "Canva Old Standard", Georgia, serif;
+  --f-script: "Canva New Icon Script", "Great Vibes", cursive;
+  --f-hand: "Canva Beth Ellen", "Beth Ellen", cursive;
+  --f-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --f-pagella: "Canva Pagella", "Canva Old Standard", Georgia, serif;
+  --f-kopub: "Canva KoPub Batang", "Canva Noto Serif KR", serif;
+  --f-210: "Canva 210 Didim", "Canva Noto Serif KR", serif;
+  --f-noto: "Canva Noto Serif KR", "Canva 210 Didim", serif;
+  --f-georgia: "Canva Georgia", Georgia, serif;
+  --f-wondshe: "Canva Wondshe", cursive;
+
+  --noise: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--olive-deep);
+  font-family: var(--f-kr);
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; }
+button { font-family: inherit; }
+a { color: inherit; }
+
+.bg-cream { background-color: var(--bg); background-image: var(--noise); }
+.bg-olive { background-color: var(--olive); background-image: var(--noise); }
+
+.page { width: 100%; }
+.wrap { width: min(100%, calc(1366 * var(--u))); margin: 0 auto; }
+
+/* 유동폭 컬럼: 모바일에서는 --mw (vw), 740px 이상에서는 --w design px */
+.col { width: var(--mw, 88vw); margin-inline: auto; }
+@media (min-width: 740px) { .col { width: calc(var(--w) * var(--u)); } }
+
+/* ============================ 1. 표지 (You are invited!) ============================ */
+/* 표지 카드(높이 174.24cqw) + 카드 아래로 늘어진 리본(55.79cqw) = 230.03cqw 가 한 화면 높이에 들어오도록
+   카드 폭을 정하고(최대 80vw / 341u), 남는 세로 공간의 절반을 위 여백으로 주어 화면 가운데에 놓는다.
+   (2.3424 = 카드 높이 798/458 + 카드 아래 여백 60cqw) */
+.cover {
+  --cover-w: min(80vw, calc((100svh - 48px) * 0.4269));
+  min-height: 100svh;
+  padding-top: max(16px, calc((100svh - var(--cover-w) * 2.3424) / 2));
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.cover-wrap {
+  container-type: inline-size;
+  width: var(--cover-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+@media (min-width: 740px) {
+  .cover { --cover-w: min(calc(341 * var(--u)), calc((100svh - 48px) * 0.4269)); }
+}
+
+/* ===== 첫 진입 잠금: 표지만 한 화면에 보여 주고 아래 본문(#page-1~푸터)은 감춘다 =====
+   Touch(표지 카드)를 누르면 JS가 body.is-locked를 떼어 본문을 열고 스크롤을 푼다. */
+body.is-locked { overflow: hidden; }
+body.is-locked .page > :not(#page-0) { display: none; }
+body.is-locked .top-btn { display: none !important; }
+
+.cover-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 458 / 798;
+  margin: 0 0 60cqw; /* 리본이 카드 아래로 내려오는 만큼(55.79cqw)의 자리 */
+  cursor: pointer;
+  outline: none;
+  -webkit-user-select: none; user-select: none;
+  /* 당기면 사진 스트립이 내려오는 만큼 아래 초대 글(#page-1)을 밀어 내려 공간을 확보한다 */
+  transition: margin-bottom 1.05s cubic-bezier(.22, .61, .36, 1);
+}
+.cover-card.is-open { margin-bottom: 188.8cqw; }
+.cc-cardimg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 3; pointer-events: none;
+  /* card.png의 원지(#d7cfc3 무광 베이지)를 새 아이보리 배경과 어울리게 한 단계 밝힌다 */
+  filter: brightness(1.1) drop-shadow(0 calc(5 * var(--u)) calc(11 * var(--u)) rgba(30, 40, 66, 0.18));
+}
+.cc-window {
+  position: absolute;
+  left: 30.05%; top: 43.28%;
+  width: 38.35%; height: 21.33%;
+  z-index: 2; overflow: hidden;
+  background: var(--bg); /* 사진이 빠질 때 뒤의 올리브 띠가 비치지 않도록 창 바탕을 페이지 색으로 막아 둔다 */
+}
+.cc-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; } /* 위쪽 정렬 — 신랑 머리·신부 티아라가 잘리지 않게 */
+/* 카드 창에 나중에 나타나는 "23rd / May / 2027" — Canva 실측: Pagella, #24324d, 3줄 가운데 정렬 */
+.cc-window .cc-win-photo { transition: opacity 0.45s ease; }
+.cover-card.is-open .cc-window .cc-win-photo { opacity: 0; }
+.cc-datewin {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg);
+  font-family: var(--f-pagella); font-weight: 400;
+  font-size: 10cqw; line-height: 0.92; letter-spacing: 0;
+  color: #24324d; text-align: center;
+  opacity: 0;
+  box-shadow: inset 0 calc(0.7cqw) calc(1.2cqw) rgba(40, 48, 70, 0.16);
+  transition: opacity 0.5s ease;
+}
+.cc-datewin span { display: block; }
+.cc-datewin span:first-child { font-size: 0.95em; }
+.cover-card.is-open .cc-datewin { opacity: 1; transition-delay: 0.18s; }
+
+/* 표지 제목 — Canva 표지 그룹(웹사이트 버전) 실측: 카드 341.3×594.8 design px 기준 cqw(카드 폭 1% = 1cqw = 3.413px) */
+.cc-t {
+  position: absolute; z-index: 4;
+  text-align: center; white-space: nowrap;
+  font-family: var(--f-script); font-weight: 400;
+  color: #24324d;
+  transform: rotate(-9.3492deg);
+  transform-origin: 50% 50%;
+}
+.cc-t.wontae { left: 5.087cqw; top: 13.88cqw; width: 75.48cqw; height: 19.765cqw; font-size: 16.68cqw; line-height: 17.93cqw; }
+.cc-t.min    { left: 28.125cqw; top: 29.64cqw; width: 73.905cqw; height: 20.24cqw; font-size: 17.03cqw; line-height: 23.65cqw; }
+.cc-t.amp    { left: 27.918cqw; top: 36.47cqw; width: 17.065cqw; height: 13.173cqw; font-size: 11.09cqw; line-height: 11.955cqw; }
+
+.cc-nm {
+  position: absolute; z-index: 4; text-align: center; white-space: nowrap;
+  font-family: var(--f-kopub); font-weight: 400;
+  font-size: 7.423cqw; line-height: 7.91cqw;
+  color: #24324d;
+}
+.cc-nm.groom { left: 23.87cqw; top: 59.28cqw; width: 20.84cqw; }
+.cc-nm.bride { left: 50.35cqw; top: 59.28cqw; width: 25.11cqw; }
+.cc-heart { position: absolute; z-index: 4; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--olive); }
+
+.cc-dates {
+  position: absolute; left: 25.47cqw; top: 121.12cqw; width: 49.94cqw;
+  z-index: 4; text-align: center;
+  font-family: var(--f-pagella); font-weight: 400;
+  font-size: 4.375cqw; line-height: 6.74cqw;
+  letter-spacing: 0.4375cqw; color: #24324d;
+}
+.cc-venue {
+  position: absolute; left: 21.14cqw; top: 143.15cqw; width: 56.94cqw;
+  z-index: 4; text-align: center; white-space: nowrap;
+  font-family: var(--f-kopub); font-weight: 400;
+  font-size: 4.14cqw; line-height: 6.445cqw;
+  letter-spacing: 0.414cqw; color: #24324d;
+}
+
+/* ===== 사진 스트립 (Canva 1·2페이지 실측: 카드 폭 1cqw 기준) =====
+   1) .cc-strip — 뒤 레이어(올리브 띠·사진 3장·Touch 문구): 카드 이미지(z 3) 뒤에 깔린다
+   2) .cc-strip-front — 앞 레이어(금색 고리·리본): 카드 이미지 위에 놓인다
+   처음엔 카드 안에 접혀 숨어 있다가(.is-open) 둘 다 아래로 130cqw 내려와 카드 밑으로 펼쳐진다.
+   카드 아래로 내려온 모습 기준: 사진1 윗변이 아치 노치 안에 살짝 걸치고, 띠는 카드 종이 끝(167.48cqw)부터 보인다. */
+.cc-strip, .cc-strip-front {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 1.05s cubic-bezier(.22, .61, .36, 1), translate 0.35s ease;
+  will-change: transform, translate;
+}
+.cc-strip { z-index: 1; }
+.cc-strip-front { z-index: 5; }
+.cover-card.is-open .cc-strip,
+.cover-card.is-open .cc-strip-front { transform: translateY(130cqw); }
+
+/* 열리기 전 힌트: 카드의 아치 노치 창은 제자리에 둔 채, 그 안에서 '사진 스트립 전체'(.cc-strip — 올리브 띠·사진 3장·Touch 문구)와
+   앞 레이어(.cc-strip-front — 금색 고리·리본)가 한 덩어리로 살짝 당겨졌다 돌아오는 위아래 흔들림.
+   translate는 흔들림 전용, transform은 130cqw 내려가기 전용으로 서로 겹쳐 쓰여 .is-open이 붙으면 흔들림이 즉시 떨어지고
+   부드럽게 내려가기가 이어진다. 두 레이어는 같은 키프레임·같은 시점에 시작해 완전히 동기화된다. */
+.cover-card:not(.is-open) .cc-strip { animation: stripBob 2.4s ease-in-out infinite; }
+.cover-card:not(.is-open) .cc-strip-front { animation: stripBob 2.4s ease-in-out infinite; }
+@keyframes stripBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 2.2cqw; }
+}
+
+/* 올리브 띠: 카드 PNG의 아치형 노치 뒤에 올리브 색면이 보이는 구조 (노치 바닥 = 카드 여백 위 종이 끝 167.45cqw).
+   펼치면 이 띠가 내려와 사진 3장이 올라앉는 스트립 바탕이 된다. */
+.cc-band {
+  position: absolute; left: 22.5cqw; top: 15.0cqw;
+  width: 56.3cqw; height: 152.45cqw;
+  z-index: 1;
+  background: var(--olive);
+}
+/* 스트립 사진 3장: 위에서부터 strip-1.jpg · strip-2.jpg · strip-3.jpg (2026-12-21 차민님 제공 3장으로 교체) */
+.cc-photo { position: absolute; margin: 0; overflow: hidden; z-index: 2; }
+.cc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cc-photo.p1 { left: 29.9cqw; top: 26.14cqw; width: 40.25cqw; height: 43.26cqw; }
+.cc-photo.p1 img { object-position: 50% 0%; } /* 카드 아치 노치 안에 신랑 머리 꼭대기가 닿지 않도록 위에서부터 보여 준다 */
+.cc-photo.p2 { left: 29.9cqw; top: 70.58cqw; width: 40.25cqw; height: 41.85cqw; }
+.cc-photo.p2 img { object-position: 50% 10%; } /* 키스 컷 — 신랑 머리 꼭대기가 잘리지 않는 최소 여백 */
+.cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
+.cc-photo.p3 img { object-position: 50% 35%; } /* 웃음 컷 — 얼굴이 위쪽 3분의 1에 오고 부케·무릎까지 남도록 */
+/* 아치 노치는 card.png에 뚫린 '고정 창'이다 — 별도 캡·마스크·가림막을 두지 않고, 그 창 안에서 .cc-strip 전체가 움직인다.
+   정지 상태에서 올리브 띠(.cc-band) 밑변(167.45cqw)은 카드 종이 밑변(167.47cqw)과 맞닿아 있고,
+   stripBob으로 스트립이 내려갈 때(최대 2.2cqw) 띠 밑변이 종이 밑변 아래로 함께 내려와 초록 종이가 카드 뒤에서 쏙 내려온 것처럼 보인다.
+   카드 PNG(z3)의 drop-shadow가 내려온 띠 위에 자연스럽게 드리워진다. */
+
+/* "Touch" 아크 문구 — 카드 아래 아치 노치(올리브 반원) 위, 금색 고리 위쪽에 앉는다.
+   박스 left 37.243cqw, top 157.51cqw, 23.73×8.26cqw(viewBox 101.31×35.31) — 박스 가운데(viewBox x 50.655)가
+   아치 노치 중심(49.026cqw)과 금색 고리 중심(49.19cqw) 사이의 중심선 49.108cqw와 정확히 겹치게 놓았다.
+   아치 path 도 같은 중심선(50.655) 기준 좌우 대칭(양 끝 50.655∓44.24)이고, 글자 17·자간 2.2·startOffset 52.4%로
+   T 왼쪽 끝과 h 오른쪽 끝의 잉크 여백이 중심선 좌우로 같아진다(Chromium 실측 잉크 중심 49.09cqw). */
+.cc-band-txt {
+  position: absolute; left: 37.243cqw; top: 157.51cqw;
+  width: 23.73cqw; height: 8.26cqw;
+  z-index: 5; pointer-events: none; /* 스트립 안에서 띠·사진 위에 유지 */
+  /* 반짝임: 은은한 크림빛 글로우가 두 번 출렁이며 밝아졌다 돌아온다 (열린 뒤에도 계속)
+     위아래 흔들림은 부모 .cc-strip의 stripBob이 통째로 맡는다(이중 이동 금지) */
+  filter: drop-shadow(0 0 0.3cqw rgba(255, 253, 247, 0.45));
+  animation: touchGlow 2.4s ease-in-out infinite;
+}
+.cc-band-txt svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.cc-touch-txt {
+  fill: #fffdf7;
+  animation: touchTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes touchGlow {
+  0%, 100% { filter: drop-shadow(0 0 0.25cqw rgba(255, 253, 247, 0.35)); }
+  22% { filter: drop-shadow(0 0 0.75cqw rgba(255, 253, 242, 0.95)) drop-shadow(0 0 1.7cqw rgba(255, 240, 190, 0.6)); }
+  40% { filter: drop-shadow(0 0 0.3cqw rgba(255, 253, 247, 0.4)); }
+  62% { filter: drop-shadow(0 0 0.65cqw rgba(255, 253, 242, 0.9)) drop-shadow(0 0 1.5cqw rgba(255, 240, 190, 0.55)); }
+  78%, 100% { filter: drop-shadow(0 0 0.25cqw rgba(255, 253, 247, 0.35)); }
+}
+@keyframes touchTwinkle {
+  0%, 100% { fill: #f6f2e5; opacity: 0.9; }
+  22% { fill: #ffffff; opacity: 1; }
+  40% { fill: #f8f4e7; opacity: 0.92; }
+  62% { fill: #fff7d6; opacity: 1; }
+  78%, 100% { fill: #f6f2e5; opacity: 0.9; }
+}
+
+.cc-ring {
+  position: absolute; left: 44.71cqw; top: 160.53cqw;
+  width: 9.20cqw; z-index: 1; pointer-events: none;
+}
+.cc-ribbon {
+  position: absolute; left: calc(50% - 4.45cqw); bottom: -55.79cqw;
+  transform: translateX(-50%);
+  width: 42.75cqw; z-index: 2; pointer-events: none;
+  filter: drop-shadow(0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(30, 40, 66, 0.2));
+  transition: transform 0.45s cubic-bezier(.34,1.3,.64,1);
+}
+
+.cover-card:hover .cc-ribbon,
+.cover-card:focus-visible .cc-ribbon { transform: translateX(-50%) translateY(1.4cqw); }
+.cover-card.is-pulling .cc-ribbon { transform: translateX(-50%) translateY(6cqw); transition-duration: 0.3s; }
+.cover-card.is-pulling { animation: cardTug 0.5s ease; }
+@keyframes cardTug {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(1.1cqw); }
+  100% { transform: translateY(0); }
+}
+.cover-hint {
+  position: absolute; left: 0; right: 0; top: 100%;
+  margin-top: 0.5cqw;
+  font-family: var(--f-hand); font-size: 3.6cqw; color: var(--olive-deep);
+  opacity: 0; animation: hintPulse 2.6s ease-in-out 1.2s infinite;
+}
+@keyframes hintPulse { 0%,100% { opacity: 0; } 50% { opacity: .75; } }
+
+/* ============================ 2. INVITATION ============================ */
+.invite { text-align: center; padding-bottom: calc(101 * var(--u)); }
+
+.emblem {
+  width: calc(121.2 * var(--u)); height: calc(176.2 * var(--u));
+  margin: calc(48 * var(--u)) auto 0;
+  position: relative;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fffefa 0%, #f4efe4 100%);
+  border: calc(2.2 * var(--u)) solid var(--olive);
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255,255,255,0.55), 0 calc(1.6 * var(--u)) calc(5 * var(--u)) rgba(30,40,66,0.14);
+}
+.emblem::before {
+  content: ""; position: absolute; inset: calc(2.6 * var(--u));
+  border-radius: 50%;
+  border: calc(0.9 * var(--u)) solid rgba(47, 62, 92, 0.55);
+  pointer-events: none;
+}
+.emblem span {
+  position: absolute;
+  font-family: var(--f-wondshe); font-weight: 400; line-height: 1;
+  color: #1f2e4c;
+  text-shadow: calc(0.8 * var(--u)) calc(0.8 * var(--u)) 0 rgba(255, 255, 255, 0.7), calc(-0.5 * var(--u)) calc(-0.5 * var(--u)) 0 rgba(15, 24, 45, 0.22);
+}
+.emblem .w { left: 0; top: 22.6%; width: 72.2%; text-align: center; font-size: calc(58.5 * var(--u)); line-height: calc(81 * var(--u)); }
+.emblem .m { left: 17.3%; top: 42.1%; width: 65.3%; text-align: center; font-size: calc(63.2 * var(--u)); line-height: calc(87.6 * var(--u)); }
+
+.inv-title {
+  margin: calc(67 * var(--u)) 0 0;
+  font-family: var(--f-serif); font-weight: 400;
+  font-size: calc(61.33 * var(--u)); line-height: calc(66 * var(--u)); letter-spacing: normal;
+  color: var(--olive-deep);
+}
+.inv-sub {
+  margin: calc(13.7 * var(--u)) 0 0;
+  font-family: var(--f-210); font-weight: 400;
+  font-size: calc(34.67 * var(--u)); line-height: calc(37 * var(--u)); letter-spacing: normal;
+  color: var(--olive-deep);
+}
+.inv-body { margin-top: calc(71.4 * var(--u)); color: var(--olive-deep); }
+.inv-body p { margin: 0; font-family: var(--f-210); font-weight: 400; font-size: calc(33.33 * var(--u)); letter-spacing: normal; }
+.inv-body .b1 { line-height: calc(46 * var(--u)); }
+.inv-body .b2 { margin-top: calc(83.2 * var(--u)); line-height: calc(52 * var(--u)); }
+
+.rule-row {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  gap: calc(71.2 * var(--u));
+  height: calc(35 * var(--u));
+  margin-top: calc(79.7 * var(--u));
+}
+.rule-row .bar { display: block; width: calc(263 * var(--u)); height: calc(2.4 * var(--u)); background: var(--olive); }
+.rule-row .bar.r { width: calc(265 * var(--u)); }
+.rule-row .heart {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(27 * var(--u)); height: calc(27 * var(--u));
+  transform: translate(-50%, -53%);
+  fill: var(--olive);
+}
+
+.couple {
+  position: relative;
+  width: calc(599.2 * var(--u));
+  margin: calc(-5.5 * var(--u)) auto 0;
+  display: grid; grid-template-columns: calc(263 * var(--u)) calc(71.2 * var(--u)) calc(265 * var(--u));
+  align-items: start;
+  color: var(--ink);
+}
+.couple .side { text-align: center; min-width: 0; }
+.couple .role {
+  font-family: var(--f-georgia); font-size: calc(29.33 * var(--u));
+  line-height: calc(35 * var(--u)); letter-spacing: normal;
+  margin-bottom: calc(-9 * var(--u));
+}
+.couple .name {
+  font-family: var(--f-noto); font-weight: 700;
+  font-size: calc(50.67 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: normal;
+  color: var(--ink);
+}
+.couple .parents {
+  margin-top: calc(13.2 * var(--u));
+  font-family: var(--f-noto); font-weight: 400;
+  font-size: calc(23.3 * var(--u)); line-height: calc(27.8 * var(--u)); letter-spacing: normal;
+  white-space: nowrap;
+}
+.couple .side:last-child .parents { font-size: calc(22.8 * var(--u)); line-height: calc(27.1 * var(--u)); }
+.couple .amp2 {
+  font-family: var(--f-pagella); font-weight: 400;
+  font-size: calc(50.67 * var(--u)); line-height: calc(60 * var(--u));
+  text-align: center; color: var(--ink);
+  margin-top: calc(25 * var(--u));
+}
+
+.bar-bottom {
+  width: calc(600 * var(--u)); max-width: 100%;
+  height: calc(2.4 * var(--u));
+  background: var(--olive);
+  margin: calc(7 * var(--u)) auto 0;
+}
+
+.when { margin-top: calc(59.7 * var(--u)); }
+.when p {
+  margin: 0;
+  font-family: var(--f-210); font-weight: 400;
+  font-size: calc(36 * var(--u)); line-height: calc(57 * var(--u)); letter-spacing: normal;
+  color: var(--olive-deep);
+}
+
+/* ============================ 3. Save the date + 카운트다운 ============================ */
+.savedate { text-align: center; padding-top: calc(215 * var(--u)); padding-bottom: calc(120 * var(--u)); }
+.lace-card {
+  display: block; width: 100%; aspect-ratio: 1 / 1;
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(30, 40, 66, 0.10));
+}
+.timer {
+  margin-top: calc(38 * var(--u));
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: calc(5 * var(--u));
+  color: #22304a;
+}
+.timer .unit { display: flex; flex-direction: column; align-items: center; min-width: calc(72 * var(--u)); }
+.timer .num {
+  font-family: var(--f-serif); font-weight: 400;
+  font-size: calc(46 * var(--u)); line-height: 1;
+  letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+}
+.timer .lbl {
+  margin-top: calc(7 * var(--u));
+  font-family: var(--f-serif); font-size: clamp(9px, calc(10.5 * var(--u)), 10.5px);
+  letter-spacing: 0.28em; color: var(--ink);
+}
+.timer .colon {
+  font-family: var(--f-serif); font-size: calc(42 * var(--u)); line-height: 1;
+  transform: translateY(calc(-1 * var(--u))); color: #22304a; opacity: 0.9;
+}
+.ics-btn {
+  display: inline-block;
+  margin-top: calc(44 * var(--u));
+  background: var(--olive); color: var(--cream);
+  text-decoration: none;
+  font-family: var(--f-kr); font-weight: 500;
+  font-size: clamp(14px, calc(20 * var(--u)), 20px); letter-spacing: 0.1em;
+  line-height: 1.5;
+  padding: clamp(10px, calc(12 * var(--u)), 12px) clamp(18px, calc(30 * var(--u)), 30px);
+  border-radius: calc(6 * var(--u));
+  min-width: calc(288 * var(--u));
+  text-align: center;
+}
+
+/* ============================ 4. GIF 히어로 ============================ */
+/* Canva 실측(1366×880 design px): 제목 translate(405.14, 44.45) 555.7×62.9 · Beth Ellen 72px×0.7312
+   스테이지 translate(235.6, 124.42) 894.8×631.16 (GIF를 위아래 133.11px 잘라 보여줌).
+   12-22: 제목은 표지·푸터와 같은 New Icon Script, 문구는 "Wontae & Min" 만 남기고 아래 스크립트("We’re getting married!")는 제거. */
+.gife { position: relative; text-align: center; padding: 0; overflow: hidden; } /* 모바일 128vw 프레임이 만드는 가로 넘침을 잘라 낸다 */
+.gife-frame {
+  position: relative;
+  width: min(100%, calc(1366 * var(--u)));
+  margin: 0 auto;
+  aspect-ratio: 1366 / 880;
+  container-type: inline-size;
+}
+/* 모바일에서는 비율은 그대로 두고 프레임을 조금 키워 작은 화면에서도 글씨가 읽히게 (Canva 모바일 미리보기와 비슷한 크기) */
+@media (max-width: 739px) {
+  .gife-frame { width: 128vw; margin-left: -14vw; margin-right: -14vw; }
+}
+.gife-title {
+  position: absolute; left: 22cqw; top: 2.0cqw;
+  width: 56cqw; height: 6.4cqw;
+  margin: 0; padding: 0;
+  font-family: var(--f-script); font-weight: 400;
+  font-size: 4.85cqw; line-height: 6.4cqw; letter-spacing: 0;
+  color: #f8f4ec;
+  text-align: center; white-space: nowrap;
+}
+.gife-stage {
+  position: absolute; left: 17.247cqw; top: 9.108cqw;
+  width: 65.505cqw; height: 46.204cqw;
+  overflow: hidden;
+}
+.gife-stage img.gif { position: absolute; left: 0; top: -9.744cqw; width: 100%; height: auto; display: block; }
+
+/* 타자기(타이핑) 등장 효과 — JS가 글자를 .tw-ch 스팬으로 쪼갤 때만 숨김 상태가 생김 (JS 없으면 그대로 보임) */
+.tw .tw-w { display: inline-block; white-space: nowrap; }
+.tw .tw-ch { opacity: 0; }
+.tw.is-in .tw-ch { animation: twIn 1ms linear forwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes twIn { to { opacity: 1; } }
+
+/* ============================ 5. GALLERY ============================ */
+.gallery { text-align: center; padding: calc(84 * var(--u)) 0 calc(76 * var(--u)); }
+.g-label { margin: 0; font-family: var(--f-serif); font-size: clamp(10.5px, calc(13 * var(--u)), 13px); letter-spacing: 0.56em; text-indent: 0.56em; color: #4a5a7d; }
+.g-title { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: calc(43 * var(--u)); line-height: 1.12; color: #1c2a45; }
+.g-sub { margin: calc(10 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(13px, calc(16.3 * var(--u)), 16.3px); color: var(--olive-deep); }
+.g-divider { width: calc(46 * var(--u)); height: calc(1.5 * var(--u)); background: #b3bcd0; margin: calc(16 * var(--u)) auto calc(20 * var(--u)); }
+
+.g-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(8 * var(--u)); }
+.g-item {
+  display: block; padding: 0; border: 0; background: #e7e1d4;
+  aspect-ratio: 3 / 4; overflow: hidden; cursor: pointer;
+}
+.g-item.is-featured { grid-column: span 2; aspect-ratio: 4 / 5; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .5s ease; }
+.g-item:hover img { transform: scale(1.04); }
+.g-item.is-hidden { display: none; }
+.g-item.is-shown { animation: gIn .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--gd, 0ms); }
+@keyframes gIn { from { opacity: 0; transform: translateY(calc(10 * var(--u))); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .g-item.is-shown { animation: none; } }
+
+.g-more {
+  display: inline-flex; align-items: center; justify-content: center; gap: calc(12 * var(--u));
+  width: var(--mw, 70vw);
+  margin-top: calc(26 * var(--u));
+  padding: clamp(10px, calc(12 * var(--u)), 12px) 0;
+  background: transparent; border: 1.5px solid #7e8aa6;
+  color: #24324d; font-family: var(--f-kr); font-size: clamp(13.5px, calc(15 * var(--u)), 15px); letter-spacing: 0.06em;
+  cursor: pointer;
+}
+@media (min-width: 740px) { .g-more { width: calc(300 * var(--u)); } }
+.g-more .plus { font-family: var(--f-sans); font-weight: 300; font-size: 1.15em; line-height: 1; }
+.g-count { margin: calc(14 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(10.5px, calc(12 * var(--u)), 12px); letter-spacing: 0.16em; color: var(--olive-deep); }
+.g-rule { height: calc(1 * var(--u)); background: #dcd5c5; margin: calc(26 * var(--u)) auto calc(18 * var(--u)); width: 94vw; }
+@media (max-width: 739.98px) { .g-rule { margin-left: calc((100% - 94vw) / 2); margin-right: calc((100% - 94vw) / 2); } } /* .col(86vw) 안에서 94vw 선이 중심 맞게 서도록 */
+@media (min-width: 740px) { .g-rule { width: calc(430 * var(--u)); } }
+.g-sign { margin: 0; font-family: var(--f-script); font-size: clamp(20px, calc(22.5 * var(--u)), 22.5px); line-height: 1.2; color: #24324d; }
+
+/* ============================ 6. LOCATION ============================ */
+.location { text-align: center; padding: calc(112 * var(--u)) 0 calc(96 * var(--u)); }
+.loc-title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(42.5 * var(--u)); line-height: 1.15; letter-spacing: 0.08em; color: var(--olive-deep); }
+.loc-sub { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(11.5px, calc(13 * var(--u)), 13px); letter-spacing: 0.04em; color: #5d6c8e; }
+.loc-venue { margin: calc(34 * var(--u)) 0 0; font-family: var(--f-kopub); font-weight: 700; font-size: clamp(17px, calc(23.5 * var(--u)), 23.5px); line-height: 1.35; color: #1b2438; letter-spacing: 0.01em; }
+.loc-addr { margin: calc(6 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(13px, calc(16 * var(--u)), 16px); color: #565e70; -webkit-user-select: all; user-select: all; }
+.loc-map { display: block; width: 100%; height: auto; margin-top: calc(20 * var(--u)); border-radius: calc(16 * var(--u)); box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(30,40,66,.08); }
+.loc-cap { margin: calc(5 * var(--u)) 0 0; text-align: right; font-family: var(--f-kr); font-size: clamp(9.5px, calc(11 * var(--u)), 11px); color: #7c8292; }
+
+.loc-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(8 * var(--u)); margin-top: calc(16 * var(--u)); }
+.loc-nav a {
+  display: block; padding: clamp(8px, calc(9 * var(--u)), 9px) 0;
+  border: 1.2px solid #8a96af; border-radius: 999px;
+  text-decoration: none; color: #1b2438; font-family: var(--f-kr); font-weight: 600; font-size: clamp(13px, calc(16.5 * var(--u)), 16.5px);
+  background: transparent; transition: background .2s ease;
+}
+.loc-nav a:hover { background: rgba(47, 62, 92, 0.10); }
+
+.pbox {
+  text-align: left;
+  background: rgba(255, 254, 250, 0.7);
+  border: calc(1.2 * var(--u)) solid #d5d8e2;
+  border-left: calc(5 * var(--u)) solid var(--olive);
+  border-radius: calc(12 * var(--u));
+  padding: clamp(12px, calc(15 * var(--u)), 15px) clamp(13px, calc(18 * var(--u)), 18px) clamp(13px, calc(16 * var(--u)), 16px);
+  margin-top: calc(12 * var(--u));
+}
+.phead { display: flex; align-items: center; flex-wrap: wrap; gap: calc(8 * var(--u)); margin: 0 0 calc(8 * var(--u)); }
+.ptag {
+  display: inline-block; background: var(--olive); color: #fff;
+  font-family: var(--f-kopub); font-weight: 700; font-size: clamp(10.5px, calc(12 * var(--u)), 12px);
+  line-height: 1.5; padding: 2px clamp(8px, calc(11 * var(--u)), 11px); border-radius: 999px;
+  white-space: nowrap;
+}
+.ptitle { font-family: var(--f-kopub); font-weight: 700; font-size: clamp(13.5px, calc(17 * var(--u)), 17px); line-height: 1.4; color: #1b2438; }
+.pbody { font-family: var(--f-kr); font-size: clamp(11.5px, calc(15 * var(--u)), 15px); line-height: 1.75; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.pbody b, .pbody strong { font-family: var(--f-kopub); color: #1b2438; font-weight: 700; }
+/* 이대서울병원 C관 박스: 제목 줄과 첫 안내 줄을 한 제목처럼 이어 읽히게 (같은 크기·좁은 줄간격) */
+.pbox-c .phead { margin-bottom: 0; }
+.pbox-c .plead {
+  display: block;
+  margin: calc(1 * var(--u)) 0 clamp(6px, calc(12 * var(--u)), 12px);
+  font-size: clamp(13.5px, calc(17 * var(--u)), 17px);
+  line-height: 1.4;
+}
+.pbody .pbal { display: block; text-wrap: balance; }
+.pbody .nw { white-space: nowrap; }
+.pbody .gap { display: block; height: calc(6 * var(--u)); }
+.pbtn {
+  display: block; width: 100%; margin-top: calc(12 * var(--u));
+  padding: calc(10 * var(--u)) 0;
+  border: 0; border-radius: 999px;
+  background: #cfd6e3; color: #1b2438;
+  font-family: var(--f-kopub); font-weight: 700; font-size: clamp(13px, calc(16 * var(--u)), 16px);
+  cursor: pointer;
+}
+
+/* ============================ 7. WEDDING GIFT ============================ */
+.gift { text-align: center; color: var(--cream); padding: calc(236 * var(--u)) 0 calc(330 * var(--u)); }
+.gift-label { margin: 0; font-family: var(--f-serif); font-size: clamp(10.5px, calc(12.5 * var(--u)), 12.5px); letter-spacing: 0.56em; text-indent: 0.56em; color: var(--cream); }
+.gift-title { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: clamp(24px, calc(31 * var(--u)), 31px); line-height: 1.15; color: #fbf8f1; }
+.gift-sub { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(12.5px, calc(15 * var(--u)), 15px); letter-spacing: 0.06em; color: var(--cream); }
+.gift-div { width: calc(40 * var(--u)); height: calc(1 * var(--u)); background: rgba(248, 244, 236, 0.55); margin: calc(14 * var(--u)) auto; }
+.gift-desc { margin: 0; font-family: var(--f-kr); font-size: clamp(12.5px, calc(14 * var(--u)), 14px); line-height: 1.85; color: #f6f1e8; }
+
+.acc { margin-top: calc(26 * var(--u)); text-align: left; }
+.acc-item { border: calc(1 * var(--u)) solid rgba(248, 244, 236, 0.55); border-radius: calc(4 * var(--u)); margin-bottom: calc(10 * var(--u)); background: transparent; }
+.acc-trigger {
+  width: 100%; background: transparent; border: 0;
+  color: #f6f1e8; font-family: var(--f-kr); font-size: clamp(12.5px, calc(14 * var(--u)), 14px);
+  padding: clamp(10px, calc(11 * var(--u)), 11px) clamp(12px, calc(14 * var(--u)), 14px);
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; text-align: left;
+}
+.acc-trigger .ic { font-family: var(--f-sans); font-weight: 300; font-size: clamp(15px, calc(18 * var(--u)), 18px); line-height: 1; transition: transform .2s ease; }
+.acc-item.is-open .acc-trigger .ic { transform: rotate(45deg); }
+.acc-panel { display: none; padding: 0 calc(14 * var(--u)) calc(12 * var(--u)); font-family: var(--f-kr); font-size: clamp(12px, calc(13 * var(--u)), 13px); line-height: 1.7; color: #f6f1e8; }
+.acc-item.is-open .acc-panel { display: block; }
+.acc-panel .num { font-family: var(--f-sans); letter-spacing: 0.05em; -webkit-user-select: all; user-select: all; }
+
+/* ============================ 8. 푸터 (꽃 그림) ============================ */
+.footer {
+  position: relative; overflow: hidden; text-align: center;
+  color: #f6f1e8;
+  background: linear-gradient(rgba(16, 26, 48, 0.14), rgba(16, 26, 48, 0.22)), url("assets/footer-floral.jpg") center 42% / cover no-repeat;
+  padding: calc(106 * var(--u)) 0 calc(100 * var(--u));
+}
+.f-with { margin: 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(18.35 * var(--u)), 18.35px); line-height: calc(28.9 * var(--u)); letter-spacing: 0.1em; text-indent: 0.1em; text-transform: uppercase; color: #f8f4ec; }
+.f-script { margin: calc(34.8 * var(--u)) 0 0; font-family: var(--f-script); font-weight: 400; font-size: calc(50.67 * var(--u)); line-height: calc(55 * var(--u)); color: #f8f4ec; }
+.f-names { margin: calc(35.7 * var(--u)) 0 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(16 * var(--u)), 16px); line-height: calc(25 * var(--u)); letter-spacing: 0.1em; color: #f8f4ec; }
+.f-date { margin: calc(0 * var(--u)) 0 0; font-family: var(--f-pagella); font-size: clamp(12px, calc(16 * var(--u)), 16px); line-height: calc(25 * var(--u)); letter-spacing: 0.1em; color: #f8f4ec; }
+
+/* ============================ 모달 (라이트박스 / 주차 안내) ============================ */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(28, 26, 20, 0.88); display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal.is-open { display: flex; }
+.modal-close {
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px;
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35);
+  background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.lb-inner { width: 100%; max-width: 480px; text-align: center; }
+.lb-inner img { max-width: 100%; max-height: 76vh; border-radius: 4px; object-fit: contain; display: block; margin: 0 auto; }
+.lb-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-top: 12px; font-size: 14px; font-family: var(--f-sans); }
+.lb-nav { border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-family: var(--f-sans); }
+.zoom-card { background: #fbf8f1; color: #1b2438; padding: 20px; border-radius: 14px; max-width: 420px; width: 100%; text-align: left; font-family: var(--f-kr); }
+.zoom-card h3 { margin: 0 0 10px; color: #24324d; font-size: 18px; font-family: var(--f-kr); }
+.zoom-card ol { padding-left: 20px; font-size: 14.5px; line-height: 1.85; margin: 0; }
+
+/* 맨 위로 가기 (작은 원형 버튼) */
+.top-btn {
+  position: fixed; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(36,50,77,.5); background: rgba(248,244,236,.88); color: var(--olive-deep);
+  font-size: 18px; cursor: pointer; z-index: 60; display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.top-btn.is-show { display: flex; }
+
+/* 배경음악 켜기/끄기 (오른쪽 위 작은 원형 버튼 — 표지 잠금 상태에서도 항상 보인다) */
+.bgm-btn {
+  position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px;
+  width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(36,50,77,.55); background: rgba(248,244,236,.9); color: var(--olive-deep);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 60;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 1px 4px rgba(20,30,54,.14);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+}
+.bgm-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* 누르는 영역을 48px로 넓힘 */
+.bgm-btn svg { width: 19px; height: 19px; display: block; }
+.bgm-btn .bgm-note { transition: opacity .2s ease; }
+.bgm-btn .bgm-slash { display: none; }
+.bgm-btn.is-playing::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(47,62,92,.55);
+  animation: bgm-pulse 2.4s ease-out infinite;
+}
+@keyframes bgm-pulse {
+  0% { transform: scale(.92); opacity: .75; }
+  70%, 100% { transform: scale(1.28); opacity: 0; }
+}
+.bgm-btn:not(.is-playing) { background: rgba(248,244,236,.78); border-color: rgba(36,50,77,.36); color: rgba(36,50,77,.82); }
+.bgm-btn:not(.is-playing) .bgm-note { opacity: .55; }
+.bgm-btn:not(.is-playing) .bgm-slash { display: block; }
+.bgm-btn:active { transform: scale(.95); }
+.bgm-btn:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+
+/* ============================ 9. Address collection (address.html) ============================ */
+.share { text-align: center; padding: calc(165 * var(--u)) 0 calc(90 * var(--u)); }
+.share-title { margin: 0; font-family: var(--f-script); font-weight: 400; font-size: calc(76 * var(--u)); line-height: 0.82; color: #3a4c78; }
+.share-lead { margin: calc(30 * var(--u)) 0 0; font-family: var(--f-serif); font-size: clamp(11.5px, calc(15.5 * var(--u)), 15.5px); letter-spacing: 0.12em; line-height: 1.95; color: var(--olive-deep); }
+.share-form { margin-top: calc(210 * var(--u)); text-align: left; }
+.field { margin-bottom: calc(30 * var(--u)); }
+.field label { display: block; font-family: var(--f-kr); font-size: clamp(13.5px, calc(21 * var(--u)), 21px); line-height: 1.5; color: var(--ink-soft); margin-bottom: calc(10 * var(--u)); }
+.field textarea, .field input[type="text"] {
+  display: block; width: 100%;
+  background: transparent; border: 1.2px solid #a7aebe; border-radius: clamp(8px, calc(12 * var(--u)), 12px);
+  font-family: var(--f-kr); font-size: clamp(14px, calc(19 * var(--u)), 19px); color: #1b2438; line-height: 1.5;
+  padding: clamp(10px, calc(12 * var(--u)), 12px) clamp(12px, calc(16 * var(--u)), 16px);
+  outline: none; resize: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field textarea:focus, .field input[type="text"]:focus { border-color: var(--olive); box-shadow: 0 0 0 calc(2 * var(--u)) rgba(47,62,92,.16); }
+.field .tall { min-height: clamp(64px, calc(88 * var(--u)), 88px); }
+.field .mid { min-height: clamp(48px, calc(54 * var(--u)), 54px); }
+.field .big { min-height: clamp(76px, calc(104 * var(--u)), 104px); }
+.share-submit {
+  display: block; width: 100%; height: clamp(44px, calc(46 * var(--u)), 46px);
+  margin-top: calc(26 * var(--u));
+  background: #0a0a0a; color: #fff; border: 0; border-radius: 999px;
+  font-family: var(--f-serif); font-size: clamp(14.5px, calc(20 * var(--u)), 20px); letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.share-note { margin: calc(10 * var(--u)) 0 0; text-align: center; font-family: var(--f-sans); font-size: clamp(10px, calc(12 * var(--u)), 12px); color: #7c8292; }
+
+.thanks { display: none; text-align: center; margin-top: calc(190 * var(--u)); }
+.thanks.is-show { display: block; }
+.thanks .t-script { margin: 0; font-family: var(--f-script); font-size: calc(64 * var(--u)); line-height: 1; color: #3a4c78; }
+.thanks .t-msg { margin: calc(18 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(13.5px, calc(19 * var(--u)), 19px); line-height: 1.7; color: var(--ink-soft); }
+.thanks textarea {
+  width: 100%; margin-top: calc(18 * var(--u)); min-height: clamp(112px, calc(150 * var(--u)), 150px);
+  background: rgba(255,255,255,.7); border: calc(1.2 * var(--u)) solid #a7aebe; border-radius: calc(12 * var(--u));
+  font-family: var(--f-kr); font-size: clamp(12.5px, calc(16 * var(--u)), 16px); color: #1b2438; padding: clamp(10px, calc(12 * var(--u)), 12px);
+  resize: none;
+}
+.copy-btn {
+  display: inline-block; margin-top: calc(14 * var(--u));
+  border: calc(1.2 * var(--u)) solid #7e8aa6; border-radius: 999px; background: transparent;
+  padding: calc(9 * var(--u)) calc(26 * var(--u));
+  font-family: var(--f-kr); font-size: clamp(12.5px, calc(17 * var(--u)), 17px); color: #24324d; cursor: pointer;
+}
+.address-footer .f-back {
+  display: inline-block; margin-top: calc(34 * var(--u));
+  padding: clamp(9px, calc(10 * var(--u)), 10px) clamp(40px, calc(64 * var(--u)), 64px);
+  border: 1px solid rgba(240, 238, 230, 0.6); border-radius: calc(3 * var(--u));
+  color: #f0eee6; text-decoration: none; font-family: var(--f-serif); font-size: clamp(12.5px, calc(16 * var(--u)), 16px); letter-spacing: 0.16em;
+  background: rgba(20, 30, 54, 0.12);
+}
+.address-footer .f-back:hover { background: rgba(240, 238, 230, 0.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  .tw .tw-ch { opacity: 1 !important; animation: none !important; }
+  .bgm-btn.is-playing::after { animation: none !important; opacity: .35; transform: none; }
+  .cover-card:not(.is-open) .cc-strip { animation: none !important; translate: none !important; }
+  .cover-card:not(.is-open) .cc-strip-front { animation: none !important; translate: none !important; }
+  .cc-band-txt { animation: none !important; filter: drop-shadow(0 0 0.4cqw rgba(255, 253, 247, 0.6)); }
+  .cc-touch-txt { animation: none !important; fill: #fffdf7; opacity: 1; }
+}
