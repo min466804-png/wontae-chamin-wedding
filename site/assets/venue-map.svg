@@ -4,7 +4,7 @@
       text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; }
     </style>
   </defs>
-  <rect width="600" height="440" rx="16" fill="#f7f4ec"/>
+  <rect width="600" height="440" rx="16" fill="#fffdf8"/>
 
   <!-- Direction Labels -->
   <text x="358" y="34" font-size="13.5" font-weight="600" fill="#2a2822" text-anchor="middle">가양동</text>
