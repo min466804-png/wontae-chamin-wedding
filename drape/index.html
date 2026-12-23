@@ -8,11 +8,11 @@
   <meta property="og:title" content="고원태 ♥ 차민 결혼식에 초대합니다" />
   <meta property="og:description" content="2027년 5월 23일 일요일 오전 10시 50분 · 더뉴컨벤션웨딩 5층 제니스홀" />
   <meta property="og:url" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/" />
-  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg" />
+  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg?v=20261223a" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg" />
+  <meta name="twitter:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg?v=20261223a" />
   <title>고원태 ♥ 차민 · 드레이프 &amp; 리본</title>
   <style>
     /* ─────────────────────────────────────────────────────────────
@@ -32,10 +32,10 @@
        IMG_1286(위아래 올리브 선+하트, 세리프 GROOM/BRIDE·이름·&)을 그대로 옮겼다.
        모든 것은 가운데 한 줄기로 천에 걸려 있다.
        ───────────────────────────────────────────────────────────── */
-    @font-face { font-family: "Hahmlet"; src: url("fonts/Hahmlet.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-    @font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
-    @font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-SemiBold.woff") format("woff"); font-weight: 600 700; font-display: swap; }
-    @font-face { font-family: "Bodoni Moda"; src: url("fonts/BodoniModa.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+    /* 2026-12-23 v14: 차민님 요청으로 페이지 전체 글씨를 Canva KoPub Batang(코펍바탕체) 400·700으로 통일.
+       서브셋: downloads/drape-copub-2026-12-23/subset_fonts.py (원본 tmp/canva-fonts/KoPubBatang-*.woff2) */
+    @font-face { font-family: "Canva KoPub Batang"; src: url("fonts/KoPubBatang-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Canva KoPub Batang"; src: url("fonts/KoPubBatang-700.woff") format("woff"); font-weight: 700; font-display: swap; }
 
     :root {
       /* 2026-12-23 v9 톤업 — 밝은 크림 베이지 + 맑은 세이지·올리브 (IMG_1286 참고) */
@@ -59,9 +59,9 @@
       --ink: #393a2b;
       --ink-soft: #44452f;
       --ink-sub: #5e5d47;      /* 리넨 위 5.7:1 */
-      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      --serif: "Hahmlet", Georgia, serif;
-      --latin: "Bodoni Moda", Georgia, serif;
+      --sans: "Canva KoPub Batang", Georgia, serif;
+      --serif: "Canva KoPub Batang", Georgia, serif;
+      --latin: "Canva KoPub Batang", Georgia, serif;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
@@ -158,7 +158,7 @@
        site: 표지 스크립트 타이틀 52px(lh 1.075, ls normal) / 이름 23.16px(lh 1.066, ls normal) /
        날짜 13.65px(lh 1.54, ls 0.1em) / 장소 12.92px(lh 1.556, ls 0.1em). 정자체(Bodoni Moda)는 유지. */
     .c-names {
-      font-family: var(--serif); font-weight: 500; font-size: 23px; letter-spacing: normal;
+      font-family: var(--serif); font-weight: 700; font-size: 23px; letter-spacing: normal;
       line-height: 1.25; padding-left: 0; margin: 0; color: var(--olive-ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 20px rgba(253, 249, 241, 0.8);
     }
@@ -180,7 +180,7 @@
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-venue {
-      font-size: 12.9px; font-weight: 600; line-height: 1.55; color: #474b36;
+      font-size: 12.9px; font-weight: 700; line-height: 1.55; color: #474b36;
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-time {
@@ -193,7 +193,7 @@
       display: flex; flex-direction: column; align-items: center;
     }
     .c-hint {
-      font-size: 12px; font-weight: 600; letter-spacing: 0.04em; margin: 0; color: #3f422f;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; margin: 0; color: #3f422f;
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.85);
     }
     .c-chev {
@@ -223,7 +223,7 @@
     /* site 한글 소제목 실측: 초대의 글 16.47px(ls normal) · 우리의 소중한 순간들 13px(normal) ·
        오시는 길 & 주차 11.5px(ls 0.04em) · 마음 전하실 곳 12.5px(ls 0.06em) */
     .sec-ko {
-      font-family: var(--serif); font-size: 16.5px; font-weight: 500; line-height: 1.5;
+      font-family: var(--serif); font-size: 16.5px; font-weight: 400; line-height: 1.5;
       letter-spacing: normal; padding-left: 0; color: var(--olive); margin: 4px 0 0;
     }
     .gallery .sec-ko { font-size: 13px; }
@@ -235,7 +235,7 @@
     .hero-swag { display: block; width: 100%; height: 46px; }
     .hero-head { padding: 16px 20px 20px; }
     .hero-names {
-      font-family: var(--serif); font-weight: 500; font-size: 23px; letter-spacing: normal; line-height: 1.25;
+      font-family: var(--serif); font-weight: 700; font-size: 23px; letter-spacing: normal; line-height: 1.25;
       padding-left: 0; margin: 0; color: var(--olive-deep);
     }
     .hero-heart { color: var(--pink-deep); font-size: 16px; vertical-align: 2px; padding: 0 0.08em; }
@@ -243,7 +243,7 @@
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
       color: var(--olive-deep);
     }
-    .hero-venue { font-size: 12.9px; font-weight: 600; line-height: 1.55; color: var(--olive); }
+    .hero-venue { font-size: 12.9px; font-weight: 700; line-height: 1.55; color: var(--olive); }
     .hero-time {
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
       color: var(--olive-deep);
@@ -294,7 +294,7 @@
       letter-spacing: 0.085em; padding-left: 0.085em; color: var(--olive); margin: 0;
     }
     .name {
-      font-family: var(--serif); font-weight: 600; font-size: 20.4px; letter-spacing: 0.01em;
+      font-family: var(--serif); font-weight: 700; font-size: 20.4px; letter-spacing: 0.01em;
       color: var(--olive-deep); margin: 2.5px 0 2.5px; line-height: 1.12;
     }
     .parents {
@@ -306,8 +306,8 @@
       font-size: 18.4px; color: var(--olive-deep); line-height: 1; padding: 0 1.5px; margin-top: 2px;
     }
     .when { margin-top: 22px; }
-    .when-date { font-family: var(--serif); font-weight: 500; font-size: 15.2px; line-height: 1.58; letter-spacing: normal; color: var(--olive-deep); margin: 0; }
-    .when-place { font-family: var(--serif); font-weight: 500; font-size: 15.2px; line-height: 1.58; color: var(--ink); margin: 5px 0 0; letter-spacing: normal; }
+    .when-date { font-family: var(--serif); font-weight: 400; font-size: 15.2px; line-height: 1.58; letter-spacing: normal; color: var(--olive-deep); margin: 0; }
+    .when-place { font-family: var(--serif); font-weight: 400; font-size: 15.2px; line-height: 1.58; color: var(--ink); margin: 5px 0 0; letter-spacing: normal; }
 
     /* ───────── SAVE THE DATE (올리브 천 위 레이스 사각 달력) ───────── */
     /* 달력 섹션 전체가 맑은 세이지 올리브 천 — 위 스와그(#757c5d)에서 아래(#62694e)로 잦아들고,
@@ -366,7 +366,7 @@
       width: fit-content; min-width: 136px; min-height: 44px; margin: 18px auto 0; padding: 0 20px;
       border: 1px solid rgba(82, 88, 64, 0.42); border-radius: 999px;
       background: var(--ivory);
-      color: var(--ink); font-family: var(--serif); font-weight: 500; font-size: 13px;
+      color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 13px;
       letter-spacing: 0.06em; text-decoration: none; text-align: center;
       cursor: pointer; appearance: none;
       transition: transform 0.15s ease, background 0.2s ease;
@@ -385,7 +385,7 @@
     .location { padding-top: 30px; }
     /* site LOCATION 실측: 장소 17px(lh 1.35, ls 0.01em) · 주소 13px · 약도 캡션 9.5px ·
        태그 10.5px(lh 1.5) · 안내 제목 13.5px(lh 1.4) · 본문 11.5px(lh 1.75) · 버튼 13px */
-    .loc-venue { font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.35; letter-spacing: 0.01em; color: var(--olive-deep); margin: 0; }
+    .loc-venue { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.35; letter-spacing: 0.01em; color: var(--olive-deep); margin: 0; }
     .loc-addr { font-size: 13px; line-height: 1.7; color: var(--ink-sub); margin: 5px 0 14px; user-select: all; -webkit-user-select: all; }
     .loc-map-wrap { border-radius: 16px; overflow: hidden; background: transparent; }
     .loc-map { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
@@ -394,7 +394,7 @@
     .loc-nav a {
       display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px;
       border: 1px solid var(--olive-deep); border-radius: 999px;
-      color: var(--olive-deep); font-size: 13px; font-weight: 600; text-decoration: none;
+      color: var(--olive-deep); font-size: 13px; font-weight: 700; text-decoration: none;
       background: rgba(253, 249, 241, 0.60);
     }
     .loc-nav a:active { background: var(--olive-deep); color: var(--cream-hi); }
@@ -406,12 +406,15 @@
     .phead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 7px; }
     .ptag {
       display: inline-block; flex: 0 0 auto; background: var(--olive-deep); color: var(--cream-hi);
-      font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
       letter-spacing: normal; white-space: nowrap; line-height: 1.5;
     }
-    .ptitle { font-family: var(--serif); font-weight: 600; font-size: 13.5px; color: var(--ink); line-height: 1.4; }
+    .ptitle { font-family: var(--serif); font-weight: 700; font-size: 13.5px; color: var(--ink); line-height: 1.4; }
     .pbody { margin: 0; font-size: 11.5px; line-height: 1.75; color: var(--ink-sub); word-break: keep-all; }
-    .pbody b { color: var(--ink); font-weight: 600; }
+    /* 2026-12-23 v14: 코펍바탕체로 바뀌며 본관 안내가 "주세요." 한 단어만 다음 줄로 떨어져
+       text-wrap: pretty 로 마지막 줄 고아 단어를 막았다(문구·크기는 그대로). */
+    .pbox-main .pbody { text-wrap: pretty; }
+    .pbody b { color: var(--ink); font-weight: 700; }
     /* IMG_1315: '웨딩홀 주차장 만차 시'와 '이대서울병원 주차장 C관에 주차 부탁드립니다.'를
        한 문단처럼 붙여 읽히게 — 제목 아래 여백을 없애고, 굵게는 오직 C관만 */
     .pbox-c .phead { margin-bottom: 0; }
@@ -421,7 +424,7 @@
       display: flex; align-items: center; justify-content: center;
       width: auto; min-width: 132px; min-height: 44px; margin: 11px auto 0; padding: 0 18px;
       border: 1px solid var(--olive-deep); border-radius: 999px; background: transparent;
-      color: var(--olive-deep); font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+      color: var(--olive-deep); font-family: var(--sans); font-size: 12.5px; font-weight: 700;
       cursor: pointer; appearance: none;
     }
     .pbtn:active { background: var(--olive-deep); color: var(--cream-hi); }
@@ -451,7 +454,7 @@
     /* 2026-12-23 v12(IMG_1340): 신랑 측은 핑크 대신 톤업 올리브(--olive #5f6549) + 크림 글씨.
        크림(--cream-hi #fffefb) 대비 6.05:1 로 4.5:1 이상을 유지한다. 신부 측은 핑크 그대로. */
     .acc--groom .acc-tag { background: var(--olive); color: var(--cream-hi); }
-    .acc-who { font-family: var(--serif); font-weight: 500; font-size: 12.5px; line-height: 1.5; color: var(--olive-deep); letter-spacing: normal; }
+    .acc-who { font-family: var(--serif); font-weight: 400; font-size: 12.5px; line-height: 1.5; color: var(--olive-deep); letter-spacing: normal; }
     .acc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .acc-num {
       font-family: var(--latin); font-variant-numeric: tabular-nums; font-size: 15px; line-height: 1.4;
@@ -518,7 +521,7 @@
       position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px;
       width: 44px; height: 44px; border-radius: 50%;
       border: 1px solid rgba(253, 249, 241, 0.38); background: rgba(74, 80, 60, 0.42);
-      color: var(--cream); font-size: 22px; line-height: 1; cursor: pointer;
+      color: var(--cream); font-family: var(--serif); font-size: 22px; line-height: 1; cursor: pointer;
     }
     .lb-inner { width: 100%; max-width: 440px; text-align: center; }
     .lb-inner img { max-width: 100%; max-height: 76vh; border-radius: 14px; object-fit: contain; display: inline-block; }
@@ -724,7 +727,7 @@
         <a href="https://maps.google.com/?cid=2451181921306696417&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글지도</a>
       </nav>
 
-      <div class="pbox">
+      <div class="pbox pbox-main">
         <div class="phead"><span class="ptag">본관 주차장</span><span class="ptitle">웨딩홀 지하 1층 ~ 지하 4층</span></div>
         <p class="pbody">2시간 무료 주차 가능 · 만차 시 주차 안내원이 안내하는 주차권을 지참하여 건너편 이대서울병원 주차장을 이용해 주세요.</p>
       </div>
