@@ -8,11 +8,11 @@
   <meta property="og:title" content="고원태 ♥ 차민 결혼식에 초대합니다" />
   <meta property="og:description" content="2027년 5월 23일 일요일 오전 10시 50분 · 더뉴컨벤션웨딩 5층 제니스홀" />
   <meta property="og:url" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/" />
-  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg?v=20261223e" />
+  <meta property="og:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg?v=20261224e" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg?v=20261223e" />
+  <meta name="twitter:image" content="https://min466804-png.github.io/wontae-chamin-wedding/drape/og-thumb.jpg?v=20261224e" />
   <title>고원태 ♥ 차민 · 드레이프 &amp; 리본</title>
   <style>
     /* ─────────────────────────────────────────────────────────────
@@ -182,7 +182,7 @@
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-venue {
-      font-size: 12.9px; font-weight: 700; line-height: 1.55; color: var(--ink);
+      font-family: var(--latin); font-size: 13.65px; font-weight: 400; line-height: 1.55; color: var(--ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-time {
@@ -212,16 +212,14 @@
     .swag-edge { display: block; width: 100%; height: 38px; }
     .sec { position: relative; padding: 44px 22px 52px; text-align: center; }
     .sec-head { margin: 0 0 20px; }
-    /* site 섹션 제목 실측: INVITATION 29.13px(lh 1.076, ls normal) · Our Moments 20.43px(lh 1.12) ·
-       LOCATION 20.19px(lh 1.15, ls 0.08em) · Wedding Gift 24px(lh 1.15) */
+    /* 2026-12-24 v17: 영문 섹션 제목(Invitation · Our Moments · Location · Wedding Gift)을
+       v16 이전의 인디핑크(--pink-ink #7f534e)로 되돌리고, 크기·줄높이·자간을 네 곳 모두
+       기본값(29px · lh 1.08 · ls normal) 하나로 통일했다(12-23 실측: INVITATION 29.13px 기준). */
     .sec-script {
       font-family: var(--latin); font-style: normal; font-weight: 400;
       font-size: 29px; line-height: 1.08; letter-spacing: normal; padding-left: 0;
-      margin: 0; color: var(--ink); text-align: center;
+      margin: 0; color: var(--pink-ink); text-align: center;
     }
-    .gallery .sec-script { font-size: 20.4px; line-height: 1.12; }
-    .location .sec-script { font-size: 20.2px; line-height: 1.15; letter-spacing: 0.08em; padding-left: 0.08em; }
-    .gift .sec-script { font-size: 24px; line-height: 1.15; }
     /* 2026-12-24 v16: 한국어 섹션 소제목(.sec-ko — 초대의 글/우리의 순간/오시는 길/마음 전하실 곳) 제거 */
 
     /* ───────── HERO ───────── */
@@ -237,7 +235,8 @@
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
       color: var(--ink);
     }
-    .hero-venue { font-size: 12.9px; font-weight: 700; line-height: 1.55; color: var(--ink); }
+    /* 2026-12-24 v17: 히어로 장소 줄을 위아래 날짜·시간 줄과 같은 글씨(코펍돋움 400 · 13.65px · lh 1.55)로 맞춤 */
+    .hero-venue { font-family: var(--latin); font-size: 13.65px; font-weight: 400; line-height: 1.55; color: var(--ink); }
     .hero-time {
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
       color: var(--ink);
@@ -273,7 +272,8 @@
        안의 GROOM/BRIDE·이름·&·혼주 글씨와 하트·선 간격도 같은 비율(약 0.83배)로 줄이고,
        위아래 선 사이에서 글자 잉크가 정확히 수직 가운데 오도록 .couple-grid 패딩을 다시 맞췄다. */
     .couple { margin: 30px auto 0; padding: 0; width: 100%; max-width: 272px; }
-    .couple-rule { display: flex; align-items: center; gap: 9px; width: 100%; color: var(--olive-soft); }
+    /* 2026-12-24 v17: 혼주 블록 위·아래 가로선과 가운데 하트를 글씨와 같은 진한 그레이(--ink #33373d)로 통일 */
+    .couple-rule { display: flex; align-items: center; gap: 9px; width: 100%; color: var(--ink); }
     .couple-rule > span { flex: 1 1 0; height: 1.5px; background: currentColor; }
     .couple-heart { flex: none; width: 12px; height: 12px; display: block; margin-top: -1px; }
     .couple-rule--bottom { margin-top: 0; }
@@ -432,7 +432,6 @@
         linear-gradient(180deg, #efe7d8 0%, #e4dac7 100%);
       color: var(--ink-soft); padding-top: 38px; padding-bottom: 54px;
     }
-    .gift .sec-script { color: var(--ink); }
     /* site WEDDING GIFT 실측: 안내 문구 12.5px(lh 1.85) · 계좌 항목 12.5px · 버튼 13px */
     .gift-desc { font-size: 12.5px; line-height: 1.85; color: var(--ink-sub); margin: 0 0 20px; }
     .acc {
@@ -656,7 +655,7 @@
 
     <!-- ───────── SAVE THE DATE ───────── -->
     <section class="sec savedate" id="savedate">
-      <img class="lace-card" src="assets/lace-calendar.png?v=20261224d" alt="Save the date — 2027년 5월 23일 일요일 오전 10시 50분, 23일부터 29일까지 한 주 달력" />
+      <img class="lace-card" src="assets/lace-calendar.png?v=20261224e" alt="Save the date — 2027년 5월 23일 일요일 오전 10시 50분, 23일부터 29일까지 한 주 달력" />
 
       <div class="timer" role="timer" aria-label="결혼식까지 남은 시간">
         <div class="unit"><span class="num" id="cd-days">--</span><span class="lbl">DAYS</span></div>
@@ -806,7 +805,7 @@
   </div>
 
   <!-- 배경음악 -->
-  <audio id="bgm" src="assets/bgm.mp3?v=20261224d" loop preload="auto" playsinline aria-hidden="true"></audio>
+  <audio id="bgm" src="assets/bgm.mp3?v=20261224e" loop preload="auto" playsinline aria-hidden="true"></audio>
   <button type="button" class="bgm-btn is-playing" id="bgm-btn" aria-pressed="true" aria-label="배경음악 끄기" title="배경음악 켜기/끄기">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <g class="bgm-note" transform="translate(1.2 .6)">
