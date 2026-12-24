@@ -57,9 +57,10 @@
       --olive-deep: #525840;   /* 리넨 위 6.2:1 */
       --olive-dark: #474d37;
       --olive-ink: #3d432e;
-      --ink: #393a2b;
-      --ink-soft: #44452f;
-      --ink-sub: #5e5d47;      /* 리넨 위 5.7:1 */
+      /* 2026-12-24 v16: 모든 글씨를 진한 그레이(#33373d) 하나로 통일 */
+      --ink: #33373d;
+      --ink-soft: #33373d;
+      --ink-sub: #33373d;
       --sans: "KoPubWorld Dotum", "Malgun Gothic", sans-serif;
       --serif: "KoPubWorld Dotum", "Malgun Gothic", sans-serif;
       --latin: "KoPubWorld Dotum", "Malgun Gothic", sans-serif;
@@ -150,7 +151,7 @@
     }
     .curtain__inner {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-      text-align: center; color: var(--olive-deep);
+      text-align: center; color: var(--ink);
       padding: calc(46px + env(safe-area-inset-top)) 26px 0;
       transition: opacity 0.55s ease, transform 0.8s ease;
     }
@@ -160,7 +161,7 @@
        날짜 13.65px(lh 1.54, ls 0.1em) / 장소 12.92px(lh 1.556, ls 0.1em). 정자체(Bodoni Moda)는 유지. */
     .c-names {
       font-family: var(--serif); font-weight: 700; font-size: 23px; letter-spacing: normal;
-      line-height: 1.25; padding-left: 0; margin: 0; color: var(--olive-ink);
+      line-height: 1.25; padding-left: 0; margin: 0; color: var(--ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 20px rgba(253, 249, 241, 0.8);
     }
     /* 날짜·장소·시간 세 줄: 고정 폭(.c-meta/.hero-meta) 안에서 글자를 하나씩 flex 항목으로 두고
@@ -177,16 +178,16 @@
     .c-meta .jl + .jl, .hero-meta .jl + .jl { margin-top: 4px; }
     .c-date {
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
-      color: #3f422f;
+      color: var(--ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-venue {
-      font-size: 12.9px; font-weight: 700; line-height: 1.55; color: #474b36;
+      font-size: 12.9px; font-weight: 700; line-height: 1.55; color: var(--ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-time {
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
-      color: #3f422f;
+      color: var(--ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.8);
     }
     .c-open {
@@ -194,7 +195,7 @@
       display: flex; flex-direction: column; align-items: center;
     }
     .c-hint {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; margin: 0; color: #3f422f;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; margin: 0; color: var(--ink);
       text-shadow: 0 1px 8px rgba(253, 249, 241, 0.95), 0 0 18px rgba(253, 249, 241, 0.85);
     }
     .c-chev {
@@ -216,20 +217,12 @@
     .sec-script {
       font-family: var(--latin); font-style: normal; font-weight: 400;
       font-size: 29px; line-height: 1.08; letter-spacing: normal; padding-left: 0;
-      margin: 0; color: var(--pink-ink); text-align: center;
+      margin: 0; color: var(--ink); text-align: center;
     }
     .gallery .sec-script { font-size: 20.4px; line-height: 1.12; }
     .location .sec-script { font-size: 20.2px; line-height: 1.15; letter-spacing: 0.08em; padding-left: 0.08em; }
     .gift .sec-script { font-size: 24px; line-height: 1.15; }
-    /* site 한글 소제목 실측: 초대의 글 16.47px(ls normal) · 우리의 소중한 순간들 13px(normal) ·
-       오시는 길 & 주차 11.5px(ls 0.04em) · 마음 전하실 곳 12.5px(ls 0.06em) */
-    .sec-ko {
-      font-family: var(--serif); font-size: 16.5px; font-weight: 400; line-height: 1.5;
-      letter-spacing: normal; padding-left: 0; color: var(--olive); margin: 4px 0 0;
-    }
-    .gallery .sec-ko { font-size: 13px; }
-    .location .sec-ko { font-size: 11.5px; letter-spacing: 0.04em; padding-left: 0.04em; }
-    .gift .sec-ko { font-size: 12.5px; letter-spacing: 0.06em; padding-left: 0.06em; }
+    /* 2026-12-24 v16: 한국어 섹션 소제목(.sec-ko — 초대의 글/우리의 순간/오시는 길/마음 전하실 곳) 제거 */
 
     /* ───────── HERO ───────── */
     .hero { position: relative; background: var(--ivory); text-align: center; }
@@ -237,17 +230,17 @@
     .hero-head { padding: 16px 20px 20px; }
     .hero-names {
       font-family: var(--serif); font-weight: 700; font-size: 23px; letter-spacing: normal; line-height: 1.25;
-      padding-left: 0; margin: 0; color: var(--olive-deep);
+      padding-left: 0; margin: 0; color: var(--ink);
     }
-    .hero-heart { color: var(--pink-deep); font-size: 16px; vertical-align: 2px; padding: 0 0.08em; }
+    .hero-heart { color: var(--ink); font-size: 16px; vertical-align: 2px; padding: 0 0.08em; }
     .hero-date {
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
-      color: var(--olive-deep);
+      color: var(--ink);
     }
-    .hero-venue { font-size: 12.9px; font-weight: 700; line-height: 1.55; color: var(--olive); }
+    .hero-venue { font-size: 12.9px; font-weight: 700; line-height: 1.55; color: var(--ink); }
     .hero-time {
       font-family: var(--latin); font-size: 13.65px; line-height: 1.55;
-      color: var(--olive-deep);
+      color: var(--ink);
     }
     .hero-photo {
       margin: 0; width: 100%; aspect-ratio: 4 / 5; overflow: hidden;
@@ -292,22 +285,22 @@
     .couple-side { display: flex; flex-direction: column; align-items: center; min-width: 0; }
     .role {
       font-family: var(--serif); font-weight: 400; font-size: 9.8px; line-height: 1.2;
-      letter-spacing: 0.085em; padding-left: 0.085em; color: var(--olive); margin: 0;
+      letter-spacing: 0.085em; padding-left: 0.085em; color: var(--ink); margin: 0;
     }
     .name {
       font-family: var(--serif); font-weight: 700; font-size: 20.4px; letter-spacing: 0.01em;
-      color: var(--olive-deep); margin: 2.5px 0 2.5px; line-height: 1.12;
+      color: var(--ink); margin: 2.5px 0 2.5px; line-height: 1.12;
     }
     .parents {
       font-family: var(--serif); font-weight: 400; font-size: 8.9px; letter-spacing: -0.005em;
-      color: var(--olive); margin: 0; line-height: 1.3; word-break: keep-all;
+      color: var(--ink); margin: 0; line-height: 1.3; word-break: keep-all;
     }
     .amp {
       font-family: var(--latin); font-style: normal; font-weight: 400;
-      font-size: 18.4px; color: var(--olive-deep); line-height: 1; padding: 0 1.5px; margin-top: 2px;
+      font-size: 18.4px; color: var(--ink); line-height: 1; padding: 0 1.5px; margin-top: 2px;
     }
     .when { margin-top: 22px; }
-    .when-date { font-family: var(--serif); font-weight: 400; font-size: 15.2px; line-height: 1.58; letter-spacing: normal; color: var(--olive-deep); margin: 0; }
+    .when-date { font-family: var(--serif); font-weight: 400; font-size: 15.2px; line-height: 1.58; letter-spacing: normal; color: var(--ink); margin: 0; }
     .when-place { font-family: var(--serif); font-weight: 400; font-size: 15.2px; line-height: 1.58; color: var(--ink); margin: 5px 0 0; letter-spacing: normal; }
 
     /* ───────── SAVE THE DATE (올리브 천 위 레이스 사각 달력) ───────── */
@@ -373,10 +366,10 @@
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .g-more:active, .ics-btn:active { transform: scale(0.97); background: var(--ivory-deep); }
-    .g-more.is-open { color: var(--olive-deep); border-color: rgba(82, 88, 64, 0.34); }
+    .g-more.is-open { color: var(--ink); border-color: rgba(82, 88, 64, 0.34); }
     /* 올리브 달력 섹션 위의 '캘린더에 일정 저장' — 크림 알약 + 짙은 올리브 잉크 */
     .savedate .ics-btn {
-      background: var(--cream); border-color: rgba(253, 249, 241, 0.55); color: var(--olive-deep);
+      background: var(--cream); border-color: rgba(253, 249, 241, 0.55); color: var(--ink);
       box-shadow: 0 5px 14px rgba(62, 68, 48, 0.24);
     }
     .savedate .ics-btn:active { background: var(--ivory-hi); }
@@ -386,7 +379,7 @@
     .location { padding-top: 30px; }
     /* site LOCATION 실측: 장소 17px(lh 1.35, ls 0.01em) · 주소 13px · 약도 캡션 9.5px ·
        태그 10.5px(lh 1.5) · 안내 제목 13.5px(lh 1.4) · 본문 11.5px(lh 1.75) · 버튼 13px */
-    .loc-venue { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.35; letter-spacing: 0.01em; color: var(--olive-deep); margin: 0; }
+    .loc-venue { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.35; letter-spacing: 0.01em; color: var(--ink); margin: 0; }
     .loc-addr { font-size: 13px; line-height: 1.7; color: var(--ink-sub); margin: 5px 0 14px; user-select: all; -webkit-user-select: all; }
     .loc-map-wrap { border-radius: 16px; overflow: hidden; background: transparent; }
     .loc-map { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
@@ -395,7 +388,7 @@
     .loc-nav a {
       display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px;
       border: 1px solid var(--olive-deep); border-radius: 999px;
-      color: var(--olive-deep); font-size: 13px; font-weight: 700; text-decoration: none;
+      color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none;
       background: rgba(253, 249, 241, 0.60);
     }
     .loc-nav a:active { background: var(--olive-deep); color: var(--cream-hi); }
@@ -422,12 +415,12 @@
     /* 2026-12-23: 위 줄·아래 줄 모두 두껍게(700·var(--ink)), 오직 'C관'만 글자를 더 크게(16px, 줄높이 1) */
     .pbox-c .ptitle { font-weight: 700; color: var(--ink); }
     .pbox-c .plead { color: var(--ink); font-size: 13.5px; line-height: 1.45; font-weight: 700; }
-    .c-gwan { font-family: var(--serif); font-weight: 700; color: var(--olive-deep); font-size: 16px; line-height: 1; padding: 0 1px; }
+    .c-gwan { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 16px; line-height: 1; padding: 0 1px; }
     .pbtn {
       display: flex; align-items: center; justify-content: center;
       width: auto; min-width: 132px; min-height: 44px; margin: 11px auto 0; padding: 0 18px;
       border: 1px solid var(--olive-deep); border-radius: 999px; background: transparent;
-      color: var(--olive-deep); font-family: var(--sans); font-size: 12.5px; font-weight: 700;
+      color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 700;
       cursor: pointer; appearance: none;
     }
     .pbtn:active { background: var(--olive-deep); color: var(--cream-hi); }
@@ -439,8 +432,7 @@
         linear-gradient(180deg, #efe7d8 0%, #e4dac7 100%);
       color: var(--ink-soft); padding-top: 38px; padding-bottom: 54px;
     }
-    .gift .sec-script { color: var(--pink-ink); }
-    .gift .sec-ko { color: var(--olive-deep); }
+    .gift .sec-script { color: var(--ink); }
     /* site WEDDING GIFT 실측: 안내 문구 12.5px(lh 1.85) · 계좌 항목 12.5px · 버튼 13px */
     .gift-desc { font-size: 12.5px; line-height: 1.85; color: var(--ink-sub); margin: 0 0 20px; }
     .acc {
@@ -451,22 +443,22 @@
     }
     .acc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     .acc-tag {
-      display: inline-block; background: var(--pink); color: #38211e;
+      display: inline-block; background: var(--pink); color: var(--ink);
       font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; line-height: 1.6; white-space: nowrap;
     }
     /* 2026-12-23 v12(IMG_1340): 신랑 측은 핑크 대신 톤업 올리브(--olive #5f6549) + 크림 글씨.
        크림(--cream-hi #fffefb) 대비 6.05:1 로 4.5:1 이상을 유지한다. 신부 측은 핑크 그대로. */
     .acc--groom .acc-tag { background: var(--olive); color: var(--cream-hi); }
-    .acc-who { font-family: var(--serif); font-weight: 400; font-size: 12.5px; line-height: 1.5; color: var(--olive-deep); letter-spacing: normal; }
+    .acc-who { font-family: var(--serif); font-weight: 400; font-size: 12.5px; line-height: 1.5; color: var(--ink); letter-spacing: normal; }
     .acc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .acc-num {
       font-family: var(--latin); font-variant-numeric: tabular-nums; font-size: 15px; line-height: 1.4;
-      letter-spacing: 0.03em; color: var(--olive-ink);
+      letter-spacing: 0.03em; color: var(--ink);
       user-select: all; -webkit-user-select: all; cursor: pointer; word-break: break-all;
     }
     .copy-btn {
       flex: none; min-height: 44px; min-width: 78px; padding: 0 16px;
-      border: 0; border-radius: 999px; background: var(--pink); color: #38211e;
+      border: 0; border-radius: 999px; background: var(--pink); color: var(--ink);
       font-family: var(--sans); font-size: 13px; font-weight: 700; cursor: pointer; appearance: none;
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
@@ -501,7 +493,7 @@
     /* ───────── FOOTER ───────── */
     .footer { background: var(--ivory); text-align: center; padding: 26px 22px calc(38px + env(safe-area-inset-bottom)); }
     /* site 푸터 실측: 이름/날짜 12px(ls 0.1em). 2026-12-23 차민님 요청으로 스크립트 제목(.f-script) 삭제 */
-    .f-names { font-family: var(--serif); font-size: 12px; line-height: 1.5; letter-spacing: 0.1em; padding-left: 0.1em; color: var(--olive-deep); margin: 0; }
+    .f-names { font-family: var(--serif); font-size: 12px; line-height: 1.5; letter-spacing: 0.1em; padding-left: 0.1em; color: var(--ink); margin: 0; }
     .f-date { font-family: var(--latin); font-size: 12px; line-height: 1.5; letter-spacing: 0.1em; color: var(--ink-sub); margin: 7px 0 0; }
 
     /* ───────── 모달 ───────── */
@@ -625,7 +617,6 @@
     <section class="sec invite" id="invite">
       <div class="sec-head">
         <h2 class="sec-script">Invitation</h2>
-        <p class="sec-ko">초대의 글</p>
       </div>
 
       <p class="poem">우리가 처음 만난 날이<br />평생을 약속하는 날이 되었습니다.</p>
@@ -665,7 +656,7 @@
 
     <!-- ───────── SAVE THE DATE ───────── -->
     <section class="sec savedate" id="savedate">
-      <img class="lace-card" src="assets/lace-calendar.png" alt="Save the date — 2027년 5월 23일 일요일 오전 10시 50분, 23일부터 29일까지 한 주 달력" />
+      <img class="lace-card" src="assets/lace-calendar.png?v=20261224d" alt="Save the date — 2027년 5월 23일 일요일 오전 10시 50분, 23일부터 29일까지 한 주 달력" />
 
       <div class="timer" role="timer" aria-label="결혼식까지 남은 시간">
         <div class="unit"><span class="num" id="cd-days">--</span><span class="lbl">DAYS</span></div>
@@ -688,7 +679,6 @@
     <section class="sec gallery" id="gallery">
       <div class="sec-head">
         <h2 class="sec-script">Our Moments</h2>
-        <p class="sec-ko">우리의 순간</p>
       </div>
 
       <div class="g-grid" id="gallery-grid"></div>
@@ -703,7 +693,6 @@
     <section class="sec location" id="location">
       <div class="sec-head">
         <h2 class="sec-script">Location</h2>
-        <p class="sec-ko">오시는 길</p>
       </div>
 
       <h3 class="loc-venue">더뉴컨벤션웨딩 5층 제니스홀</h3>
@@ -753,7 +742,6 @@
     <section class="sec gift" id="gift">
       <div class="sec-head">
         <h2 class="sec-script">Wedding Gift</h2>
-        <p class="sec-ko">마음 전하실 곳</p>
       </div>
 
       <p class="gift-desc">직접 참석이 어려우시더라도 축하해 주시는<br />따뜻한 마음을 담아 소중히 간직하겠습니다.</p>
@@ -818,7 +806,7 @@
   </div>
 
   <!-- 배경음악 -->
-  <audio id="bgm" src="assets/bgm.mp3?v=20261224c" loop preload="auto" playsinline aria-hidden="true"></audio>
+  <audio id="bgm" src="assets/bgm.mp3?v=20261224d" loop preload="auto" playsinline aria-hidden="true"></audio>
   <button type="button" class="bgm-btn is-playing" id="bgm-btn" aria-pressed="true" aria-label="배경음악 끄기" title="배경음악 켜기/끄기">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <g class="bgm-note" transform="translate(1.2 .6)">
