@@ -508,8 +508,9 @@ body.is-locked .top-btn { display: none !important; }
    INVITATION 기준 한 가지(61.33u - 1.33px)로 통일. 대문자 라벨(GALLERY/WEDDING GIFT)은 큰 글씨에
    맞게 자간을 0.18em 으로 줄여 한 줄에 들어오게 했다. */
 .g-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 1.33px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: #5d6445; }
-.g-title { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: calc(43 * var(--u) - 1.33px); line-height: 1.12; color: #4f5738; }
-.g-divider { width: calc(46 * var(--u)); height: calc(1.5 * var(--u)); background: #a3a88b; margin: calc(26 * var(--u)) auto calc(20 * var(--u)); }
+/* 2026-12-29 3차 수정: 이탤릭 'Our Moments'(.g-title) 삭제 — GALLERY 대제목과 구분선 사이 간격을
+   전과 같은 리듬으로 유지(4u + 43u×1.12 - 1.33px×1.12 + 26u ≈ 78u - 1.5px) */
+.g-divider { width: calc(46 * var(--u)); height: calc(1.5 * var(--u)); background: #a3a88b; margin: calc(78 * var(--u) - 1.5px) auto calc(20 * var(--u)); }
 
 .g-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(8 * var(--u)); }
 .g-item {
@@ -606,9 +607,10 @@ body.is-locked .top-btn { display: none !important; }
 /* 2026-12-29 site-v2: GIF 히어로를 계좌번호 하단으로 옮기면서 아래 여백을 줄임 */
 .gift { text-align: center; color: var(--cream); padding: calc(236 * var(--u)) 0 calc(56 * var(--u)); }
 .gift-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 1.33px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: var(--cream); }
-.gift-title { margin: calc(4 * var(--u)) 0 0; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: clamp(22.67px, calc(31 * var(--u) - 1.33px), 29.67px); line-height: 1.15; color: #fbf8f1; }
-/* 2026-12-29 2차 수정: '마음 전하실 곳' 한국어 소제목 삭제 — 제목과 구분선 사이를 자연스럽게 */
-.gift-div { width: calc(40 * var(--u)); height: calc(1 * var(--u)); background: rgba(248, 244, 236, 0.55); margin: calc(20 * var(--u)) auto calc(18 * var(--u)); }
+/* 2026-12-29 2차 수정: '마음 전하실 곳' 한국어 소제목 삭제 — 제목과 구분선 사이를 자연스럽게
+   2026-12-29 3차 수정: 이탤릭 'Wedding Gift'(.gift-title) 삭제 — 대제목·구분선·안내 문구 간격을
+   전과 같은 리듬으로 유지한다(4u + clamp(22.67px, 31u - 1.33px, 29.67px)×1.15 + 20u). */
+.gift-div { width: calc(40 * var(--u)); height: calc(1 * var(--u)); background: rgba(248, 244, 236, 0.55); margin: clamp(calc(24 * var(--u) + 26px), calc(58 * var(--u)), 58px) auto calc(18 * var(--u)); }
 .gift-desc { margin: 0; font-family: var(--f-kr); font-size: clamp(11.17px, calc(14 * var(--u) - 1.33px), 12.67px); line-height: 1.85; color: #f6f1e8; }
 
 .acc { margin-top: calc(26 * var(--u)); text-align: left; }
