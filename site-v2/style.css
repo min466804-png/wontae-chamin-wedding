@@ -237,9 +237,9 @@ body.is-locked .top-btn { display: none !important; }
 .cc-photo.p1 { left: 29.9cqw; top: 26.14cqw; width: 40.25cqw; height: 43.26cqw; }
 .cc-photo.p1 img { object-position: 50% 0%; } /* 카드 아치 노치 안에 신랑 머리 꼭대기가 닿지 않도록 위에서부터 보여 준다 */
 .cc-photo.p2 { left: 29.9cqw; top: 70.58cqw; width: 40.25cqw; height: 41.85cqw; }
-.cc-photo.p2 img { object-position: 50% 10%; } /* 키스 컷 — 신랑 머리 꼭대기가 잘리지 않는 최소 여백 */
+.cc-photo.p2 img { object-position: 50% 50%; } /* 2026-12-29 4차: 배경을 위·좌·우로 연장한 560x582(박스 비율 일치) — 전체를 그대로 보여 인물이 작고 여유 있게 */
 .cc-photo.p3 { left: 29.9cqw; top: 113.47cqw; width: 40.25cqw; height: 39.75cqw; }
-.cc-photo.p3 img { object-position: 50% 50%; } /* 2026-12-29 site-v2: 인물 중심으로 확대한 새 strip-3.jpg — 가운데 정렬 */
+.cc-photo.p3 img { object-position: 50% 50%; } /* 2026-12-29 4차: 12.jpg 가로 전체를 560x553으로 넓게 크롭 — 인물 축소·가로 중앙 */
 /* 아치 노치는 card.png에 뚫린 '고정 창'이다 — 별도 캡·마스크·가림막을 두지 않고, 그 창 안에서 .cc-strip 전체가 움직인다.
    정지 상태에서 올리브 띠(.cc-band) 밑변(167.45cqw)은 카드 종이 밑변(167.47cqw)과 맞닿아 있고,
    stripBob으로 스트립이 내려갈 때(최대 2.2cqw) 띠 밑변이 종이 밑변 아래로 함께 내려와 초록 종이가 카드 뒤에서 쏙 내려온 것처럼 보인다.
@@ -338,7 +338,7 @@ body.is-locked .top-btn { display: none !important; }
 .inv-title {
   margin: calc(67 * var(--u)) 0 0;
   font-family: var(--f-serif); font-weight: 400;
-  font-size: calc(61.33 * var(--u) - 1.33px); line-height: calc(66 * var(--u)); letter-spacing: normal;
+  font-size: calc(61.33 * var(--u) - 4px); line-height: calc(66 * var(--u)); letter-spacing: normal;
   color: var(--olive-deep);
 }
 /* 2026-12-29 site-v2: '초대의 글' 소제목 삭제 — 제목과 본문 사이 간격은 전과 같게 유지 */
@@ -506,8 +506,10 @@ body.is-locked .top-btn { display: none !important; }
 .gallery { text-align: center; padding: calc(84 * var(--u)) 0 calc(76 * var(--u)); }
 /* 2026-12-29 2차 수정: 섹션 대제목(INVITATION · GALLERY · LOCATION · WEDDING GIFT) 글씨 크기를
    INVITATION 기준 한 가지(61.33u - 1.33px)로 통일. 대문자 라벨(GALLERY/WEDDING GIFT)은 큰 글씨에
-   맞게 자간을 0.18em 으로 줄여 한 줄에 들어오게 했다. */
-.g-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 1.33px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: #5d6445; }
+   맞게 자간을 0.18em 으로 줄여 한 줄에 들어오게 했다.
+   2026-12-29 4차 수정: 대제목 4곳 모두 2pt(-2.67px) 축소 — 61.33u - 1.33px → 61.33u - 4px
+   (390px 기준 27.80px → 25.13px). */
+.g-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 4px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: #5d6445; }
 /* 2026-12-29 3차 수정: 이탤릭 'Our Moments'(.g-title) 삭제 — GALLERY 대제목과 구분선 사이 간격을
    전과 같은 리듬으로 유지(4u + 43u×1.12 - 1.33px×1.12 + 26u ≈ 78u - 1.5px) */
 .g-divider { width: calc(46 * var(--u)); height: calc(1.5 * var(--u)); background: #a3a88b; margin: calc(78 * var(--u) - 1.5px) auto calc(20 * var(--u)); }
@@ -544,7 +546,7 @@ body.is-locked .top-btn { display: none !important; }
 
 /* ============================ 6. LOCATION ============================ */
 .location { text-align: center; padding: calc(112 * var(--u)) 0 calc(96 * var(--u)); }
-.loc-title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(61.33 * var(--u) - 1.33px); line-height: 1.15; letter-spacing: 0.08em; color: var(--olive-deep); }
+.loc-title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: calc(61.33 * var(--u) - 4px); line-height: 1.15; letter-spacing: 0.08em; color: var(--olive-deep); }
 .loc-venue { margin: calc(22 * var(--u)) 0 0; font-family: var(--f-kopub); font-weight: 700; font-size: clamp(15.67px, calc(23.5 * var(--u) - 1.33px), 22.17px); line-height: 1.35; color: #34332c; letter-spacing: 0.01em; }
 .loc-addr { margin: calc(6 * var(--u)) 0 0; font-family: var(--f-kr); font-size: clamp(11.67px, calc(16 * var(--u) - 1.33px), 14.67px); color: #6c6a5f; -webkit-user-select: all; user-select: all; }
 .loc-map { display: block; width: 100%; height: auto; margin-top: calc(20 * var(--u)); border-radius: calc(16 * var(--u)); box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(90,85,60,.08); }
@@ -558,6 +560,9 @@ body.is-locked .top-btn { display: none !important; }
   background: transparent; transition: background .2s ease;
 }
 .loc-nav a:hover { background: rgba(135, 142, 115, 0.12); }
+/* 2026-12-29 4차: 지도 버튼 줄과 첫 주차 안내 카드(본관 주차장) 사이 숨통 — 12u(390px 기준 5.7px)
+   에서 +14px 더 띄운다(390px 19.7px / 데스크톱 30px). 둘째 카드부터는 기존 12u 그대로. */
+.loc-nav + .pbox { margin-top: clamp(calc(12 * var(--u) + 14px), calc(30 * var(--u)), 30px); }
 
 .pbox {
   text-align: left;
@@ -606,7 +611,7 @@ body.is-locked .top-btn { display: none !important; }
 /* ============================ 7. WEDDING GIFT ============================ */
 /* 2026-12-29 site-v2: GIF 히어로를 계좌번호 하단으로 옮기면서 아래 여백을 줄임 */
 .gift { text-align: center; color: var(--cream); padding: calc(236 * var(--u)) 0 calc(56 * var(--u)); }
-.gift-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 1.33px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: var(--cream); }
+.gift-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 4px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: var(--cream); }
 /* 2026-12-29 2차 수정: '마음 전하실 곳' 한국어 소제목 삭제 — 제목과 구분선 사이를 자연스럽게
    2026-12-29 3차 수정: 이탤릭 'Wedding Gift'(.gift-title) 삭제 — 대제목·구분선·안내 문구 간격을
    전과 같은 리듬으로 유지한다(4u + clamp(22.67px, 31u - 1.33px, 29.67px)×1.15 + 20u). */
