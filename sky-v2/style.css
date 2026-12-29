@@ -645,7 +645,7 @@ body.is-locked .top-btn { display: none !important; }
 .gift-div { width: calc(40 * var(--u)); height: calc(1 * var(--u)); background: var(--sky-text-soft); margin: 0 auto calc(18 * var(--u)); }
 .gift-desc { margin: 0; font-family: var(--f-kr); font-size: clamp(11.17px, calc(14 * var(--u) - 1.33px), 12.67px); line-height: 1.85; color: var(--sky-text); }
 
-.acc { margin-top: calc(26 * var(--u)); margin-bottom: calc(48 * var(--u)); text-align: left; } /* 2026-12-29i: '마음 전하실 곳' 토글 아래 여유 — 접힌 상태에서 아래 구분선과 답답하지 않게(390px 기준 +22.8px) */
+.acc { margin-top: calc(26 * var(--u)); margin-bottom: calc(104 * var(--u)); text-align: left; } /* 2026-12-30b: 차민님 요청 '마음 전하실 곳 버튼 하단 여백 더 늘려줘' — 48u(22.8px)→104u(49.4px). .gift padding-bottom 56u(26.6px)와 합쳐 토글·펼친 카드 안내문 아래 → .gife-div 구분선까지 390px 기준 49.4px→76.0px */
 /* 740~1100px처럼 --u가 작은 데스크톱 폭에서는 336u 카드가 너무 좁아 계좌번호·복사 버튼이 줄바꿈되므로
    320px을 하한으로 둔다 (1366px에서는 336px 그대로) */
 @media (min-width: 740px) { .col.acc { width: max(calc(336 * var(--u)), 320px); } }
