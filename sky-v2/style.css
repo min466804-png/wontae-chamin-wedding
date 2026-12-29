@@ -82,9 +82,10 @@ a { color: inherit; }
 
 .bg-cream { background-color: var(--bg); background-image: var(--noise); }
 .bg-sky { background-color: var(--sky-pale-bot); background-image: var(--noise); }
-/* 2026-12-29b sky-v2: 파우더 스카이 블루 면 — 위 #c6d9e5 에서 아래 #b6cde0 로 은은하게 깊어진다 (레퍼런스 IMG_1958 팔레트) */
-.gift.bg-sky { background-color: #b6cde0; background-image: var(--noise), linear-gradient(180deg, #c6d9e5 0%, #b6cde0 100%); }
-.gife.bg-sky { background-color: #aec6db; background-image: var(--noise), linear-gradient(180deg, #b6cde0 0%, #aec6db 100%); }
+/* 2026-12-29d sky-v2: WEDDING GIFT·GIF 히어로 섹션 배경을 파우더 블루에서 아이보리(#f8f4ec)로 —
+   화이트 레이스 액자(GIF)와 글이 페이지 바탕과 같은 아이보리 위에 놓이게 한다.
+   (아코디언 테두리·구분선·글씨는 슬레이트 계열 #3f5362/#465a6a 유지) */
+.gift.bg-sky, .gife.bg-sky { background-color: #f8f4ec; background-image: var(--noise); }
 
 .page { width: 100%; }
 .wrap { width: min(100%, calc(1366 * var(--u))); margin: 0 auto; }
@@ -104,6 +105,9 @@ a { color: inherit; }
   padding-bottom: 0;
   text-align: center;
 }
+/* 2026-12-29d sky-v2: 표지 카드 뒤 배경은 깨끗한 화이트(#ffffff) — 아이보리 종이 카드가 은은하게 떠 보이게.
+   (bg-cream 의 아이보리·노이즈를 덮는다) */
+.cover.bg-cream { background-color: #ffffff; background-image: none; }
 
 .cover-wrap {
   container-type: inline-size;
@@ -118,7 +122,7 @@ a { color: inherit; }
 
 /* ===== 첫 진입 잠금: 표지만 한 화면에 보여 주고 아래 본문(#page-1~푸터)은 감춘다 =====
    Touch(표지 카드)를 누르면 JS가 body.is-locked를 떼어 본문을 열고 스크롤을 푼다. */
-body.is-locked { overflow: hidden; }
+body.is-locked { overflow: hidden; background: #ffffff; } /* 표지 잠금 중에는 바깥 바탕도 화이트 */
 body.is-locked .page > :not(#page-0) { display: none; }
 body.is-locked .top-btn { display: none !important; }
 
@@ -646,15 +650,16 @@ body.is-locked .top-btn { display: none !important; }
 /* 2026-12-29 site-v2: 계좌번호 복사하기 버튼 */
 .acc-copy {
   flex: none; min-height: 34px; padding: 0 clamp(12px, calc(15 * var(--u)), 15px);
-  border: 0; border-radius: 999px;
-  background: #f8f4ec; color: var(--sky-text);
+  /* 2026-12-29d: 아이보리 배경 위에서 구분되도록 연한 파우더 블루(#dfeaf2) + 슬레이트(#5d7282) 테두리 알약 */
+  border: 1px solid #5d7282; border-radius: 999px;
+  background: #dfeaf2; color: var(--sky-text);
   /* 2026-12-29 2차 수정: 옆의 계좌 안내 글씨(.acc-who — Hahmlet 400)와 같은 글씨체·굵기로 통일 */
   font-family: var(--f-kr); font-weight: 400; font-size: clamp(11.67px, calc(14 * var(--u) - 1.33px), 12.67px);
   line-height: 1.2; letter-spacing: 0.02em; cursor: pointer;
   transition: transform .15s ease, background .2s ease, color .2s ease;
 }
 .acc-copy:active { transform: scale(.96); }
-.acc-copy.is-copied { background: #fffdf7; color: var(--sky-text); }
+.acc-copy.is-copied { background: #c9dce9; color: var(--sky-text); }
 
 /* ============================ 8. 푸터 (꽃 그림) ============================ */
 .footer {
