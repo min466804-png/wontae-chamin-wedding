@@ -190,7 +190,7 @@ body.is-locked .top-btn { display: none !important; }
   color: var(--title);
 }
 .cc-nm.groom { left: 23.87cqw; top: 59.28cqw; width: 20.84cqw; }
-.cc-nm.bride { left: 50.35cqw; top: 59.28cqw; width: 25.11cqw; }
+.cc-nm.bride { left: 54.55cqw; top: 59.28cqw; width: 25.11cqw; } /* 2026-12-29e: 두 글자 '차 민'만 오른쪽으로 4.2cqw 이동(고원태·하트 고정) — 이름 줄 잉크 좌우 중심 47.49→49.63cqw(카드 중앙 −1.2px), 고원태♥ 사이 간격(5.02cqw)과의 균형 위해 정확한 50.00(5.02cqw 이동, ♥–차 간격 8.12cqw)보다 약간 덜 옮김 */
 .cc-heart { position: absolute; z-index: 4; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--sky); }
 
 .cc-dates {
