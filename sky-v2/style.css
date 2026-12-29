@@ -189,9 +189,13 @@ body.is-locked .top-btn { display: none !important; }
   font-size: calc(7.423cqw - 1.33px); line-height: 7.91cqw;
   color: var(--title);
 }
-.cc-nm.groom { left: 23.87cqw; top: 59.28cqw; width: 20.84cqw; }
-.cc-nm.bride { left: 54.55cqw; top: 59.28cqw; width: 25.11cqw; } /* 2026-12-29e: 두 글자 '차 민'만 오른쪽으로 4.2cqw 이동(고원태·하트 고정) — 이름 줄 잉크 좌우 중심 47.49→49.63cqw(카드 중앙 −1.2px), 고원태♥ 사이 간격(5.02cqw)과의 균형 위해 정확한 50.00(5.02cqw 이동, ♥–차 간격 8.12cqw)보다 약간 덜 옮김 */
-.cc-heart { position: absolute; z-index: 4; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--sky); }
+/* 2026-12-29f: 이름 줄 잉크 폭을 바로 아래 다이아몬드 레이스 프레임의 바깥 폭에 맞춤.
+   card.png 실측(458px 기준): 프레임 바깥 좌우 x 106~345 = 23.144~75.327cqw(폭 52.183cqw, 중심 49.236cqw — 사진 창 구멍과 같은 중심으로 카드 중심 50.00cqw보다 0.76cqw 왼쪽).
+   실측(390×844 DPR3, 카드 312px): 고원태 23.184~41.560 · ♥ 47.115~51.389 · 차 민 56.944~75.321 → 전체 23.184~75.321cqw(폭 52.137, 중심 49.252).
+   간격은 고원태–♥ 5.555cqw = ♥–차 5.555cqw로 같고, 하트 잉크 중심 49.252cqw = 프레임 중심과 0.016cqw 차이. */
+.cc-nm.groom { left: 22.12cqw; top: 59.28cqw; width: 20.84cqw; }
+.cc-nm.bride { left: 53.61cqw; top: 59.28cqw; width: 25.11cqw; word-spacing: 3.6cqw; } /* '차 민' 공백 하나는 그대로 두고 word-spacing 3.6cqw로 차–민 간격을 넓혀 차 민 잉크 폭 18.376 = 고원태 잉크 폭 18.376(좌우 블록 폭 균형) — 차–민 겉간격 6.2cqw로 프레임 좌우 끝에 맞닿음 */
+.cc-heart { position: absolute; z-index: 4; left: 46.64cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--sky); transform: translateX(-0.11cqw); } /* SVG 왼쪽 좌표가 1 CSS px 단위로 스냅돼 0.11cqw translateX로 미세 보정 — 하트 잉크 중심을 프레임 중심(49.236cqw)에 맞춤 */
 
 .cc-dates {
   position: absolute; left: 25.47cqw; top: 121.12cqw; width: 49.94cqw;
