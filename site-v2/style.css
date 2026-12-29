@@ -176,9 +176,9 @@ body.is-locked .top-btn { display: none !important; }
   font-size: calc(7.423cqw - 1.33px); line-height: 7.91cqw;
   color: #787d5d;
 }
-.cc-nm.groom { left: 23.87cqw; top: 59.28cqw; width: 20.84cqw; }
-.cc-nm.bride { left: 50.35cqw; top: 59.28cqw; width: 25.11cqw; }
-.cc-heart { position: absolute; z-index: 4; left: 47.81cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--olive); }
+.cc-nm.groom { left: 22.12cqw; top: 59.28cqw; width: 20.84cqw; }
+.cc-nm.bride { left: 53.61cqw; top: 59.28cqw; width: 25.11cqw; word-spacing: 3.6cqw; }
+.cc-heart { position: absolute; z-index: 4; left: 46.64cqw; top: 60.94cqw; width: 5.10cqw; height: 5.30cqw; fill: var(--olive); transform: translateX(-0.11cqw); }
 
 .cc-dates {
   position: absolute; left: 25.47cqw; top: 121.12cqw; width: 49.94cqw;
