@@ -176,6 +176,8 @@ body.is-locked .top-btn { display: none !important; }
   text-align: center; white-space: nowrap;
   font-family: var(--f-script); font-weight: 400;
   color: var(--title);
+  /* 2026-12-29i: Canva New Icon Script는 400 한 굵기뿐이라 같은 글씨색 스트로크로 획을 조금 두껍게 */
+  -webkit-text-stroke: 0.75px currentColor;
   transform: rotate(-9.3492deg);
   transform-origin: 50% 50%;
 }
@@ -632,15 +634,16 @@ body.is-locked .top-btn { display: none !important; }
 
 /* ============================ 7. WEDDING GIFT ============================ */
 /* 2026-12-29 site-v2: GIF 히어로를 계좌번호 하단으로 옮기면서 아래 여백을 줄임 */
-.gift { text-align: center; color: var(--sky-text); padding: calc(236 * var(--u)) 0 calc(56 * var(--u)); }
-.gift-label { margin: 0; font-family: var(--f-serif); font-size: calc(61.33 * var(--u) - 4px); line-height: 1.15; letter-spacing: 0.18em; text-indent: 0.18em; color: var(--sky-text); }
+/* 2026-12-29i: 'WEDDING GIFT' 대제목 삭제 — 앞 섹션(location) 아래 여백 96u와 합쳐 188u(390px에서 89px)가 되게
+   앞 섹션 사이 리듬(gallery 76u + location 112u = 188u)과 같다. 구분선이 섹션의 첫 요소. */
+.gift { text-align: center; color: var(--sky-text); padding: calc(92 * var(--u)) 0 calc(56 * var(--u)); }
 /* 2026-12-29 2차 수정: '마음 전하실 곳' 한국어 소제목 삭제 — 제목과 구분선 사이를 자연스럽게
    2026-12-29 3차 수정: 이탤릭 'Wedding Gift'(.gift-title) 삭제 — 대제목·구분선·안내 문구 간격을
    전과 같은 리듬으로 유지한다(4u + clamp(22.67px, 31u - 1.33px, 29.67px)×1.15 + 20u). */
-.gift-div { width: calc(40 * var(--u)); height: calc(1 * var(--u)); background: var(--sky-text-soft); margin: clamp(calc(24 * var(--u) + 26px), calc(58 * var(--u)), 58px) auto calc(18 * var(--u)); }
+.gift-div { width: calc(40 * var(--u)); height: calc(1 * var(--u)); background: var(--sky-text-soft); margin: 0 auto calc(18 * var(--u)); }
 .gift-desc { margin: 0; font-family: var(--f-kr); font-size: clamp(11.17px, calc(14 * var(--u) - 1.33px), 12.67px); line-height: 1.85; color: var(--sky-text); }
 
-.acc { margin-top: calc(26 * var(--u)); text-align: left; }
+.acc { margin-top: calc(26 * var(--u)); margin-bottom: calc(48 * var(--u)); text-align: left; } /* 2026-12-29i: '마음 전하실 곳' 토글 아래 여유 — 접힌 상태에서 아래 구분선과 답답하지 않게(390px 기준 +22.8px) */
 /* 740~1100px처럼 --u가 작은 데스크톱 폭에서는 336u 카드가 너무 좁아 계좌번호·복사 버튼이 줄바꿈되므로
    320px을 하한으로 둔다 (1366px에서는 336px 그대로) */
 @media (min-width: 740px) { .col.acc { width: max(calc(336 * var(--u)), 320px); } }
@@ -650,7 +653,7 @@ body.is-locked .top-btn { display: none !important; }
    (펼쳤을 때 아래 흰 카드 2장이 테두리 밖에 놓이도록). */
 .acc-trigger {
   width: 100%; background: transparent; border: calc(1 * var(--u)) solid rgba(63, 83, 98, 0.42); border-radius: calc(4 * var(--u));
-  color: var(--sky-text); font-family: var(--f-kr); font-size: clamp(11.17px, calc(14 * var(--u) - 1.33px), 12.67px);
+  color: var(--sky-text); font-family: var(--f-kr); font-weight: 700; font-size: clamp(11.17px, calc(14 * var(--u) - 1.33px), 12.67px);
   padding: clamp(10px, calc(11 * var(--u)), 11px) clamp(12px, calc(14 * var(--u)), 14px);
   display: flex; justify-content: space-between; align-items: center;
   cursor: pointer; text-align: left;
@@ -687,7 +690,8 @@ body.is-locked .top-btn { display: none !important; }
   font-size: clamp(15px, calc(31 * var(--u)), 18.5px); line-height: 1.4; color: var(--ink);
   -webkit-user-select: all; user-select: all; word-break: break-all;
 }
-/* 둥근 '복사' 버튼 — 신랑 측 딥 슬레이트(#4b5f6e, 아이보리 글씨 6.06:1) / 신부 측 파우더 블루(#c4d7e3, 슬레이트 글씨 5.40:1) */
+/* 둥근 '복사' 버튼 — 2026-12-29i: 신랑 측 하늘색(#a9cde3, 슬레이트 글씨 #3f5362 4.77:1) / 신부 측 연핑크(#f4cbd4, 슬레이트 글씨 #3f5362 5.46:1)
+   복사됨 상태는 각각 한 단계 짙은 하늘색(#3a769e, 흰 글씨 4.92:1) / 핑크(#b55072, 흰 글씨 4.82:1) */
 .acc-copy {
   flex: none; min-height: 44px; min-width: clamp(78px, calc(160 * var(--u)), 96px); padding: 0 clamp(14px, calc(30 * var(--u)), 18px);
   border: 1px solid transparent; border-radius: 999px;
@@ -696,10 +700,10 @@ body.is-locked .top-btn { display: none !important; }
   transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
 }
 .acc-copy:active { transform: scale(.96); }
-.gcard--groom .acc-copy { background: var(--sky-deep); color: var(--cream); }
-.gcard--groom .acc-copy.is-copied { background: #3a4c5a; color: #ffffff; }   /* 8.11:1 */
-.gcard--bride .acc-copy { background: var(--sky-light); color: var(--sky-text); border-color: #a9c2d3; }
-.gcard--bride .acc-copy.is-copied { background: var(--sky); color: #ffffff; }  /* 5.01:1 */
+.gcard--groom .acc-copy { background: #a9cde3; color: var(--sky-text); border-color: #8fbcd6; }      /* 4.77:1 */
+.gcard--groom .acc-copy.is-copied { background: #3a769e; color: #ffffff; border-color: #3a769e; }   /* 4.92:1 */
+.gcard--bride .acc-copy { background: #f4cbd4; color: var(--sky-text); border-color: #e6b3bf; }      /* 5.46:1 */
+.gcard--bride .acc-copy.is-copied { background: #b55072; color: #ffffff; border-color: #b55072; }   /* 4.82:1 */
 .gcard-note { margin: clamp(11px, calc(22 * var(--u)), 15px) 0 0; text-align: center; font-family: var(--f-kr); font-size: clamp(12px, calc(24 * var(--u)), 14px); line-height: 1.5; letter-spacing: 0.01em; color: var(--sky-text-soft); }
 
 /* ============================ 8. 푸터 (꽃 그림) ============================ */
