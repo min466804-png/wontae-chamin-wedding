@@ -137,8 +137,8 @@ body.is-locked .top-btn { display: none !important; }
 .cc-cardimg {
   position: absolute; inset: 0; width: 100%; height: 100%;
   z-index: 3; pointer-events: none;
-  /* card.png의 원지(#d7cfc3 무광 베이지)를 새 아이보리 배경과 어울리게 한 단계 밝힌다 */
-  filter: brightness(1.1) drop-shadow(0 calc(5 * var(--u)) calc(11 * var(--u)) rgba(63, 83, 98, 0.18));
+  /* card.png 원지가 이미 맑은 화이트 아이보리(#fbfaf7)라 밝힘 보정 없이 그림자만 준다 */
+  filter: drop-shadow(0 calc(5 * var(--u)) calc(11 * var(--u)) rgba(63, 83, 98, 0.18));
 }
 .cc-window {
   position: absolute;
